@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.15](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.14...v1.3.15) (2026-12-02)
+
+
+### Chores
+
+* **deps:** update dependency oxfmt to v0.79.0 ([#597](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/597)) ([c2c2522](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/c2c25226acbc5a352ed57c5e2b72f233bb142f21))
+* **deps:** update dependency posthog-js to v1.450.1 ([#604](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/604)) ([4c58142](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/4c5814248406dbea1e5d0e11c63be9d74b36fc4b))
+* **deps:** update dependency posthog-node to v6 ([#608](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/608)) ([809be52](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/809be52d099d10c36bd1516bf06695a0de519961))
+* **deps:** update dependency puppeteer to v25.18.1 ([#605](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/605)) ([d17431c](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/d17431cd5af2b77abffbddc2c1eaf4249fb363b5))
+* **deps:** update dependency wrangler to v4.164.0 ([#606](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/606)) ([801e3d7](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/801e3d7d46658fcbc7f18d9fcf8cd96f442f8ea4))
+* **deps:** update gstj/magic digest to ca50d1e ([#603](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/603)) ([b4ee9a4](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/b4ee9a4dcb30a3239dc5412c0882750fb5081714))
+* **deps:** update pnpm to v12.22.0 ([#607](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/607)) ([4585bf5](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/4585bf56985f64b2998f1d1635d3a65a44ba5a02))
+
 ## [1.3.14](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.13...v1.3.14) (2026-12-01)
 
 
