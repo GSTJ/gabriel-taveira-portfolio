@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.18](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.17...v1.3.18) (2026-12-07)
+
+
+### Chores
+
+* **deps:** lock file maintenance ([#621](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/621)) ([f8585a9](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/f8585a9109ea4ba1a26cfbd07d9582580bb7bb0c))
+
 ## [1.3.17](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.16...v1.3.17) (2026-12-07)
 
 
