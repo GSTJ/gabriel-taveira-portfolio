@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.17](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.16...v1.3.17) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** force patched minimatch 11.0.10 ([#623](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/623)) ([e188885](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/e188885929f139d8971198ea08f0418f1d8f222f))
+
+
+### Chores
+
+* **deps:** update gstj/magic digest to 5238c94 ([#622](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/622)) ([a731da5](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a731da5e9208d247f8b8a36c758ce80e586969ad))
+
 ## [1.3.16](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.15...v1.3.16) (2026-12-07)
 
 
