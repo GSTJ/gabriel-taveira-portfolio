@@ -20,7 +20,7 @@ jobs:
   checkup:
     # Install, build, lint, format and typecheck all come from the shared
     # workflow, so this repo stops carrying its own copy of the steps.
-    uses: GSTJ/magic/.github/workflows/ci.yml@5238c942adb267a86a47f3d2ecb027020619be32 # v2
+    uses: GSTJ/magic/.github/workflows/ci.yml@83676d219a30482ccf967d18a4dc0be30a7639d5 # v2
     # A called workflow cannot exceed the caller's grant, and this one only
     # reads the tree.
     permissions:
