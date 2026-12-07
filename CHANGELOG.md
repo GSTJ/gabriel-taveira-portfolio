@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.3.16](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.15...v1.3.16) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** force patched dompurify 3.5.0 ([#619](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/619)) ([c962bde](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/c962bdee9ae96038bf6f30236a4eeefa37418550))
+
+
+### Chores
+
+* **deps:** lock file maintenance ([#520](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/520)) ([3e00a9f](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/3e00a9fa39a8c63e3a5349000191488bb5471cc1))
+* **deps:** update dependency minimatch@3 to v11 [security] ([#616](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/616)) ([85f26ce](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/85f26ce2c70acccebc7fd08d71f441727760bd96))
+* **deps:** update dependency minimatch@9 to v11 [security] ([#617](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/617)) ([806ae1e](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/806ae1e89b17b52ac1d2c30c1648d019fde637cd))
+* **deps:** update dependency next-intl to v4.15.3 ([#613](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/613)) ([d88bb91](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/d88bb9175369e9424c7840d6b93398522351660b))
+* **deps:** update dependency posthog-js to v1.453.2 ([#614](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/614)) ([0c460fc](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/0c460fccc61d48757019d02d63110c63995e1fef))
+* **deps:** update dependency wrangler to v4.165.0 ([#612](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/612)) ([c2fc68f](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/c2fc68f5ca2ce0c3f290303e4e2b734ed0edc352))
+* **deps:** update dependency wrangler to v4.166.0 ([#615](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/615)) ([e79ee1b](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/e79ee1bb6d659b1d8df86f295d103527f76b84d2))
+* **deps:** update gstj/magic digest to 6965def ([#609](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/609)) ([b0cf5bc](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/b0cf5bc63a9f20c5e3d2b74ce4bc9f1f6c811597))
+* **deps:** update pnpm to v12.23.0 ([#618](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/618)) ([c0a78cb](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/c0a78cb609576b85cfc68494951b5bf330297c25))
+* **deps:** update posthog sdks ([#610](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/610)) ([71893e9](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/71893e9950d3b6538341c7e58613bb04e8d251d9))
+
 ## [1.3.15](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.14...v1.3.15) (2026-12-02)
 
 
