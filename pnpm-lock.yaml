@@ -220,8 +220,8 @@ importers:
         specifier: 10.2.1
         version: 10.2.1(react@19.3.1)
       magic-observability:
-        specifier: 1.0.5
-        version: 1.0.5(@posthog/react@1.11.3(@types/react@19.3.0)(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(react@19.3.1))(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(posthog-node@6.0.6)(react@19.3.1)
+        specifier: 1.0.6
+        version: 1.0.6(@posthog/react@1.11.3(@types/react@19.3.0)(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(react@19.3.1))(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(posthog-node@6.0.6)(react@19.3.1)
       next:
         specifier: 16.4.6
         version: 16.4.6(@types/node@26.6.6)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -264,7 +264,7 @@ importers:
         version: beasties@0.5.5
       magic-codemods:
         specifier: ^1.1.0
-        version: 1.1.6
+        version: 1.1.7
       magic-oxfmt-config:
         specifier: ^1.2.0
         version: 1.2.5(oxfmt@0.79.0)
@@ -276,7 +276,7 @@ importers:
         version: 1.2.4(oxlint@1.94.0)
       magic-tsconfig:
         specifier: ^1.2.0
-        version: 1.2.4
+        version: 1.2.5
       oxfmt:
         specifier: 0.79.0
         version: 0.79.0
@@ -1715,8 +1715,8 @@ packages:
     resolution: {integrity: sha512-aRAOI9Ia43ygL4o1EOmC/sc/0OFxrm7qcQngiIyWaqVnSnz932ybJ07zyCcgMNGSDP8Yxaf88Xj1zHEXmvQ4SA==}
     engines: {node: '>=14'}
 
-  magic-codemods@1.1.6:
-    resolution: {integrity: sha512-VKxehr24I8YGabylpdvDztWrURkhMZKupdh2Ojfi9ARbq72OxSxw3ed58PT2ihCBA1hxl+2M1F8TDfs0TzZBsw==}
+  magic-codemods@1.1.7:
+    resolution: {integrity: sha512-0xS0qaQO9MHEJFefMWY2qKF1sNeijg0x1cZqhN9ZwIHDtmcC1oTQ7960hM7mJ66JodWkwZkEt/huznLCUD9tuA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1741,8 +1741,8 @@ packages:
       react-native-worklets:
         optional: true
 
-  magic-observability@1.0.5:
-    resolution: {integrity: sha512-pvgSsmvLssmNR4B21QSPVIB2ALsM3KCROcEieiv624QaI3xlYaZ2dUgOiMhtRcsHT8ZsBGHs+Wc4GiiH285AoA==}
+  magic-observability@1.0.6:
+    resolution: {integrity: sha512-/r+uOZVhqvYFA2a0ZCzIFbduFqTLimdGYyvEthJphmQ5WENIfe44YdaRcv2Ew3/N/2CZfDetSZGtcQEvmBDXAQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@posthog/react': '>=1.10.0'
@@ -1790,8 +1790,8 @@ packages:
       oxlint:
         optional: true
 
-  magic-tsconfig@1.2.4:
-    resolution: {integrity: sha512-wDcuTfxZ5OlA1dW8G8ijcyUxOCuuyXzyf3OcyV/6SPrmydkiDQIYGFgV+/VM2VqIdObdGuyMSzKM/KXJiWKJ0w==}
+  magic-tsconfig@1.2.5:
+    resolution: {integrity: sha512-rJSxzeNXbYVGlZOwaCu16DAqWUKYA6X1zKxE7aJVJ+IMbomd/AhvjuzfmO1ZdDr5GNl58bpyKcD5+G9/oXXO/g==}
 
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
@@ -3155,7 +3155,7 @@ snapshots:
 
   lilconfig@3.1.5: {}
 
-  magic-codemods@1.1.6:
+  magic-codemods@1.1.7:
     dependencies:
       ts-morph: 28.0.0
 
@@ -3163,7 +3163,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  magic-observability@1.0.5(@posthog/react@1.11.3(@types/react@19.3.0)(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(react@19.3.1))(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(posthog-node@6.0.6)(react@19.3.1):
+  magic-observability@1.0.6(@posthog/react@1.11.3(@types/react@19.3.0)(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(react@19.3.1))(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(posthog-node@6.0.6)(react@19.3.1):
     optionalDependencies:
       '@posthog/react': 1.11.3(@types/react@19.3.0)(posthog-js@1.453.3(@types/react@19.3.0)(react@19.3.1))(react@19.3.1)
       posthog-js: 1.453.3(@types/react@19.3.0)(react@19.3.1)
@@ -3187,7 +3187,7 @@ snapshots:
     optionalDependencies:
       oxlint: 1.94.0
 
-  magic-tsconfig@1.2.4: {}
+  magic-tsconfig@1.2.5: {}
 
   math-intrinsics@1.1.0: {}
 
