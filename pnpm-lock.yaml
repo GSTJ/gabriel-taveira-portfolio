@@ -209,7 +209,7 @@ importers:
     dependencies:
       '@posthog/react':
         specifier: ^1.10.3
-        version: 1.11.3(@types/react@19.3.1)(posthog-js@1.454.5(@types/react@19.3.1)(react@19.3.1))(react@19.3.1)
+        version: 1.11.3(@types/react@19.3.2)(posthog-js@1.454.5(@types/react@19.3.2)(react@19.3.1))(react@19.3.1)
       '@vercel/analytics':
         specifier: 2.0.1
         version: 2.0.1(next@16.4.6(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -221,16 +221,16 @@ importers:
         version: 10.2.1(react@19.3.1)
       magic-observability:
         specifier: 1.0.6
-        version: 1.0.6(@posthog/react@1.11.3(@types/react@19.3.1)(posthog-js@1.454.5(@types/react@19.3.1)(react@19.3.1))(react@19.3.1))(posthog-js@1.454.5(@types/react@19.3.1)(react@19.3.1))(posthog-node@6.0.6)(react@19.3.1)
+        version: 1.0.6(@posthog/react@1.11.3(@types/react@19.3.2)(posthog-js@1.454.5(@types/react@19.3.2)(react@19.3.1))(react@19.3.1))(posthog-js@1.454.5(@types/react@19.3.2)(react@19.3.1))(posthog-node@6.0.6)(react@19.3.1)
       next:
         specifier: 16.4.6
         version: 16.4.6(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
         specifier: 4.16.1
-        version: 4.16.1(@swc/helpers@0.5.23)(@types/react@19.3.1)(next@16.4.6(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 4.16.1(@swc/helpers@0.5.23)(@types/react@19.3.2)(next@16.4.6(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       posthog-js:
         specifier: ^1.407.3
-        version: 1.454.5(@types/react@19.3.1)(react@19.3.1)
+        version: 1.454.5(@types/react@19.3.2)(react@19.3.1)
       posthog-node:
         specifier: ^6.0.0
         version: 6.0.6
@@ -252,10 +252,10 @@ importers:
         version: 26.6.10
       '@types/react':
         specifier: ^19.2.14
-        version: 19.3.1
+        version: 19.3.2
       '@types/react-dom':
         specifier: ^19.2.3
-        version: 19.3.0(@types/react@19.3.1)
+        version: 19.3.0(@types/react@19.3.2)
       babel-plugin-react-compiler:
         specifier: 1.0.0
         version: 1.0.0
@@ -1271,8 +1271,8 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.1':
-    resolution: {integrity: sha512-HNTkBIm8zmHX8LUXX2vtZ/ONzehrV1J3abl2fUIiZ5qxTYRCj/z+rDeFwOltqCLl9lRdUTKWT41OLtYuFV/Arg==}
+  '@types/react@19.3.2':
+    resolution: {integrity: sha512-0QJbb58RxWJL3VAa5tvk7QhJamz0S+MpFL2xDuF/+THRR+kldyhPjRZ1iwvK45AEHZ1BVGS3otPsl7QlNVRizQ==}
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
@@ -2682,12 +2682,12 @@ snapshots:
     dependencies:
       '@posthog/types': 1.427.1
 
-  '@posthog/react@1.11.3(@types/react@19.3.1)(posthog-js@1.454.5(@types/react@19.3.1)(react@19.3.1))(react@19.3.1)':
+  '@posthog/react@1.11.3(@types/react@19.3.2)(posthog-js@1.454.5(@types/react@19.3.2)(react@19.3.1))(react@19.3.1)':
     dependencies:
-      posthog-js: 1.454.5(@types/react@19.3.1)(react@19.3.1)
+      posthog-js: 1.454.5(@types/react@19.3.2)(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.1
+      '@types/react': 19.3.2
 
   '@posthog/types@1.427.1': {}
 
@@ -2788,11 +2788,11 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react-dom@19.3.0(@types/react@19.3.1)':
+  '@types/react-dom@19.3.0(@types/react@19.3.2)':
     dependencies:
-      '@types/react': 19.3.1
+      '@types/react': 19.3.2
 
-  '@types/react@19.3.1':
+  '@types/react@19.3.2':
     dependencies:
       csstype: 3.2.4
 
@@ -3163,10 +3163,10 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  magic-observability@1.0.6(@posthog/react@1.11.3(@types/react@19.3.1)(posthog-js@1.454.5(@types/react@19.3.1)(react@19.3.1))(react@19.3.1))(posthog-js@1.454.5(@types/react@19.3.1)(react@19.3.1))(posthog-node@6.0.6)(react@19.3.1):
+  magic-observability@1.0.6(@posthog/react@1.11.3(@types/react@19.3.2)(posthog-js@1.454.5(@types/react@19.3.2)(react@19.3.1))(react@19.3.1))(posthog-js@1.454.5(@types/react@19.3.2)(react@19.3.1))(posthog-node@6.0.6)(react@19.3.1):
     optionalDependencies:
-      '@posthog/react': 1.11.3(@types/react@19.3.1)(posthog-js@1.454.5(@types/react@19.3.1)(react@19.3.1))(react@19.3.1)
-      posthog-js: 1.454.5(@types/react@19.3.1)(react@19.3.1)
+      '@posthog/react': 1.11.3(@types/react@19.3.2)(posthog-js@1.454.5(@types/react@19.3.2)(react@19.3.1))(react@19.3.1)
+      posthog-js: 1.454.5(@types/react@19.3.2)(react@19.3.1)
       posthog-node: 6.0.6
       react: 19.3.1
 
@@ -3229,7 +3229,7 @@ snapshots:
 
   next-intl-swc-plugin-extractor@4.15.1: {}
 
-  next-intl@4.16.1(@swc/helpers@0.5.23)(@types/react@19.3.1)(next@16.4.6(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  next-intl@4.16.1(@swc/helpers@0.5.23)(@types/react@19.3.2)(next@16.4.6(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       '@eloqnt/config': 0.1.2
       '@eloqnt/extractor': 0.1.0(@swc/helpers@0.5.23)
@@ -3244,9 +3244,9 @@ snapshots:
       next: 16.4.6(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl-swc-plugin-extractor: 4.15.1
       react: 19.3.1
-      use-intl: 4.15.1(@types/react@19.3.1)(react@19.3.1)
+      use-intl: 4.15.1(@types/react@19.3.2)(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.1
+      '@types/react': 19.3.2
     transitivePeerDependencies:
       - '@swc/helpers'
 
@@ -3358,7 +3358,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.4
 
-  posthog-js@1.454.5(@types/react@19.3.1)(react@19.3.1):
+  posthog-js@1.454.5(@types/react@19.3.2)(react@19.3.1):
     dependencies:
       '@posthog/browser-common': 0.14.0
       '@posthog/core': 1.69.2
@@ -3371,7 +3371,7 @@ snapshots:
       web-vitals: 6.2.3
       web-vitals-soft-navs: web-vitals@6.2.1
     optionalDependencies:
-      '@types/react': 19.3.1
+      '@types/react': 19.3.2
       react: 19.3.1
     transitivePeerDependencies:
       - preact-render-to-string
@@ -3531,7 +3531,7 @@ snapshots:
     dependencies:
       pathe: 2.0.3
 
-  use-intl@4.15.1(@types/react@19.3.1)(react@19.3.1):
+  use-intl@4.15.1(@types/react@19.3.2)(react@19.3.1):
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@schummar/icu-type-parser': 1.21.5
@@ -3539,7 +3539,7 @@ snapshots:
       intl-messageformat: 12.2.1
       react: 19.3.1
     optionalDependencies:
-      '@types/react': 19.3.1
+      '@types/react': 19.3.2
 
   web-streams-polyfill@4.0.0-beta.3: {}
 
