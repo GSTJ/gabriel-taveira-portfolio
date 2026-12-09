@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.19](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.18...v1.3.19) (2026-12-09)
+
+
+### Chores
+
+* **deps:** update dependency @types/node to v26.6.10 ([#638](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/638)) ([364b437](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/364b437576b55d8cf7a135c918fa1ce1d7f71aed))
+* **deps:** update dependency @types/node to v26.6.7 ([#635](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/635)) ([746535b](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/746535b4d01ba227e7026de31f88f395dc5fab58))
+* **deps:** update dependency @types/react to v19.3.1 ([#636](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/636)) ([2ac9c00](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/2ac9c005317427f9717460d124fcea78ea5ecd62))
+* **deps:** update dependency @types/react to v19.3.2 ([#639](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/639)) ([09c33e2](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/09c33e20b47009f3e969c27e1ce82e1eb923c184))
+* **deps:** update dependency next-intl to v4.16.0 ([#628](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/628)) ([3469787](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/34697872ac7903fd41a1ef23190f8d17bbd21504))
+* **deps:** update dependency next-intl to v4.16.1 ([#634](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/634)) ([f347274](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/f3472746218de7722d13dbfcd518c44e5d459cb5))
+* **deps:** update dependency oxfmt to v0.80.0 ([#630](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/630)) ([3d3315d](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/3d3315d534fb76350ad8353b6dcc5926a365c59f))
+* **deps:** update dependency oxlint to v1.95.0 ([#631](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/631)) ([9ef9cab](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/9ef9cabb04de073948e12f0eb57299b38f83215f))
+* **deps:** update dependency posthog-js to v1.454.2 ([#632](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/632)) ([7c22d7f](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/7c22d7f8ee2b865ff5a34679dd62adfa8f2be53b))
+* **deps:** update dependency posthog-js to v1.454.5 ([#637](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/637)) ([164de81](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/164de815788177dc06be72234e580bc857f646cf))
+* **deps:** update dependency wrangler to v4.168.0 ([#633](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/633)) ([69e4ffe](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/69e4ffe42cb9964e686b2623be7628a1e993db34))
+* **deps:** update magic tooling ([#627](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/627)) ([a0afa12](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a0afa12bef0a1d00b00a9f28280848aa27edb756))
+
 ## [1.3.18](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.17...v1.3.18) (2026-12-07)
 
 
