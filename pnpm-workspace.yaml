@@ -29,6 +29,8 @@ overrides:
 # every other exception is pinned to a version already in this lockfile.
 minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
+  - magic-oxlint-config@3.0.2
+  - magic-oxlint-plugin@1.2.6
   - magic-*
   # GHSA-g3hv-75wg-m249 needs minimatch 11 and its new glob helper.
   - minimatch@11.0.1

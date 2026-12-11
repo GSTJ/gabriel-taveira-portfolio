@@ -38,14 +38,4 @@ const config = extendConfig(next, {
   ],
 });
 
-// oxlint 1.79 dropped the nursery `react/react-compiler` rule in favor of 22
-// category-specific rules (`react/set-state-in-effect` etc.) — see
-// https://oxc.rs/blog/2026-08-18-react-compiler-support. magic-oxlint-config's
-// `next` preset (still on 2.0.6) hasn't migrated and still sets the removed
-// rule name, which oxlint now refuses to parse at all. Strip it here so lint
-// keeps running; drop this once the preset picks up the replacement rules.
-// `correctness: "error"` in the same preset already turns the replacements
-// on, so nothing goes unchecked in the meantime.
-delete config.rules["react/react-compiler"];
-
 export default config;
