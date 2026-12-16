@@ -21,6 +21,7 @@ overrides:
   ws: "^8.21.0"
   # Security patches for the paths reported by pnpm audit.
   dompurify: "^3.5.0"
+  css-what: "^8.1.0"
   "zod@4": "^4.6.6"
   "@ts-morph/common>minimatch": "11.0.10"
 
@@ -29,6 +30,8 @@ overrides:
 # every other exception is pinned to a version already in this lockfile.
 minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
+  # GHSA-4x64-245j-54h4 fixes selector scope escapes. Remove after 2026-12-24.
+  - css-what@8.1.0
   - magic-oxlint-config@3.0.2
   - magic-oxlint-plugin@1.2.6
   - magic-*
