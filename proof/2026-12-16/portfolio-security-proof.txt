@@ -1,0 +1,8 @@
+Portfolio css-what security regression | 2026-12-16
+Tested commit: 6874072e0c1f32e458e37b8869d341ee12023d28
+BEFORE css-what8.0.0: .scope{} body
+BEFORE raw boundaries: .scope }body{color:red}x
+PASS patched escaped selector retains escapes
+PASS patched raw rule boundaries rejected
+PASS valid selector preserved
+PASS installed Beasties consumer keeps used CSS, removes unused CSS
