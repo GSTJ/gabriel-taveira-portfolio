@@ -222,7 +222,7 @@ importers:
         version: 10.2.1(react@19.3.1)
       magic-observability:
         specifier: 1.0.6
-        version: 1.0.6(@posthog/react@1.11.3(@types/react@19.3.3)(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(posthog-node@6.6.0)(react@19.3.1)
+        version: 1.0.6(@posthog/react@1.11.3(@types/react@19.3.3)(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(posthog-node@6.7.0)(react@19.3.1)
       next:
         specifier: 16.5.0
         version: 16.5.0(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -234,7 +234,7 @@ importers:
         version: 1.457.11(@types/react@19.3.3)(react@19.3.1)
       posthog-node:
         specifier: ^6.0.0
-        version: 6.6.0
+        version: 6.7.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -2030,8 +2030,8 @@ packages:
       react:
         optional: true
 
-  posthog-node@6.6.0:
-    resolution: {integrity: sha512-0mFb6BQsI9s3QdTAKkv76IgZPORgp5fGmD2jRvWjvF7ZFtyuCV9ad7nrcscgjI1L1yU3d9acVA+ghqAO6/Fqng==}
+  posthog-node@6.7.0:
+    resolution: {integrity: sha512-EK+VhBgOcM1pb0N3nTAgLq5ApA0X/GsnQKjvzvF6MMdg16IJiHmyfEI0aCMZ17eyMeuDSnbYizDc8PnSWzO6UA==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@opentelemetry/api': ^1.2.0
@@ -3272,11 +3272,11 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  magic-observability@1.0.6(@posthog/react@1.11.3(@types/react@19.3.3)(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(posthog-node@6.6.0)(react@19.3.1):
+  magic-observability@1.0.6(@posthog/react@1.11.3(@types/react@19.3.3)(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(posthog-node@6.7.0)(react@19.3.1):
     optionalDependencies:
       '@posthog/react': 1.11.3(@types/react@19.3.3)(posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
       posthog-js: 1.457.11(@types/react@19.3.3)(react@19.3.1)
-      posthog-node: 6.6.0
+      posthog-node: 6.7.0
       react: 19.3.1
 
   magic-oxfmt-config@1.2.6(oxfmt@0.81.0):
@@ -3487,7 +3487,7 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  posthog-node@6.6.0:
+  posthog-node@6.7.0:
     dependencies:
       '@posthog/core': 1.71.5
 
