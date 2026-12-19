@@ -44,7 +44,7 @@
     "magic-tsconfig": "^1.2.0",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
-    "puppeteer": "^25.0.0",
+    "puppeteer": "^26.0.0",
     "wrangler": "4.171.0"
   },
   "packageManager": "pnpm@12.27.0"
