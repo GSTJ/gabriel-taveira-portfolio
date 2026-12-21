@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.3.21](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.20...v1.3.21) (2026-12-19)
+
+
+### Chores
+
+* **deps:** lock file maintenance ([#652](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/652)) ([2c911c7](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/2c911c7e713a2edda06393bd8518db6fc4b1cae9))
+* **deps:** update actions/setup-node action to v7.2.0 ([#659](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/659)) ([a21582b](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a21582bc1c08750025432be89546837786c1d289))
+* **deps:** update dependency next to v16.5.0 ([#663](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/663)) ([d070d81](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/d070d812607a3723cc367b127f96ee688ac71fb6))
+* **deps:** update dependency next-intl to v4.16.3 ([#665](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/665)) ([0751a00](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/0751a007b8bc2a2e390ce20c9deb8cf27ad93932))
+* **deps:** update dependency posthog-js to v1.456.7 ([#662](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/662)) ([05e2388](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/05e2388a7fc6b53adbe9905dc1adb39aff8f9ea7))
+* **deps:** update dependency posthog-node to v6.7.0 ([#668](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/668)) ([b29388c](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/b29388c83eac03217d29d988d38f3806cc959cc3))
+* **deps:** update dependency wrangler to v4.171.0 ([#666](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/666)) ([9bef913](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/9bef9139de710cccabc71fde5fdc70609ba1eece))
+* **deps:** update gstj/magic action to v2.2.1 ([#648](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/648)) ([2d5d590](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/2d5d590c98a37745b4a661590c395629b6573b81))
+* **deps:** update pnpm to v12.27.0 ([#660](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/660)) ([5a8b969](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/5a8b96913a97934297223f6cea58f9c94b5d3359))
+* **deps:** update posthog sdks ([#667](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/667)) ([385db60](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/385db605a6d273a8e79673a539d8adda56d13950))
+
 ## [1.3.20](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.19...v1.3.20) (2026-12-16)
 
 
