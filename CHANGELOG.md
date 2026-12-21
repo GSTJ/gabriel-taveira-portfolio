@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.22](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.21...v1.3.22) (2026-12-21)
+
+
+### Chores
+
+* **deps:** update dependency puppeteer to v26 ([#664](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/664)) ([e016531](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/e0165315394a7513cfeb21d891f558bb4058bc07))
+
 ## [1.3.21](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.20...v1.3.21) (2026-12-19)
 
 
