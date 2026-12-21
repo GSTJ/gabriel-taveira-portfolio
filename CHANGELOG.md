@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.23](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.22...v1.3.23) (2026-12-21)
+
+
+### Chores
+
+* **deps:** update dependency next-intl to v4.16.4 ([#671](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/671)) ([161be30](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/161be30146077f6489b953b15fe70930e04209fb))
+* **deps:** update dependency wrangler to v4.171.1 ([#672](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/672)) ([6f93e85](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/6f93e85ea7e1e98e0758ae0dc5eed36c20054b48))
+
 ## [1.3.22](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.21...v1.3.22) (2026-12-21)
 
 
