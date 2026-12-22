@@ -23,7 +23,7 @@
     "magic-modal": "10.2.1",
     "magic-observability": "1.0.6",
     "next": "16.5.1",
-    "next-intl": "4.16.4",
+    "next-intl": "4.17.1",
     "posthog-js": "^1.407.3",
     "posthog-node": "^6.0.0",
     "react": "19.3.1",
