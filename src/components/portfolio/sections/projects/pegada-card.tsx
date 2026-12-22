@@ -64,7 +64,7 @@ export const PegadaCard = ({
       <div className={styles.pgCopy}>
         <div className={styles.pgHead}>
           <h3 id={`${id}-title`} className={cn("t-h1", styles.cvTitle)}>
-            {copy.title}
+            <span className={styles.mark}>{copy.title}</span>
           </h3>
           <p className={cn("t-small", styles.cvRole)}>{copy.role}</p>
           <p className={styles.cvBody}>{copy.body}</p>

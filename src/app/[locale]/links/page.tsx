@@ -13,6 +13,9 @@ import { BrandFonts } from "../../brand-fonts";
 
 import styles from "./links.module.css";
 
+/** Only the two locales exist: `/anything.png` is a plain 404, not a locale. */
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: {
@@ -23,8 +26,9 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     path: "/links",
+    card: "links",
     title: "Gabriel Taveira · Links",
-    description: t("sub"),
+    description: t("description"),
   });
 }
 
@@ -48,11 +52,12 @@ const LinksPage = async ({
         name="Gabriel Taveira · Links"
       />
       <header className={styles.head}>
-        <a className={styles.hand} href={`/${locale}`}>
-          <span aria-hidden="true">gt</span>
-          <span className="visually-hidden">Gabriel Taveira</span>
-        </a>
-        <h1 className="t-h2">{t("title")}</h1>
+        {/* His signature is the title: the name in print under it said it twice. */}
+        <h1>
+          <a className={styles.signature} href={`/${locale}`}>
+            <span className="visually-hidden">{t("title")}</span>
+          </a>
+        </h1>
         <p className="t-lede" {...enter()}>
           {t("sub")}
         </p>

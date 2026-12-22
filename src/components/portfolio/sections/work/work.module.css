@@ -201,6 +201,31 @@
   }
 }
 
+/* ── Landed on ──────────────────────────────────────────────────────── */
+
+/*
+ * Following a link to a job (a hero icon, a service's receipt) runs his
+ * highlighter under its name once the scroll gets there, the same marker the
+ * quotes use.
+ */
+:is(.row, .small):target .mark {
+  --marker: color-mix(in oklab, var(--pen) 22%, transparent);
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 90% /
+    100% 0.5em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.row, .small):target .mark {
+    animation: mark var(--dur-pen) var(--ease-pen) var(--dur-enter) backwards;
+  }
+}
+
+@keyframes mark {
+  from {
+    background-size: 0 0.5em;
+  }
+}
+
 /* ── Narrow ─────────────────────────────────────────────────────────── */
 
 @media (width < 1000px) {

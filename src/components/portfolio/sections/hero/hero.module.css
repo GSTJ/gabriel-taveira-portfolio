@@ -35,9 +35,10 @@
 
 /*
  * Real icons of apps he worked on. Narrow: a compact row under the CTAs.
- * 1000px and up: a cluster in the hero's empty right column. Each links to
- * the row or card that says what he did; the label is its accessible name
- * and shows on hover or keyboard focus.
+ * 1000px and up: a cluster in the hero's empty right column, where they can be
+ * picked up and thrown (throwable.ts). Each links to the row or card that says
+ * what he did; the label is its accessible name and shows on hover or
+ * keyboard focus.
  */
 .apps {
   --icon: 2.5rem;
@@ -132,6 +133,11 @@
   z-index: 1;
 }
 
+/* The pen's hint that they can be thrown: a mouse and the cluster, or nothing. */
+.hint {
+  display: none;
+}
+
 @media (width >= 1000px) {
   .hero {
     display: grid;
@@ -147,22 +153,65 @@
   /* Hierarchy, not a flat scatter: the big names large in the middle, the
      rest orbiting smaller, his own apps tiny at the edge. Each icon is placed
      by its center in cqi, so the cluster scales with its column. */
-  .apps {
+  .stage {
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: center;
     container-type: inline-size;
-    margin-top: 0;
     position: relative;
     aspect-ratio: 1 / 0.92;
   }
 
+  /* Each icon arrives on its own, so the list itself doesn't. */
+  .stage .apps {
+    position: absolute;
+    inset: 0;
+    margin-top: 0;
+    animation: none;
+  }
+
+  /* throwable.ts moves an icon with inline `translate` and `rotate`. */
   .app {
     position: absolute;
     left: var(--x);
     top: var(--y);
     translate: -50% -50%;
     rotate: var(--r);
+  }
+
+  .app a {
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y; /* a finger still scrolls the page past them */
+    -webkit-touch-callout: none;
+  }
+
+  .app a:active {
+    cursor: grabbing;
+  }
+
+  .app img {
+    -webkit-user-drag: none;
+  }
+
+  /* A label belongs to an icon at rest. */
+  .app[data-away] .label {
+    visibility: hidden;
+  }
+
+  /* In the hand: lifted off the page, over everything. */
+  .app[data-held] {
+    z-index: 2;
+  }
+
+  .app[data-held] a,
+  .app[data-held] a:hover {
+    cursor: grabbing;
+    transform: scale(1.08);
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--ink) 14%, transparent),
+      0 2px 4px var(--shadow-near),
+      0 28px 40px -20px var(--shadow-far);
   }
 
   .app[data-tier="core"] {
@@ -271,13 +320,58 @@
     animation-duration: 10s;
   }
 
-  .app a:hover {
+  .app a:hover,
+  .app[data-held] a {
     animation-play-state: paused;
+  }
+
+  /*
+   * The arrival: a phone unlocking. Every icon falls into place from in front
+   * of the page and from farther out on its own line from the center, the big
+   * names first (they are first in the list), then the ring around them.
+   * Backwards only, so the inline styles of a throw win once it has landed.
+   * Once: app-cluster.tsx marks the list when they are all in.
+   */
+  .apps:not([data-landed]) .app {
+    animation: land calc(var(--dur-rise) * 1.25) var(--ease-out)
+      calc(var(--dur-exit) + var(--i) * var(--stagger) / 2) backwards;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: calc(-50% + (var(--x) - 50cqi) * 0.7)
+      calc(-50% + (var(--y) - 46cqi) * 0.7);
+    scale: 1.9;
   }
 }
 
 @keyframes drift {
   to {
     translate: 0 var(--drift, -5px);
+  }
+}
+
+/* ── The hint ───────────────────────────────────────────────────────── */
+
+/* Under the cluster's empty lower left, clear of every label that opens there. */
+@media (width >= 1000px) and (hover: hover) and (pointer: fine) {
+  .hint {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: calc(14cqi - var(--space-7));
+    margin-top: var(--space-6);
+    rotate: -3deg;
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
+  .hintArrow {
+    left: calc(100% + var(--space-2));
+    bottom: 0.4em;
+    width: 22px;
+    height: 30px;
   }
 }

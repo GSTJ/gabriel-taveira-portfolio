@@ -53,6 +53,11 @@ pnpm dev
 
 Open your browser and navigate to http://localhost:3000 to see the portfolio in action.
 
+### Icons and share cards
+
+- `pnpm get:og` renders the share cards. Run it after changing the headline, resume or links copy; `pnpm test` fails when they're out of date.
+- `pnpm get:icons` renders the favicon, Apple icon and manifest icons from `src/app/icon.svg`.
+
 ### Deployment
 
 Production runs on Vercel, deployed from `main` on every push. `www.gabrieltaveira.dev` is the primary domain and the apex redirects onto it, which is where `src/utils/site.ts` gets its host.

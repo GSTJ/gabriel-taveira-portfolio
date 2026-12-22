@@ -28,6 +28,9 @@ import { RESUME_AWARDS, RESUME_JOBS, RESUME_TALKS } from "./data";
 
 import "./resume.css";
 
+/** Only the two locales exist: `/anything.png` is a plain 404, not a locale. */
+export const dynamicParams = false;
+
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -36,8 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: "/resume",
+    card: "resume",
     title: t("title"),
-    description: t("summary", { years: yearsInIndustry() }),
+    description: t("description", { years: yearsInIndustry() }),
   });
 }
 

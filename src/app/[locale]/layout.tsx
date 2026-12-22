@@ -3,13 +3,11 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 
 import { Analytics } from "@vercel/analytics/react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
 import { ObservabilityProviders } from "@/components/observability/providers";
-import { yearsInIndustry } from "@/components/portfolio/lifeline";
 import { BODY_SCRIPT, HEAD_SCRIPT } from "@/components/portfolio/ui/boot";
 import { THEME_COLORS } from "@/components/portfolio/ui/theme";
-import { pageMetadata } from "@/utils/metadata";
 import { routing } from "@/utils/routing";
 import { SITE_URL } from "@/utils/site";
 
@@ -32,33 +30,15 @@ export const viewport: Viewport = {
   ],
 };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
-  /** Per locale, and kept under 160 characters for SERP truncation. */
-  const title = t("title");
-  const description = t("description", { years: yearsInIndustry() });
-
-  const home = await pageMetadata({ locale, title, description });
-
-  /** The home page's set. Every child page builds its own with pageMetadata. */
-  return {
-    ...home,
-    authors: [{ name: "Gabriel Taveira", url: SITE_URL }],
-    creator: "Gabriel Taveira",
-    publisher: "Gabriel Taveira",
-    alternates: {
-      ...home.alternates,
-      types: {
-        "application/pdf": [{ url: "/curriculum.pdf", title: "Resume PDF" }],
-      },
-    },
-  };
-}
+/**
+ * What every page shares. Titles, canonicals and cards belong to each page
+ * (`pageMetadata`), so the 404 doesn't inherit the home page's.
+ */
+export const metadata: Metadata = {
+  authors: [{ name: "Gabriel Taveira", url: SITE_URL }],
+  creator: "Gabriel Taveira",
+  publisher: "Gabriel Taveira",
+};
 
 const LocaleLayout = async ({
   children,

@@ -8,6 +8,9 @@ import { pageMetadata } from "@/utils/metadata";
 
 import { BrandFonts } from "../../brand-fonts";
 
+/** Only the two locales exist: `/anything.png` is a plain 404, not a locale. */
+export const dynamicParams = false;
+
 const COPY = {
   "en-US": {
     title: "Gabriel Taveira · Application Security",

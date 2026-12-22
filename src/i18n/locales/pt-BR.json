@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gabriel Taveira · Fractional CTO e líder de engenharia",
-    "description": "Fractional CTO e líder de engenharia pra times de produto: arquitetura, migrações, times e contratação. {years}+ anos, da infra do app da Coinbase a apps feitos do zero. Remoto.",
+    "description": "Fractional CTO e líder de engenharia: arquitetura, migrações, times e contratação. {years}+ anos, da infra do app da Coinbase a apps feitos do zero. Remoto.",
     "jobTitle": "Fractional CTO e consultor de engenharia",
     "worksFor": "Consultoria independente"
   },
@@ -58,6 +58,7 @@
     },
     "apps": {
       "label": "Apps em que trabalhei",
+      "hint": "vai, joga um",
       "items": {
         "meta": "Kustomer",
         "coinbase": "infra do app",
@@ -542,10 +543,22 @@
   },
   "links": {
     "title": "Gabriel Taveira.",
-    "sub": "Escolhe uma porta."
+    "sub": "Escolhe uma porta.",
+    "description": "Todos os links do Gabriel Taveira num lugar só: LinkedIn, GitHub, email, Medium e o Space Cast, o podcast que ele apresentou na Rocketseat."
+  },
+  "notFound": {
+    "metaTitle": "Página não encontrada · Gabriel Taveira",
+    "title": "Não tem nada <pen>neste endereço.</pen>",
+    "body": "O link pode ser antigo ou ter um erro de digitação. Estes aqui funcionam:",
+    "linksLabel": "Páginas que funcionam",
+    "home": "Início",
+    "projects": "Projetos",
+    "resume": "Currículo",
+    "contact": "Contato"
   },
   "resume": {
     "title": "Gabriel Taveira, Currículo",
+    "description": "Currículo de Gabriel Taveira, fractional CTO e líder de engenharia. {years}+ anos, da Coinbase à D-ID, e já teve 56 pessoas sob a gestão dele.",
     "role": "Fractional CTO · Líder de engenharia",
     "location": "Ribeirão Preto, Brasil · Remoto com times dos EUA",
     "summaryTitle": "Resumo",
