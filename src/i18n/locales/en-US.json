@@ -49,7 +49,7 @@
   },
   "hero": {
     "status": "Independent consultant",
-    "title": "I build apps and help teams <pen>build theirs.</pen>",
+    "title": "I build apps and help teams build theirs.",
     "body": "At my largest, <strong>56 people</strong> reported up to me. On Coinbase's app infrastructure team I helped with releases and the app's big migrations. Now I consult independently, build Curvinha and maintain libraries like magic-modal and safe-jsx.",
     "cta": {
       "getInTouch": "Get in touch",
@@ -58,7 +58,6 @@
     },
     "apps": {
       "label": "Apps I worked on",
-      "hint": "go on, throw one",
       "items": {
         "meta": "Kustomer",
         "coinbase": "app infrastructure",
@@ -548,7 +547,7 @@
   },
   "notFound": {
     "metaTitle": "Page not found · Gabriel Taveira",
-    "title": "There's nothing <pen>at this address.</pen>",
+    "title": "There's nothing at this address.",
     "body": "The link may be old, or the address has a typo. These still work:",
     "linksLabel": "Pages that work",
     "home": "Home",

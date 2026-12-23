@@ -251,7 +251,7 @@
  * [data-reveal]  below the fold. Hidden only once `.js` is on <html> (set in
  *                <head> before paint), shown by the boot script's observer
  *                the first time it is 12% into view. Never re-hides.
- * [data-draw]    a pen stroke or a margin note: drawn when it enters view.
+ * [data-draw]    a drawn line or a margin note: drawn when it enters view.
  *
  * `--i` is a sibling's index (staggered by `--stagger`, reading order) and
  * `--d` an extra offset in ms. Children inherit both, so a note inside the
@@ -300,59 +300,13 @@
   }
 }
 
-/* ── Pen underline ──────────────────────────────────────────────────── */
-
-.pen {
-  position: relative;
-  white-space: nowrap;
-}
-
-.pen-stroke {
-  position: absolute;
-  left: -0.02em;
-  right: -0.02em;
-  bottom: -0.16em;
-  width: calc(100% + 0.04em);
-  height: 0.28em;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.pen-stroke path {
-  fill: none;
-  stroke: var(--pen);
-  stroke-width: 3;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /*
-   * Non-scaling strokes dash in screen space, so `pathLength=1` stops being
-   * the full stroke once the phrase is wider than the 300-unit viewBox. A dash
-   * of 3 covers a phrase up to 3x that stretch.
-   */
-  .js .pen-stroke path {
-    stroke-dasharray: 3;
-    transition: stroke-dashoffset var(--dur-pen) var(--ease-pen) var(--delay);
-  }
-
-  .js .pen-stroke path + path {
-    transition-delay: calc(var(--delay) + var(--dur-pen) * 0.45);
-  }
-
-  .js .pen:not([data-in]) .pen-stroke path {
-    stroke-dashoffset: 3;
-  }
-}
-
 /*
  * ── Marginalia ─────────────────────────────────────────────────────────
  *
  * A handwritten note tied to an anchor phrase. At 1000px and up it sits in
  * the margin to the right of its `.annotated` block, on the anchor's line,
  * with an arrow pointing back. Below that it drops under the block on its own
- * line and the anchor gets a pen underline, so the sentence never breaks.
+ * line and the anchor gets a pen-blue underline, so the sentence never breaks.
  * One margin note per `.annotated` block.
  */
 

@@ -133,11 +133,6 @@
   z-index: 1;
 }
 
-/* The pen's hint that they can be thrown: a mouse and the cluster, or nothing. */
-.hint {
-  display: none;
-}
-
 @media (width >= 1000px) {
   .hero {
     display: grid;
@@ -153,20 +148,18 @@
   /* Hierarchy, not a flat scatter: the big names large in the middle, the
      rest orbiting smaller, his own apps tiny at the edge. Each icon is placed
      by its center in cqi, so the cluster scales with its column. */
-  .stage {
+  .apps {
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: center;
     container-type: inline-size;
+    margin-top: 0;
     position: relative;
     aspect-ratio: 1 / 0.92;
   }
 
   /* Each icon arrives on its own, so the list itself doesn't. */
-  .stage .apps {
-    position: absolute;
-    inset: 0;
-    margin-top: 0;
+  .hero .apps {
     animation: none;
   }
 
@@ -350,28 +343,5 @@
 @keyframes drift {
   to {
     translate: 0 var(--drift, -5px);
-  }
-}
-
-/* ── The hint ───────────────────────────────────────────────────────── */
-
-/* Under the cluster's empty lower left, clear of every label that opens there. */
-@media (width >= 1000px) and (hover: hover) and (pointer: fine) {
-  .hint {
-    display: block;
-    position: absolute;
-    top: 100%;
-    left: calc(14cqi - var(--space-7));
-    margin-top: var(--space-6);
-    rotate: -3deg;
-    transform-origin: left center;
-    pointer-events: none;
-  }
-
-  .hintArrow {
-    left: calc(100% + var(--space-2));
-    bottom: 0.4em;
-    width: 22px;
-    height: 30px;
   }
 }

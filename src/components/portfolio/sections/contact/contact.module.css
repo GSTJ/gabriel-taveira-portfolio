@@ -46,7 +46,6 @@
 .to {
   min-width: 0;
   font-weight: var(--fw-medium);
-  text-decoration: none;
 }
 
 .copyEmail {

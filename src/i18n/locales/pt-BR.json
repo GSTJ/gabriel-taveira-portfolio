@@ -49,7 +49,7 @@
   },
   "hero": {
     "status": "Consultor independente",
-    "title": "Faço apps e ajudo times a <pen>fazer os deles.</pen>",
+    "title": "Faço apps e ajudo times a fazer os deles.",
     "body": "Já cheguei a ter <strong>56 pessoas</strong> sob a minha gestão. No time de infra do app da Coinbase, ajudei nos releases e nas migrações grandes do app. Hoje sou consultor independente, construo a Curvinha e mantenho bibliotecas como magic-modal e safe-jsx.",
     "cta": {
       "getInTouch": "Fala comigo",
@@ -58,7 +58,6 @@
     },
     "apps": {
       "label": "Apps em que trabalhei",
-      "hint": "vai, joga um",
       "items": {
         "meta": "Kustomer",
         "coinbase": "infra do app",
@@ -548,7 +547,7 @@
   },
   "notFound": {
     "metaTitle": "Página não encontrada · Gabriel Taveira",
-    "title": "Não tem nada <pen>neste endereço.</pen>",
+    "title": "Não tem nada neste endereço.",
     "body": "O link pode ser antigo ou ter um erro de digitação. Estes aqui funcionam:",
     "linksLabel": "Páginas que funcionam",
     "home": "Início",

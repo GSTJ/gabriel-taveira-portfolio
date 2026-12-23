@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/utils/cn";
 
-import { PenUnderline } from "../../ui/pen-underline";
 import { EMAIL, EMAIL_ADDR, TOPICS, type Topic } from "./data";
 import { useToast } from "./toast";
 
@@ -109,7 +108,7 @@ export const Letter = ({ copy }: { copy: LetterCopy }) => {
         <p className={styles.headRow}>
           <span className={styles.key}>{copy.to}</span>
           <a id={addressId} className={styles.to} href={EMAIL}>
-            <PenUnderline delay={240}>{EMAIL_ADDR}</PenUnderline>
+            {EMAIL_ADDR}
           </a>
           <button
             type="button"

@@ -1,9 +1,6 @@
-import type { ReactNode } from "react";
-
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { enter } from "@/components/portfolio/ui/motion";
-import { PenUnderline } from "@/components/portfolio/ui/pen-underline";
 import { cn } from "@/utils/cn";
 
 import { BrandFonts } from "../brand-fonts";
@@ -11,10 +8,6 @@ import { StoredTheme } from "./stored-theme";
 
 import signed from "./links/links.module.css";
 import styles from "./not-found.module.css";
-
-const titleTags = {
-  pen: (chunks: ReactNode) => <PenUnderline delay={480}>{chunks}</PenUnderline>,
-};
 
 /**
  * A dead link, answered on the page's own paper, with the pages that work.
@@ -40,9 +33,7 @@ const NotFound = async () => {
       <a className={cn(signed.signature, styles.signature)} href={home}>
         <span className="visually-hidden">Gabriel Taveira</span>
       </a>
-      <h1 className={cn("t-display", styles.title)}>
-        {t.rich("title", titleTags)}
-      </h1>
+      <h1 className={cn("t-display", styles.title)}>{t("title")}</h1>
       <p className="t-lede" {...enter(120)}>
         {t("body")}
       </p>

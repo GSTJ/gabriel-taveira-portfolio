@@ -3,7 +3,7 @@
  * Everything else reads these. Documented in DESIGN.md.
  *
  * One accent: the blue of the pen Gabriel writes his margin notes with. It is
- * for his hand (notes, the pen underline), focus and selection. Nothing else.
+ * for his hand (notes, highlights), focus and selection. Nothing else.
  */
 
 :root {
@@ -134,7 +134,7 @@
   --dur-ui: 240ms; /* small state changes, theme crossfade */
   --dur-exit: 160ms; /* exits run faster than entries */
   --dur-arrow: 420ms; /* a note's arrow drawing */
-  --dur-pen: 640ms; /* the pen underline */
+  --dur-pen: 640ms; /* a drawn line, a highlight */
   --dur-enter: 700ms; /* text opacity + blur on arrival */
   --dur-note: 760ms; /* a note writing itself in */
   --dur-rise: 820ms; /* text translate on arrival */

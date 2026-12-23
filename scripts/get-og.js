@@ -29,16 +29,6 @@ const cardFile = (page, locale) => `public/og/${page}-${locale}.png`;
 const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-/** Two quick strokes under a phrase, the ones `<PenUnderline>` draws. */
-const pen = (phrase) =>
-  `<span class="pen">${phrase}<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M3 9C70 4 150 3 297 6"/><path d="M40 12c60-4 140-5 220-3"/></svg></span>`;
-
-/** `<pen>` in the locale string, the same tag the hero uses. */
-const headline = (title) =>
-  escapeHtml(title).replace(/&lt;pen&gt;(.*?)&lt;\/pen&gt;/, (_, phrase) =>
-    pen(phrase),
-  );
-
 const baseCss = () => `
   @font-face { font-family: Bricolage; src: url(${dataUri("src/app/fonts/bricolage.woff2", "font/woff2")}); font-weight: 300 700; font-stretch: 90% 100%; }
   * { margin: 0; padding: 0; box-sizing: border-box; list-style: none; }
@@ -48,9 +38,6 @@ const baseCss = () => `
     -webkit-mask: url(${dataUri("public/signature.svg", "image/svg+xml")}) left center / contain no-repeat; }
   .site { position: absolute; left: 68px; bottom: 44px; font-size: 34px; font-weight: 520; color: #47463f; }
   h1 { position: absolute; left: 64px; line-height: 0.98; letter-spacing: -0.036em; font-weight: 380; font-stretch: 92%; }
-  .pen { position: relative; white-space: nowrap; }
-  .pen svg { position: absolute; left: 0; bottom: -0.17em; width: 100%; height: 0.28em; overflow: visible; }
-  .pen path { fill: none; stroke: #2343c9; stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 `;
 
 const card = (css, body) =>
@@ -77,7 +64,7 @@ const home = ({ hero }) =>
     `h1 { top: 170px; width: 660px; font-size: 104px; text-wrap: balance; }
     .app { position: absolute; border-radius: 22.5%; translate: -50% -50%;
       box-shadow: 0 0 0 1px rgb(25 25 23 / 0.1), 0 2px 4px rgb(25 25 23 / 0.06), 0 22px 40px -20px rgb(25 25 23 / 0.35); }`,
-    `<h1>${headline(hero.title)}</h1>${APPS.map(
+    `<h1>${escapeHtml(hero.title)}</h1>${APPS.map(
       ({ id, x, y, size, turn }) =>
         `<img class="app" src="${dataUri(`public/hero/${id}.webp`, "image/webp")}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;rotate:${turn}deg">`,
     ).join("")}`,
@@ -105,7 +92,7 @@ const resume = ({ resume: copy, work }) => {
     .sheet h4 { margin-top: 13px; font-size: 17px; font-weight: 640; letter-spacing: -0.015em; }
     .sheet li { position: relative; margin-top: 3px; padding-left: 15px; font-size: 14.5px; line-height: 1.34; color: #47463f; }
     .sheet li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: #62615a; }`,
-    `<h1><b>${escapeHtml(name)}</b>${pen(escapeHtml(kind))}</h1>
+    `<h1><b>${escapeHtml(name)}</b>${escapeHtml(kind)}</h1>
     <p class="role">${escapeHtml(copy.role)}</p>
     <div class="sheet"><h2>${escapeHtml(name)}</h2><p>${escapeHtml(copy.role)}</p><h3>${escapeHtml(copy.experienceTitle)}</h3>${jobs
       .map(
