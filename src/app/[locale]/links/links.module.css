@@ -9,12 +9,42 @@
   margin-bottom: var(--space-7);
 }
 
-.hand {
-  font-family: var(--font-hand);
-  font-size: 2rem;
-  line-height: 1;
-  color: var(--pen);
+/*
+ * The nav's and the footer's signature (shell.module.css): same mask, same
+ * slant, written in on arrival by the same pen. The link keeps a full tap
+ * target; the ink is the pseudo-element, so the mask never hides the focus
+ * ring.
+ */
+.signature {
+  display: block;
+  width: fit-content;
   text-decoration: none;
+}
+
+.signature::before {
+  content: "";
+  display: block;
+  height: var(--sig-h, clamp(3.5rem, 1.6vw + 3.125rem, 4.5rem));
+  aspect-ratio: 3.974;
+  background: var(--sign);
+  mask: url("/signature.svg") center / contain no-repeat;
+  transform-origin: 0 75%;
+  rotate: -2deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature::before {
+    animation: write-in calc(var(--dur-note) * 1.5) var(--ease-pen) 200ms both;
+  }
+}
+
+@keyframes write-in {
+  from {
+    clip-path: inset(-30% 100% -30% -6%);
+  }
+  to {
+    clip-path: inset(-30% -12% -30% -6%);
+  }
 }
 
 .list {

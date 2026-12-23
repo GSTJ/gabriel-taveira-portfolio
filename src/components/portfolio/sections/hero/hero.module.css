@@ -35,9 +35,10 @@
 
 /*
  * Real icons of apps he worked on. Narrow: a compact row under the CTAs.
- * 1000px and up: a cluster in the hero's empty right column. Each links to
- * the row or card that says what he did; the label is its accessible name
- * and shows on hover or keyboard focus.
+ * 1000px and up: a cluster in the hero's empty right column, where they can be
+ * picked up and thrown (throwable.ts). Each links to the row or card that says
+ * what he did; the label is its accessible name and shows on hover or
+ * keyboard focus.
  */
 .apps {
   --icon: 2.5rem;
@@ -157,12 +158,53 @@
     aspect-ratio: 1 / 0.92;
   }
 
+  /* Each icon arrives on its own, so the list itself doesn't. */
+  .hero .apps {
+    animation: none;
+  }
+
+  /* throwable.ts moves an icon with inline `translate` and `rotate`. */
   .app {
     position: absolute;
     left: var(--x);
     top: var(--y);
     translate: -50% -50%;
     rotate: var(--r);
+  }
+
+  .app a {
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y; /* a finger still scrolls the page past them */
+    -webkit-touch-callout: none;
+  }
+
+  .app a:active {
+    cursor: grabbing;
+  }
+
+  .app img {
+    -webkit-user-drag: none;
+  }
+
+  /* A label belongs to an icon at rest. */
+  .app[data-away] .label {
+    visibility: hidden;
+  }
+
+  /* In the hand: lifted off the page, over everything. */
+  .app[data-held] {
+    z-index: 2;
+  }
+
+  .app[data-held] a,
+  .app[data-held] a:hover {
+    cursor: grabbing;
+    transform: scale(1.08);
+    box-shadow:
+      0 0 0 0.5px color-mix(in oklab, var(--ink) 14%, transparent),
+      0 2px 4px var(--shadow-near),
+      0 28px 40px -20px var(--shadow-far);
   }
 
   .app[data-tier="core"] {
@@ -271,8 +313,30 @@
     animation-duration: 10s;
   }
 
-  .app a:hover {
+  .app a:hover,
+  .app[data-held] a {
     animation-play-state: paused;
+  }
+
+  /*
+   * The arrival: a phone unlocking. Every icon falls into place from in front
+   * of the page and from farther out on its own line from the center, the big
+   * names first (they are first in the list), then the ring around them.
+   * Backwards only, so the inline styles of a throw win once it has landed.
+   * Once: app-cluster.tsx marks the list when they are all in.
+   */
+  .apps:not([data-landed]) .app {
+    animation: land calc(var(--dur-rise) * 1.25) var(--ease-out)
+      calc(var(--dur-exit) + var(--i) * var(--stagger) / 2) backwards;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: calc(-50% + (var(--x) - 50cqi) * 0.7)
+      calc(-50% + (var(--y) - 46cqi) * 0.7);
+    scale: 1.9;
   }
 }
 

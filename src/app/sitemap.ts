@@ -1,43 +1,29 @@
 import type { MetadataRoute } from "next";
 
+import { SITE_UPDATED } from "@/env";
+import { hreflang } from "@/utils/metadata";
 import { routing } from "@/utils/routing";
 import { SITE_URL } from "@/utils/site";
 
-/** The hreflang cluster for one path, every locale pointing at every other. */
-const languages = (path: string) =>
-  Object.fromEntries(
-    routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`]),
-  );
+/** Every indexable page, by its path after the locale. `/security` is unlisted. */
+const PAGES = [
+  { path: "", changeFrequency: "monthly", priority: 1 },
+  { path: "/resume", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/links", changeFrequency: "yearly", priority: 0.6 },
+] as const;
 
+/**
+ * `lastModified` is the deployed commit's date. It used to be the time of the
+ * daily rebuild, and Google stops reading `lastmod` on a site where every page
+ * claims to change every day.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const routes: MetadataRoute.Sitemap = [];
-
-  for (const locale of routing.locales) {
-    routes.push(
-      {
-        url: `${SITE_URL}/${locale}`,
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: locale === routing.defaultLocale ? 1 : 0.8,
-        alternates: { languages: languages("") },
-      },
-      {
-        url: `${SITE_URL}/${locale}/resume`,
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: 0.8,
-        alternates: { languages: languages("/resume") },
-      },
-      {
-        url: `${SITE_URL}/${locale}/links`,
-        lastModified: now,
-        changeFrequency: "yearly",
-        priority: 0.6,
-        alternates: { languages: languages("/links") },
-      },
-    );
-  }
-
-  return routes;
+  return routing.locales.flatMap((locale) =>
+    PAGES.map(({ path, ...page }) => ({
+      ...page,
+      url: `${SITE_URL}/${locale}${path}`,
+      lastModified: SITE_UPDATED,
+      alternates: { languages: hreflang(path) },
+    })),
+  );
 }

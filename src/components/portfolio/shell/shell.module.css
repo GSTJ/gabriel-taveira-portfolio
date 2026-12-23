@@ -593,9 +593,9 @@
 
 /*
  * Signed the first time it is in view (boot.ts marks it): the name writes in
- * left to right, then the flourish runs under it. The dash is 1.5 for the
- * same reason as the pen underline's 3: non-scaling strokes dash in screen
- * space, and the flourish never stretches past 1.5x its viewBox.
+ * left to right, then the flourish runs under it. The dash is 1.5, not 1:
+ * non-scaling strokes dash in screen space, and the flourish never stretches
+ * past 1.5x its viewBox.
  */
 @media (prefers-reduced-motion: no-preference) {
   :global(.js) .signName {

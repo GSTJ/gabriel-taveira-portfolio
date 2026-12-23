@@ -1314,3 +1314,27 @@
 .tourScreen:active {
   cursor: grabbing;
 }
+
+/* ── Landed on ──────────────────────────────────────────────────────── */
+
+/*
+ * Following a link to a project (a hero icon) runs his highlighter under its
+ * name once the scroll gets there, the same marker the quotes use.
+ */
+:is(.areaCv, .areaPg):target .mark {
+  --marker: color-mix(in oklab, var(--pen) 22%, transparent);
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 90% /
+    100% 0.5em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.areaCv, .areaPg):target .mark {
+    animation: mark var(--dur-pen) var(--ease-pen) var(--dur-enter) backwards;
+  }
+}
+
+@keyframes mark {
+  from {
+    background-size: 0 0.5em;
+  }
+}

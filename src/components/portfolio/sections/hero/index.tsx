@@ -8,23 +8,19 @@ import { cn } from "@/utils/cn";
 
 import { ArrowUpRight } from "../../ui/icons";
 import { enter } from "../../ui/motion";
-import { PenUnderline } from "../../ui/pen-underline";
+import { AppCluster } from "./app-cluster";
 import { HERO_APPS, HERO_LINKS } from "./data";
 
 import styles from "./hero.module.css";
 
-/** Rich-text renderers for the title and body, at module scope so each is one stable function. */
-const titleTags = {
-  pen: (chunks: ReactNode) => <PenUnderline delay={720}>{chunks}</PenUnderline>,
-};
-
+/** Rich-text renderers for the body, at module scope so each is one stable function. */
 const bodyTags = {
   strong: (chunks: ReactNode) => <strong>{chunks}</strong>,
 };
 
 /**
  * A short line in his voice, one paragraph of proof, the CTAs, then straight
- * into Projects. The pen underlines one phrase of the title and nothing else.
+ * into Projects.
  */
 export const HeroSection = async () => {
   const t = await getTranslations("hero");
@@ -35,10 +31,9 @@ export const HeroSection = async () => {
       className={cn("wrap", styles.hero)}
       aria-labelledby="hero-title"
     >
-      {/* No entrance: the headline is readable on first paint. The pen
-          underline inside it still draws itself in. */}
+      {/* No entrance: the headline is readable on first paint. */}
       <h1 id="hero-title" className={cn("t-display", styles.title)}>
-        {t.rich("title", titleTags)}
+        {t("title")}
       </h1>
 
       <div className={styles.body}>
@@ -64,7 +59,7 @@ export const HeroSection = async () => {
 
       {/* Pre-sized 192px webps, so no optimizer. Lazy and low priority: the
           lede stays the LCP and the box is sized before they arrive. */}
-      <ul className={styles.apps} aria-label={t("apps.label")} {...enter(360)}>
+      <AppCluster className={styles.apps} label={t("apps.label")}>
         {HERO_APPS.map((app, i) => (
           <li
             key={app.id}
@@ -88,7 +83,7 @@ export const HeroSection = async () => {
             </a>
           </li>
         ))}
-      </ul>
+      </AppCluster>
     </section>
   );
 };

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gabriel Taveira · Fractional CTO and engineering leader",
-    "description": "Fractional CTO and engineering leader for product teams: architecture, migrations, teams and hiring. {years}+ years, from Coinbase's app infra to apps built from zero. Remote from Brazil.",
+    "description": "Fractional CTO and engineering leader: architecture, migrations, teams and hiring. {years}+ years, from Coinbase's app infra to apps built from zero. Remote.",
     "jobTitle": "Fractional CTO and engineering consultant",
     "worksFor": "Independent consulting"
   },
@@ -49,7 +49,7 @@
   },
   "hero": {
     "status": "Independent consultant",
-    "title": "I build apps and help teams <pen>build theirs.</pen>",
+    "title": "I build apps and help teams build theirs.",
     "body": "At my largest, <strong>56 people</strong> reported up to me. On Coinbase's app infrastructure team I helped with releases and the app's big migrations. Now I consult independently, build Curvinha and maintain libraries like magic-modal and safe-jsx.",
     "cta": {
       "getInTouch": "Get in touch",
@@ -542,10 +542,22 @@
   },
   "links": {
     "title": "Gabriel Taveira.",
-    "sub": "Pick a doorway."
+    "sub": "Pick a doorway.",
+    "description": "All of Gabriel Taveira's links in one place: LinkedIn, GitHub, email, Medium and Space Cast, the podcast he hosted at Rocketseat."
+  },
+  "notFound": {
+    "metaTitle": "Page not found · Gabriel Taveira",
+    "title": "There's nothing at this address.",
+    "body": "The link may be old, or the address has a typo. These still work:",
+    "linksLabel": "Pages that work",
+    "home": "Home",
+    "projects": "Projects",
+    "resume": "Resume",
+    "contact": "Contact"
   },
   "resume": {
     "title": "Gabriel Taveira, Resume",
+    "description": "Gabriel Taveira's resume: fractional CTO and engineering leader. {years}+ years, from Coinbase to D-ID, and 56 people reporting up to him at the largest.",
     "role": "Fractional CTO · Engineering Leader",
     "location": "Ribeirão Preto, Brazil · Remote with US teams",
     "summaryTitle": "Summary",

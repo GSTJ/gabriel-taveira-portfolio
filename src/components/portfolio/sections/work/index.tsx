@@ -155,7 +155,9 @@ export const WorkSection = async () => {
             </p>
             <div className={styles.head}>
               <h3 className={styles.title}>
-                {keepHyphens(t(`items.${item.id}.title`))}
+                <span className={styles.mark}>
+                  {keepHyphens(t(`items.${item.id}.title`))}
+                </span>
               </h3>
               <p className="t-meta">{keepHyphens(orgs(item))}</p>
             </div>
@@ -177,7 +179,9 @@ export const WorkSection = async () => {
                 <Track item={item} />
               </p>
               <div className={styles.head}>
-                <h4 className={cn("t-small", styles.org)}>{orgs(item)}</h4>
+                <h4 className={cn("t-small", styles.org)}>
+                  <span className={styles.mark}>{orgs(item)}</span>
+                </h4>
                 <p className="t-meta">{t(`items.${item.id}.title`)}</p>
               </div>
               <p className="t-small">

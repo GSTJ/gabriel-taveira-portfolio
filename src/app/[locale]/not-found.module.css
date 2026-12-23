@@ -1,0 +1,24 @@
+/* One short column on the page's own gutters, set where the hero sets. */
+.page {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-6);
+  min-height: 100dvh;
+  padding-block: var(--space-8);
+}
+
+/* A touch over the nav's size: here it is the only chrome. */
+.signature {
+  --sig-h: 2.25rem;
+}
+
+.title {
+  max-width: 12em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
