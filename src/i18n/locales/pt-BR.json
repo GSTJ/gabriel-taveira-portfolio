@@ -34,7 +34,7 @@
     "newTab": "abre em uma nova aba",
     "footer": {
       "closing": "Valeu por ler até aqui.",
-      "tagline": "Faço apps e ajudo times a fazer os deles.",
+      "tagline": "Resolvo problemas difíceis e lidero times que resolvem os seus.",
       "site": "Site",
       "elsewhere": "Por aí",
       "files": "Arquivos",
@@ -49,7 +49,7 @@
   },
   "hero": {
     "status": "Consultor independente",
-    "title": "Faço apps e ajudo times a fazer os deles.",
+    "title": "Resolvo problemas difíceis e lidero times que resolvem os seus.",
     "body": "Já cheguei a ter <strong>56 pessoas</strong> sob a minha gestão. No time de infra do app da Coinbase, ajudei nos releases e nas migrações grandes do app. Hoje sou consultor independente, construo a Curvinha e mantenho bibliotecas como magic-modal e safe-jsx.",
     "cta": {
       "getInTouch": "Fala comigo",

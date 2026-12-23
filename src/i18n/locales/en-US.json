@@ -34,7 +34,7 @@
     "newTab": "opens in a new tab",
     "footer": {
       "closing": "Thanks for reading this far.",
-      "tagline": "I build apps and help teams build theirs.",
+      "tagline": "I solve hard problems and manage teams that solve yours.",
       "site": "Site",
       "elsewhere": "Elsewhere",
       "files": "Files",
@@ -49,7 +49,7 @@
   },
   "hero": {
     "status": "Independent consultant",
-    "title": "I build apps and help teams build theirs.",
+    "title": "I solve hard problems and manage teams that solve yours.",
     "body": "At my largest, <strong>56 people</strong> reported up to me. On Coinbase's app infrastructure team I helped with releases and the app's big migrations. Now I consult independently, build Curvinha and maintain libraries like magic-modal and safe-jsx.",
     "cta": {
       "getInTouch": "Get in touch",
