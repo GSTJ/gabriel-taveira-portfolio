@@ -138,6 +138,7 @@
       },
       "magicModal": {
         "title": "magic-modal",
+        "preview": "Use await pra abrir um modal no React Native ou na web.",
         "body": "Um modal mágico que você pode dar await de qualquer lugar: React Native, Expo e web.",
         "comment": "// espera aqui até o modal fechar",
         "label": "Exemplo · nada é enviado",
@@ -183,6 +184,7 @@
       },
       "pegada": {
         "title": "Pegada",
+        "preview": "Um app de encontros pra cachorros, com código aberto.",
         "role": "Fundador",
         "body": "Um app de encontros pra cachorros no iOS e no Android. Eu fiz com Expo e React Native, coloquei na App Store em 2023 e abri o código em 2025.",
         "facts": {
@@ -232,7 +234,8 @@
       }
     },
     "npm": {
-      "title": "<big>{count} mil+</big> downloads no npm",
+      "label": "Downloads no npm",
+      "count": "{count} mil+",
       "stars": "E {count} estrelas no GitHub nos repositórios desses pacotes.",
       "rows": {
         "magicModal": "os dois nomes, react-native-magic-modal incluso",
@@ -315,96 +318,64 @@
   },
   "services": {
     "title": "Como posso ajudar.",
-    "sub": "Projetos com escopo fechado ou liderança interina, remoto com times dos EUA.",
-    "proofs": {
-      "label": "Onde fiz isso",
-      "work": "Histórico",
-      "pr": "{name} PR #{number}"
-    },
     "items": {
-      "audit": {
-        "title": "Revisão de arquitetura do app",
-        "body": "Descubro por que o app tá lento, por que todo release dá medo e o que os testes deixam passar. Você sai com um plano em ordem de risco que o time toca sem mim.",
-        "receipts": {
-          "coinbase": {
-            "figure": "25% → 45%",
-            "text": "de cobertura de testes nos arquivos do time"
-          },
-          "groundswell": {
-            "figure": "30% → 80%+",
-            "text": "de cobertura, depois de apagar 16 mil linhas de testes frágeis"
-          }
+      "leadership": {
+        "need": "Precisamos de liderança",
+        "title": "Liderança interina de engenharia",
+        "body": "Lidero o time enquanto você contrata. Defino o roadmap com o time de produto, reviso os pull requests mais complexos e conduzo as entrevistas.",
+        "teams": {
+          "figure": "6 times",
+          "text": "sob minha liderança ao mesmo tempo"
+        },
+        "people": {
+          "figure": "56 pessoas",
+          "text": "sob minha gestão direta e indireta"
         }
       },
       "migrations": {
-        "title": "Migrações grandes sem congelar o roadmap",
-        "body": "Expo Prebuild, nova arquitetura do React Native, React Compiler. A migração anda junto com o time, e as features não param de sair.",
-        "receipts": {
-          "coinbase": {
-            "figure": "4",
-            "text": "migrações grandes em que ajudei: Expo Prebuild, nova arquitetura, React Compiler e design system"
-          },
-          "alfred": {
-            "figure": "90+",
-            "text": "franquias passaram de Ionic pra React Native, com o app antigo no ar nos 6 meses de transição"
-          }
-        }
+        "need": "A migração travou",
+        "title": "Migração de apps",
+        "body": "Divido a migração em mudanças que o time consegue publicar entre uma entrega e outra. Assumo a parte mais arriscada primeiro e planejo a virada com você.",
+        "figure": "90+",
+        "text": "franquias continuaram usando o app enquanto eu liderava a migração de Ionic pra React Native."
       },
-      "leadership": {
-        "title": "Líder de engenharia sob demanda",
-        "body": "Seguro a liderança enquanto você contrata: rituais, padrão de code review, roadmap e o processo seletivo. Quem você contratar chega num time que já anda sozinho.",
-        "receipts": {
-          "teams": {
-            "figure": "6",
-            "text": "times ao mesmo tempo sob a minha liderança"
-          },
-          "people": {
-            "figure": "56",
-            "text": "pessoas sob a minha gestão, no auge"
-          },
-          "did": {
-            "figure": "{rating}",
-            "text": "estrelas na App Store pro app da D-ID, que construí do zero como Lead Engineer"
-          }
-        }
+      "audit": {
+        "need": "Dá medo de lançar",
+        "title": "Revisão da arquitetura do app",
+        "body": "Rastreio um bug recente do pull request até a produção. Você recebe uma lista curta de correções em ordem de risco e um plano de quem vai cuidar de cada uma.",
+        "figure": "80%+",
+        "text": "de cobertura de testes. Comecei com 30% e substituí 16 mil linhas de testes frágeis."
       },
       "systems": {
-        "title": "Design systems e experiência de dev",
-        "body": "Uma biblioteca de componentes que o time usa de verdade: cada tela nova sai mais rápido e com a cara do resto do app.",
-        "receipts": {
-          "mozeic": {
-            "figure": "{mozeic} mil+",
-            "text": "downloads no npm. Co-escrevi o código do Mozeic, o design system do Zé"
-          },
-          "kustomer": {
-            "figure": "Open source",
-            "text": "o design system e os SDKs que fiz pra devs de fora integrarem com a Kustomer"
-          }
-        }
+        "need": "Cada tela tem uma cara",
+        "title": "Componentes compartilhados",
+        "body": "Começo por uma tela que os times vivem refazendo. A gente cria componentes compartilhados e documenta os padrões que o próximo time vai usar.",
+        "figure": "{mozeic} mil+",
+        "text": "downloads no npm do Mozeic, o design system que ajudei a criar no Zé Delivery."
       }
     },
     "engagement": {
-      "title": "Como funciona um projeto.",
+      "title": "Como funciona um projeto",
       "steps": {
         "review": {
           "title": "Diagnóstico",
           "body": "Leio o código, o pipeline de release e o backlog, e converso com quem cuida de cada um.",
-          "out": "Uma lista do que está travando vocês, ordenada por risco"
+          "out": "Uma lista do que está travando o time, em ordem de risco"
         },
         "plan": {
           "title": "Plano",
-          "body": "Um plano curto por escrito: o que corrigir primeiro, quanto custa e o que pode esperar.",
-          "out": "Um plano escrito, em ordem e com custo"
+          "body": "A gente decide o que pode esperar e o que precisa entrar na próxima versão.",
+          "out": "Um plano por escrito com custos e prioridades"
         },
         "ship": {
           "title": "Execução",
-          "body": "Trabalho dentro do seu time começando pela parte mais arriscada: a migração, as telas lentas, o trem de release.",
+          "body": "Trabalho com o seu time na mudança mais arriscada primeiro.",
           "out": "Pull requests no seu repo, revisados pelo seu time"
         },
         "handoff": {
-          "title": "Passagem",
-          "body": "Documentação, padrões de review e alguém do seu time dono de cada parte.",
-          "out": "Um time que segue sem mim"
+          "title": "Transição",
+          "body": "Documento as decisões e combino com o time quem vai cuidar de cada parte.",
+          "out": "Responsáveis definidos, documentação e padrões de revisão"
         }
       },
       "out": "Você recebe"

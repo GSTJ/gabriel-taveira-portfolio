@@ -138,6 +138,7 @@
       },
       "magicModal": {
         "title": "magic-modal",
+        "preview": "Await a modal in React Native or on the web.",
         "body": "A magic modal you can await from anywhere: React Native, Expo, and the web.",
         "comment": "// waits here until the modal closes",
         "label": "Example · nothing is sent",
@@ -183,6 +184,7 @@
       },
       "pegada": {
         "title": "Pegada",
+        "preview": "An open-source dating app for dogs.",
         "role": "Founder",
         "body": "A dating app for dogs on iOS and Android. I built it with Expo and React Native, put it on the App Store in 2023 and open-sourced it in 2025.",
         "facts": {
@@ -232,7 +234,8 @@
       }
     },
     "npm": {
-      "title": "<big>{count}k+</big> npm downloads",
+      "label": "npm downloads",
+      "count": "{count}k+",
       "stars": "Plus {count} GitHub stars on these packages' repos.",
       "rows": {
         "magicModal": "both names, react-native-magic-modal included",
@@ -315,96 +318,64 @@
   },
   "services": {
     "title": "How I can help.",
-    "sub": "Scoped projects or interim leadership, remote with US teams.",
-    "proofs": {
-      "label": "Where I did it",
-      "work": "Work history",
-      "pr": "{name} PR #{number}"
-    },
     "items": {
-      "audit": {
-        "title": "App architecture review",
-        "body": "I find out why the app is slow, why every release feels risky, and what the tests let through. You leave with a plan, ranked by risk, that your team runs without me.",
-        "receipts": {
-          "coinbase": {
-            "figure": "25% → 45%",
-            "text": "test coverage on team-owned files"
-          },
-          "groundswell": {
-            "figure": "30% → 80%+",
-            "text": "test coverage, after deleting 16k lines of brittle tests"
-          }
+      "leadership": {
+        "need": "We need a lead",
+        "title": "Interim engineering lead",
+        "body": "I lead the team while you hire. I set the roadmap with product, review the trickiest pull requests and run the interviews.",
+        "teams": {
+          "figure": "6 teams",
+          "text": "led at once"
+        },
+        "people": {
+          "figure": "56 people",
+          "text": "reported up to me"
         }
       },
       "migrations": {
-        "title": "Big migrations without freezing the roadmap",
-        "body": "Expo Prebuild, React Native's new architecture, React Compiler. The migration runs alongside your team, and features keep shipping.",
-        "receipts": {
-          "coinbase": {
-            "figure": "4",
-            "text": "big migrations I helped with: Expo Prebuild, the new architecture, React Compiler, and the design system"
-          },
-          "alfred": {
-            "figure": "90+",
-            "text": "franchises moved from Ionic to React Native, with the old app live through a 6‑month cutover"
-          }
-        }
+        "need": "Our upgrade is stuck",
+        "title": "Mobile migrations",
+        "body": "I split the upgrade into changes your team can ship between features. I take on the riskiest part first and plan the cutover with you.",
+        "figure": "90+",
+        "text": "franchises kept using the app while I led the move from Ionic to React Native."
       },
-      "leadership": {
-        "title": "Fractional engineering lead",
-        "body": "I lead the team while you hire: rituals, code review standards, the roadmap, and the hiring loop. Whoever you hire walks into a team that already runs.",
-        "receipts": {
-          "teams": {
-            "figure": "6",
-            "text": "teams at once under my lead"
-          },
-          "people": {
-            "figure": "56",
-            "text": "people reported up to me at my largest"
-          },
-          "did": {
-            "figure": "{rating}",
-            "text": "App Store stars on D-ID's app, which I built from zero as Lead Engineer"
-          }
-        }
+      "audit": {
+        "need": "Releases feel risky",
+        "title": "App architecture review",
+        "body": "I trace a recent bug from the pull request to production. You get a short list of fixes, ranked by risk, and a plan for who should tackle each one.",
+        "figure": "80%+",
+        "text": "test coverage, up from 30% after I replaced 16,000 lines of brittle tests."
       },
       "systems": {
-        "title": "Design systems and developer experience",
-        "body": "A component library your teams actually use, so every new screen ships faster and looks like the rest of the app.",
-        "receipts": {
-          "mozeic": {
-            "figure": "{mozeic}k+",
-            "text": "npm downloads. Co-wrote Mozeic's code, Zé's in-house design system"
-          },
-          "kustomer": {
-            "figure": "Open source",
-            "text": "design system and SDKs I built for outside developers integrating with Kustomer"
-          }
-        }
+        "need": "Our UI is inconsistent",
+        "title": "Shared components",
+        "body": "I start with a screen your teams keep rebuilding. We move it onto shared components and document the patterns the next team will need.",
+        "figure": "{mozeic}k+",
+        "text": "npm downloads for Mozeic, the design system I co-wrote at Zé Delivery."
       }
     },
     "engagement": {
-      "title": "How an engagement runs.",
+      "title": "How an engagement works",
       "steps": {
         "review": {
           "title": "Review",
-          "body": "I read the code, the release pipeline, and the backlog, and talk to whoever owns each one.",
+          "body": "I read the code, the release pipeline and the backlog, and talk to whoever owns each one.",
           "out": "A list of what's slowing you down, ranked by risk"
         },
         "plan": {
           "title": "Plan",
-          "body": "A short written plan: what to fix first, what it costs, and what can wait.",
-          "out": "A written plan, in order and costed"
+          "body": "We decide which fixes can wait and which ones need to go into the next release.",
+          "out": "A written plan with costs and priorities"
         },
         "ship": {
           "title": "Ship",
-          "body": "I work inside your team on the riskiest part first: the migration, the slow screens, the release train.",
+          "body": "I work with your team on the riskiest change first.",
           "out": "Pull requests in your repo, reviewed by your team"
         },
         "handoff": {
           "title": "Hand off",
-          "body": "Docs, review standards, and an owner on your team for each piece.",
-          "out": "A team that keeps it running without me"
+          "body": "I document the decisions and agree on who owns each part with your team.",
+          "out": "Named owners, documentation and review standards"
         }
       },
       "out": "You get"

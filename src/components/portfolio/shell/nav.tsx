@@ -22,9 +22,9 @@ export const Nav = async () => {
         <NavLinks
           label={t("label")}
           labels={{
+            services: t("sections.services"),
             projects: t("sections.projects"),
             work: t("sections.work"),
-            services: t("sections.services"),
             contact: t("sections.contact"),
           }}
         />

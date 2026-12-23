@@ -68,7 +68,7 @@
 .bar {
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr auto auto auto;
+  grid-template-columns: auto 1fr auto max-content auto;
   grid-template-areas: "brand links lang theme cta";
   align-items: center;
   column-gap: var(--space-3);
@@ -424,7 +424,13 @@
   }
 }
 
-/* Narrow: section links and the language switch get their own row. */
+/* The contact button already covers this link on smaller tablets. */
+@media (760px <= width < 860px) {
+  .links .ctaTwin {
+    display: none;
+  }
+}
+
 /*
  * Narrow screens: one row. The section links go (the page is a scroll away),
  * and the switches fold to one round button each, offering the other choice:
@@ -524,7 +530,7 @@
  * settles into a slightly deeper tone on the way down.
  */
 .footer {
-  padding-block: var(--space-9) var(--space-6);
+  padding-block: var(--space-6);
   background: linear-gradient(
     to bottom,
     transparent,
@@ -716,10 +722,6 @@
 
 /* Narrow: the sign-off on its own row, the three columns two by two under it. */
 @media (width < 760px) {
-  .footer {
-    padding-top: var(--space-8);
-  }
-
   .footCols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6) var(--space-5);

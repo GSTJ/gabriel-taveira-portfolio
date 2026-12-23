@@ -1,103 +1,93 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/utils/cn";
 
-import { ArrowUpRight } from "../../ui/icons";
 import { reveal, timingStyle } from "../../ui/motion";
-import { WORK, workDates, workOrgs } from "../work/data";
+import { WORK, workDates } from "../work/data";
 import { getFigures } from "../work/figures";
-import { ArrowUp } from "./arrow-up";
-import {
-  ENGAGEMENT_STEPS,
-  type ReceiptSource,
-  SERVICES,
-  type ServiceItem,
-} from "./data";
+import { ENGAGEMENT_STEPS, SERVICES } from "./data";
+import { ServicePicker } from "./service-picker";
 
 import styles from "./services.module.css";
 
-type Cite = { href: string; label: string; dates?: string; external?: true };
+type Service = (typeof SERVICES)[number];
 
-/** The arrow rides on the last word, so it never wraps onto a line alone. */
-const citeText = ({ label, dates, external }: Cite) => {
-  const arrow = external ? <ArrowUpRight /> : <ArrowUp />;
-  const glue = (text: ReactNode) => (
-    <span className={styles.glue}>
-      {text}
-      {arrow}
-    </span>
-  );
-  if (dates) {
-    return (
-      <>
-        {label} {glue(<span className={cn("num", styles.dates)}>{dates}</span>)}
-      </>
-    );
-  }
-  const cut = label.lastIndexOf(" ");
-  return (
+const icons: Record<Service["id"], ReactNode> = {
+  leadership: (
     <>
-      {label.slice(0, cut + 1)}
-      {glue(label.slice(cut + 1))}
+      <circle cx="9" cy="7" r="3.2" />
+      <path d="M2 20v-2c0-3 3-5 7-5s7 2 7 5v2M15 4a3.3 3.3 0 0 1 0 6.5M18 14c2.6.8 4 2 4 5v1" />
     </>
-  );
+  ),
+  migrations: <path d="M4 7h16m-5-5 5 5-5 5m5 5H4m5-5-5 5 5 5" />,
+  audit: (
+    <>
+      <circle cx="10" cy="10" r="7" />
+      <path d="m15 15 6 6M7 10h6m-3-3v6" />
+    </>
+  ),
+  systems: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.7" />
+      <rect x="14" y="3" width="7" height="7" rx="1.7" />
+      <rect x="3" y="14" width="7" height="7" rx="1.7" />
+      <rect x="14" y="14" width="7" height="7" rx="1.7" />
+    </>
+  ),
 };
 
-/** The four offers, each with dated outcomes that link to their source, then how an engagement runs. */
+/** Native radios keep the picker keyboard operable before hydration. */
 export const ServicesSection = async () => {
   const t = await getTranslations("services");
   const tWork = await getTranslations("work");
   const { params } = await getFigures(await getLocale());
 
-  const cite = (source: ReceiptSource): Cite => {
-    if ("pr" in source) {
-      const { repo, name, number, year } = source.pr;
-      return {
-        href: `https://github.com/${repo}/pull/${number}`,
-        label: t("proofs.pr", { name, number }),
-        dates: String(year),
-        external: true,
-      };
+  const proof = (service: Service) => {
+    if (service.id === "leadership") {
+      return (
+        <ul className={cn(styles.proof, styles.metrics)}>
+          {(["teams", "people"] as const).map((key) => (
+            <li key={key}>
+              <strong className={cn("num", styles.figure)}>
+                {t(`items.leadership.${key}.figure`)}
+              </strong>{" "}
+              {t(`items.leadership.${key}.text`)}
+            </li>
+          ))}
+        </ul>
+      );
     }
-    if (source.work === "all")
-      return { href: "#work", label: t("proofs.work") };
-    const job = WORK.find((item) => item.id === source.work);
-    if (!job) throw new Error(`Unknown work row: ${source.work}`);
-    return {
-      href: `#work-${job.id}`,
-      label: workOrgs(job, tWork("independent"))[0] ?? "",
-      dates: workDates(job, tWork("present")),
-    };
-  };
 
-  /** Figure first, so the column of numbers is what a skim lands on. */
-  const receipts = (service: ServiceItem) => (
-    <ul className={styles.receipts}>
-      {service.receipts.map((receipt, index) => {
-        const source = cite(receipt.source);
-        const key = `items.${service.id}.receipts.${receipt.id}` as const;
-        return (
-          <li
-            key={receipt.id}
-            className={styles.receipt}
-            {...reveal(index + 1)}
-          >
-            <strong className={cn("num", styles.figure)}>
-              {t(`${key}.figure`, params)}
-            </strong>{" "}
-            <span className={cn("t-small", styles.text)}>
-              {t(`${key}.text`)}
-            </span>
-            <a className={cn("t-meta", styles.cite)} href={source.href}>
-              {citeText(source)}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
+    const job = WORK.find((item) => item.id === service.work);
+    if (!job) throw new Error(`Unknown work row: ${service.work}`);
+    return (
+      <div className={styles.proof}>
+        <strong className={cn("num", styles.figure)}>
+          {t(`items.${service.id}.figure`, params)}
+        </strong>
+        <div>
+          <p>{t(`items.${service.id}.text`)}</p>
+          <a href={`#work-${job.id}`} className={cn("t-meta", styles.cite)}>
+            {job.orgs[0]}{" "}
+            <span className="num">{workDates(job, tWork("present"))}</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section
@@ -109,28 +99,47 @@ export const ServicesSection = async () => {
         <h2 id="services-title" className="t-h2">
           {t("title")}
         </h2>
-        <p>{t("sub")}</p>
       </div>
-      <ul className={styles.offers}>
+      <ServicePicker>
         {SERVICES.map((service) => (
-          <li key={service.id} className={styles.offer} {...reveal()}>
-            <h3 className="t-title">{t(`items.${service.id}.title`)}</h3>
-            <p className={cn("t-body", styles.body)}>
-              {t(`items.${service.id}.body`)}
-            </p>
-            <div className={styles.proof}>
-              <p className={cn("t-meta", styles.proofLabel)}>
-                {t("proofs.label")}
-              </p>
-              {receipts(service)}
+          <Fragment key={service.id}>
+            <label className={styles.option}>
+              <input
+                type="radio"
+                name="service"
+                value={service.id}
+                defaultChecked={service.id === "leadership"}
+                aria-controls={`service-${service.id}`}
+              />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {icons[service.id]}
+              </svg>
+              {t(`items.${service.id}.need`)}
+            </label>
+            <div id={`service-${service.id}`} className={styles.panel}>
+              <div>
+                <h3 className={styles.title}>
+                  {t(`items.${service.id}.title`)}
+                </h3>
+                <p className={cn("t-body", styles.body)}>
+                  {t(`items.${service.id}.body`)}
+                </p>
+              </div>
+              {proof(service)}
             </div>
-          </li>
+          </Fragment>
         ))}
-      </ul>
-      <div className={styles.flow}>
-        <h3 className={cn("t-title", styles.flowTitle)} {...reveal()}>
-          {t("engagement.title")}
-        </h3>
+      </ServicePicker>
+      <details className={styles.flow}>
+        <summary>{t("engagement.title")}</summary>
         <ol className={styles.steps} data-draw="" suppressHydrationWarning>
           {ENGAGEMENT_STEPS.map((step, index) => (
             <li key={step} style={timingStyle({ index })}>
@@ -147,7 +156,7 @@ export const ServicesSection = async () => {
             </li>
           ))}
         </ol>
-      </div>
+      </details>
     </section>
   );
 };

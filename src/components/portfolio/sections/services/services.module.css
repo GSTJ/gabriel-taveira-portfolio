@@ -1,154 +1,225 @@
-/* ── Offers ─────────────────────────────────────────────────────────── */
-
+/* Each control immediately precedes its answer in reading order. */
 .offers {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--r-xl);
+  background: var(--paper-2);
 }
 
-.offer {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  padding-block: var(--space-5) var(--space-6);
-  border-top: 1px solid var(--rule);
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-7);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-lg);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-title);
+  cursor: pointer;
+}
+
+.option svg {
+  flex: none;
+  width: var(--fs-title);
+  height: var(--fs-title);
+  color: var(--ink-2);
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.option:has(:checked) {
+  background: var(--panel);
+  font-weight: var(--fw-strong);
+}
+
+.option:has(:checked) svg {
+  color: var(--pen);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option:not(:has(:checked)):hover {
+    background: color-mix(in oklab, var(--panel) 60%, transparent);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-5);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+
+.title {
+  font-size: clamp(var(--fs-title), 2.4vw, var(--space-6));
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-title);
+  font-weight: var(--fw-heading);
 }
 
 .body {
+  margin-top: var(--space-2);
   max-width: var(--measure);
 }
 
 .proof {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-  margin-top: var(--space-4);
-}
-
-/*
- * A ledger of receipts: the figures share one column so they read down like
- * a stack of numbers, and each line finishes the figure's sentence beside it.
- */
-.receipts {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--space-4);
-  max-width: var(--measure);
-}
-
-.receipt {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  row-gap: var(--space-1);
-  align-items: baseline;
-  padding-block: var(--space-3);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--rule);
+  font-size: var(--fs-small);
+  line-height: var(--lh-lede);
+  color: var(--ink-2);
 }
 
-.receipt:last-child {
-  border-bottom: 1px solid var(--rule);
+.proof > div {
+  flex: 1 1 var(--space-10);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
 }
 
 .figure {
-  color: var(--ink);
-  font-size: var(--fs-title);
-  line-height: var(--lh-title);
-  letter-spacing: var(--tr-title);
-  font-weight: var(--fw-medium);
-  white-space: nowrap;
+  display: block;
+  font-size: clamp(var(--fs-title), 3.3vw, var(--fs-h2));
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tr-h2);
 }
 
-.text {
-  text-wrap: pretty;
+.metrics .figure {
+  margin-bottom: var(--space-1);
 }
 
-/* From 600px the figures get their own column, one width for every offer. */
-@media (min-width: 600px) {
-  .receipts {
-    grid-template-columns: calc(var(--fs-title) * 7) minmax(0, 1fr);
-  }
-
-  .figure {
-    grid-row: span 2;
-  }
-
-  .cite {
-    grid-column: 2;
-  }
-}
-
-/* A citation: up when the proof is a row above, up-right when it leaves the page. */
 .cite {
-  justify-self: start;
-  color: var(--ink-3);
-  text-decoration-line: underline;
-  text-decoration-color: var(--rule-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition:
-    color var(--dur-hover) ease,
-    text-decoration-color var(--dur-hover) ease;
-}
-
-.glue {
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
 }
 
 .cite svg {
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  margin-left: 0.3em;
-  vertical-align: -0.1em;
-  transition: transform var(--dur-ui) var(--ease-out);
+  width: 1em;
+  height: 1em;
 }
 
-.dates {
-  color: var(--ink-3);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cite:hover {
-    color: var(--ink);
-    text-decoration-color: currentColor;
+@media (width < 760px) {
+  .option:not(:has(:checked))::after {
+    content: "";
+    flex: none;
+    width: var(--space-2);
+    height: var(--space-2);
+    border-right: 1px solid var(--ink-2);
+    border-bottom: 1px solid var(--ink-2);
+    margin-left: auto;
+    transform: rotate(45deg);
   }
 
-  .cite[href^="#"]:hover svg {
-    transform: translateY(-2px);
+  .option:has(:checked) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
-  .cite:not([href^="#"]):hover svg {
-    transform: translate(2px, -2px);
-  }
-}
-
-/* One row per offer from 1000px, read across: what, how, where it was done. */
-@media (min-width: 1000px) {
-  .offer {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr);
-    gap: var(--space-6);
-    padding-block: var(--space-6) var(--space-7);
+  .option:not(:has(:checked)) + .panel {
+    display: none;
   }
 
-  .proof {
-    margin-top: 0;
+  .panel {
+    margin-top: calc(-1 * var(--space-1));
+    padding: var(--space-2) var(--space-4) var(--space-5);
+    gap: var(--space-4);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 
-  /* Sits on the title's first line, like the body beside it. */
-  .proofLabel {
-    line-height: var(--lh-title);
+  .figure {
+    font-size: clamp(var(--fs-title), 6.7vw, var(--space-6));
+  }
+
+  .metrics {
+    font-size: var(--fs-meta);
   }
 }
 
-/* ── How an engagement runs ─────────────────────────────────────────── */
+/* Leave room for "56 pessoas" on narrow phones. */
+@media (width < 360px) {
+  .metrics {
+    grid-template-columns: 9fr 11fr;
+  }
+}
+
+/* The panels share one cell, sized to the tallest answer so picking another
+   service never moves the controls. Hidden answers leave keyboard navigation. */
+@media (width >= 760px) {
+  .offers {
+    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+    grid-template-rows: repeat(4, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  .option {
+    grid-column: 1;
+    min-height: var(--space-8);
+    padding: var(--space-4);
+    font-size: var(--fs-lede);
+    letter-spacing: var(--tr-body);
+  }
+
+  .panel {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    padding: clamp(var(--space-5), 3vw, var(--space-6));
+  }
+
+  .option:not(:has(:checked)) + .panel {
+    visibility: hidden;
+  }
+}
 
 .flow {
-  display: grid;
-  gap: var(--space-2);
-  margin-top: var(--sec-head-gap);
+  margin-top: var(--space-2);
 }
 
-.flowTitle {
-  font-weight: var(--fw-strong);
+.flow summary {
+  width: fit-content;
+  cursor: pointer;
+  padding-block: var(--space-3);
+  font-weight: var(--fw-medium);
+}
+
+.flow summary::marker {
+  color: var(--ink-2);
+  font-size: var(--fs-meta);
 }
 
 /*
@@ -182,7 +253,7 @@
   border-top: 1px solid var(--rule);
 }
 
-.out .t-small {
+.out > :last-child {
   color: var(--ink);
   font-weight: var(--fw-medium);
 }

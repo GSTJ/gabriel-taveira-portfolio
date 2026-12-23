@@ -18,10 +18,7 @@ const bodyTags = {
   strong: (chunks: ReactNode) => <strong>{chunks}</strong>,
 };
 
-/**
- * A short line in his voice, one paragraph of proof, the CTAs, then straight
- * into Projects.
- */
+/** A short introduction and the apps behind it. */
 export const HeroSection = async () => {
   const t = await getTranslations("hero");
 

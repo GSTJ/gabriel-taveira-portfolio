@@ -1,6 +1,6 @@
 # Sections: who owns what
 
-The home page is six slots, in this order, each with a stable id: `hero`, `projects`, `work`, `services`, `notes`, `contact`. Each one is its own folder. Six agents can work at once as long as each stays inside its own folder, its own locale key, and its own `public/` folder.
+The home page runs from `hero` through `services`, `projects`, `work`, `notes` and `contact`. Brandon's recommendation follows services and Patrick's follows work. Each section has its own folder. Six agents can work at once as long as each stays inside its own folder, its own locale key, and its own `public/` folder.
 
 Read first: `DESIGN.md` (tokens, type roles, motion, do's and don'ts), `PRODUCT.md` (who it is for, hard content rules), `/Users/gabrieltaveira/Desktop/gabriel-site/direcoes/C/` (the chosen direction) and `DECISION.md` next to it (grafts and fixes per section).
 
@@ -9,9 +9,9 @@ Read first: `DESIGN.md` (tokens, type roles, motion, do's and don'ts), `PRODUCT.
 | Slot                                                      | Files you own                                  | Locale key you own | Public assets      |
 | --------------------------------------------------------- | ---------------------------------------------- | ------------------ | ------------------ |
 | hero                                                      | `src/components/portfolio/sections/hero/*`     | `hero`             | `public/hero/`     |
+| services                                                  | `src/components/portfolio/sections/services/*` | `services`         | `public/services/` |
 | projects                                                  | `src/components/portfolio/sections/projects/*` | `projects`         | `public/projects/` |
 | work                                                      | `src/components/portfolio/sections/work/*`     | `work`             | `public/work/`     |
-| services                                                  | `src/components/portfolio/sections/services/*` | `services`         | `public/services/` |
 | notes (Now, Space Cast and media, talks, awards, writing) | `src/components/portfolio/sections/notes/*`    | `notes`            | `public/notes/`    |
 | contact                                                   | `src/components/portfolio/sections/contact/*`  | `contact`          | `public/contact/`  |
 
@@ -37,9 +37,9 @@ From `src/components/portfolio/ui/` (import, don't copy):
 | `<ArrowUpRight />`, `CHANNEL_ICONS` from `ui/icons`                            | 1.5px stroke icons.                                                                                                                                                                                                                                                                                                                                                   |
 | `THEME_COLORS` from `ui/theme`                                                 | Only if a canvas or image needs the paper color.                                                                                                                                                                                                                                                                                                                      |
 
-Global classes from `ui/ui.css`: `.wrap`, `.section` (rhythm and the hairline between sections), `.section-head` (h2 plus optional `p`), type roles `.t-display .t-h1 .t-h2 .t-title .t-lede .t-body .t-small .t-meta .t-mono .t-hand`, `.num`, `.btn .btn-ghost .btn-small .icon-btn .link-arrow`, `.visually-hidden`, `.only-light .only-dark` (theme-specific images and icons, works for auto and explicit themes). Compose classes with `cn()` from `@/utils/cn` (lint requires it).
+Global classes from `ui/ui.css`: `.wrap`, `.section` (shared section spacing), `.section-head` (h2 plus optional `p`), type roles `.t-display .t-h1 .t-h2 .t-title .t-lede .t-body .t-small .t-meta .t-mono .t-hand`, `.num`, `.btn .btn-ghost .btn-small .icon-btn .link-arrow`, `.visually-hidden`, `.only-light .only-dark` (theme-specific images and icons, works for auto and explicit themes). Compose classes with `cn()` from `@/utils/cn` (lint requires it).
 
-Tokens (all in `src/app/tokens.css`): colors `--paper(-2,-3) --ink(-2,-3) --rule(-strong) --pen --pen-wash --scrim --bezel --shadow`, type `--fs-* --lh-* --tr-* --fw-* --wd-*`, space `--space-1..10 --gutter --measure --sec-y --sec-head-gap --nav-h`, radii `--r-sm/md/lg/xl/pill`, motion `--ease-out --ease-in-out --ease-pen --dur-* --stagger --rise --rise-blur`.
+Tokens (all in `src/app/tokens.css`): colors `--paper(-2,-3) --panel --ink(-2,-3) --rule(-strong) --pen --pen-wash --scrim --bezel --shadow`, type `--fs-* --lh-* --tr-* --fw-* --wd-*`, space `--space-1..10 --gutter --measure --sec-y --sec-head-gap --nav-h`, radii `--r-sm/md/lg/xl/pill`, motion `--ease-out --ease-in-out --ease-pen --dur-* --stagger --rise --rise-blur`.
 
 ## Rules
 
