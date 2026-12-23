@@ -23,7 +23,7 @@ overrides:
   dompurify: "^3.5.0"
   css-what: "^8.1.0"
   "zod@4": "^4.6.6"
-  "@ts-morph/common>minimatch": "11.0.11"
+  "@ts-morph/common>minimatch": "11.0.12"
 
 # Keep new third-party releases out of installs until they have had two weeks
 # of registry exposure. magic-* is our first-party tooling and moves at once;
