@@ -50,7 +50,7 @@
   "hero": {
     "status": "Independent consultant",
     "title": "I solve hard problems and manage teams that solve yours.",
-    "body": "At my largest, <strong>56 people</strong> reported up to me. On Coinbase's app infrastructure team I helped with releases and the app's big migrations. Now I consult independently, build Curvinha and maintain libraries like magic-modal and safe-jsx.",
+    "body": "At my largest, <strong>56 people</strong> reported up to me. I can run your hiring, roadmap and delivery, and get into the code when something's stuck. I built D-ID's app from zero, and it passed 1 million downloads five months after launch.",
     "cta": {
       "getInTouch": "Get in touch",
       "downloadPdf": "Download PDF",
@@ -258,7 +258,7 @@
       },
       "coinbase": {
         "title": "Migrations on the Coinbase app",
-        "blurb": "On Consumer App Infra. Helped with app releases, the design system migration, rolling out React Compiler and React Native's new architecture, and the move to Expo Prebuild. Test coverage on team-owned files: <mark>25% → 45%</mark>."
+        "blurb": "On Consumer App Infra. Helped move the app to React Native's new architecture and Expo Prebuild, roll out React Compiler, and migrate the design system. Test coverage on team-owned files: <mark>25% → 45%</mark>."
       },
       "ateam": {
         "title": "Lead Engineer on D-ID's mobile flagship",
@@ -589,7 +589,7 @@
     "role": "Fractional CTO · Engineering Leader",
     "location": "Ribeirão Preto, Brazil · Remote with US teams",
     "summaryTitle": "Summary",
-    "summary": "Engineering leader and independent consultant with {years}+ years in product companies. I work on architecture, teams, hiring and delivery, and at my largest, 56 people reported up to me. Recently: Coinbase's app infrastructure, D-ID's app built from zero, and Curvinha, my own app, where AI furnishes a room with real products and geometry checks the result.",
+    "summary": "Engineering leader and independent consultant with {years}+ years in product companies. I work on architecture, teams, hiring and delivery, and at my largest, 56 people reported up to me. Recently: D-ID's app, built from zero and past 1 million downloads five months after launch, and Coinbase's app infrastructure.",
     "experienceTitle": "Experience",
     "projectsTitle": "Projects & Open Source",
     "skillsTitle": "Skills",
@@ -615,8 +615,8 @@
         "AI work: reinforcement learning (RL) training environments and evaluations for AI models."
       ],
       "coinbase": [
-        "Helped with the app's large migrations on Consumer App Infra: React Native's new architecture, React Compiler, Expo Prebuild and the design system.",
-        "Supported app releases and raised test coverage on team-owned files from 25% to 45%."
+        "Helped move the app to React Native's new architecture and Expo Prebuild, roll out React Compiler and migrate the design system, on the Consumer App Infra team.",
+        "Raised test coverage on team-owned files from 25% to 45%."
       ],
       "ateam": [
         "Built the company's new core product, its mobile app, from zero with React Native and Expo.",
