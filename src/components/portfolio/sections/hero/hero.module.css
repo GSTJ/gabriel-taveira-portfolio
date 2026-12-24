@@ -254,14 +254,14 @@
     --label-at: 100%;
   }
 
-  /* Zé Delivery */
+  /* AB InBev */
   .app:nth-child(3) {
     --x: 84cqi;
     --y: 36cqi;
     --r: 5deg;
   }
 
-  /* D-ID, a step down */
+  /* Morgan & Morgan */
   .app:nth-child(4) {
     --x: 60cqi;
     --y: 75cqi;
@@ -269,7 +269,7 @@
     --icon: 20cqi;
   }
 
-  /* Morgan & Morgan */
+  /* D-ID */
   .app:nth-child(5) {
     --x: 25cqi;
     --y: 69cqi;

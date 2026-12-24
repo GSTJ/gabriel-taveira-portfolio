@@ -51,8 +51,8 @@ const card = (css, body) =>
 const APPS = [
   { id: "meta", x: 934, y: 302, size: 178, turn: -3 },
   { id: "coinbase", x: 776, y: 164, size: 140, turn: -7 },
-  { id: "ze", x: 1092, y: 170, size: 146, turn: 6 },
-  { id: "did", x: 1070, y: 452, size: 138, turn: -5 },
+  { id: "abinbev", x: 1092, y: 170, size: 146, turn: 6 },
+  { id: "mm", x: 1070, y: 452, size: 138, turn: -5 },
   { id: "groundswell", x: 936, y: 102, size: 104, turn: 5 },
   { id: "alfred", x: 858, y: 494, size: 112, turn: 5 },
   { id: "curvinha", x: 762, y: 366, size: 92, turn: -6 },
