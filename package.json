@@ -46,7 +46,7 @@
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "puppeteer": "^26.0.0",
-    "wrangler": "4.172.1"
+    "wrangler": "4.173.1"
   },
   "packageManager": "pnpm@12.29.0"
 }
