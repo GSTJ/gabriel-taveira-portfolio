@@ -4,6 +4,8 @@ import { execSync } from "node:child_process";
 
 import withNextIntl from "next-intl/plugin";
 
+import { routing } from "./src/utils/routing";
+
 const createNextIntl = withNextIntl(
   // This is the default (also the `src` folder is supported out of the box)
   "./src/i18n/index.ts",
@@ -33,6 +35,20 @@ const SECURITY_HEADERS = [
 ];
 
 /**
+ * Vercel's own default for a prerendered page plus `no-transform`, which keeps
+ * Cloudflare from rewriting the HTML. Its email obfuscation strips the ETag, so
+ * every repeat visit downloaded the page again instead of getting a 304, and
+ * injects a blocking script ahead of the reveal one.
+ *
+ * Two costs: Cloudflare can't inject its Web Analytics beacon either, and a
+ * client that takes gzip but not Brotli gets the page uncompressed.
+ *
+ * Vercel caches and revalidates these pages from their `revalidate`, never from
+ * this header.
+ */
+const HTML_CACHE_CONTROL = "public, max-age=0, must-revalidate, no-transform";
+
+/**
  * When the site last changed: the deployed commit's date, so the footer's
  * "Updated" line moves with every deploy and never needs a hand edit. Falls
  * back to build time where git isn't available.
@@ -54,6 +70,12 @@ const nextConfig = {
   headers: () =>
     Promise.resolve([
       { source: "/(.*)", headers: SECURITY_HEADERS },
+      {
+        source: `/:locale(${routing.locales.join("|")})/:path*`,
+        /** Client navigations fetch the same paths, but not as HTML. */
+        missing: [{ type: "header", key: "rsc" }],
+        headers: [{ key: "Cache-Control", value: HTML_CACHE_CONTROL }],
+      },
       {
         source: "/security",
         headers: [
