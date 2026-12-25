@@ -273,7 +273,11 @@
       enter-fade var(--dur-enter) var(--ease-out) var(--delay) both,
       enter-rise var(--dur-rise) var(--ease-out) var(--delay) both;
   }
+}
 
+/* Screen only, here and for everything else that waits for `data-in`: paper
+   never scrolls, so what starts hidden would print blank. */
+@media screen and (prefers-reduced-motion: no-preference) {
   .js [data-reveal]:not(:target, :target *, :has(:target)) {
     transition:
       opacity var(--dur-enter) var(--ease-out) var(--delay),
@@ -410,7 +414,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .js .mg-ink {
     clip-path: inset(-30% -12% -30% -6%);
     transition: clip-path var(--dur-note) var(--ease-pen)

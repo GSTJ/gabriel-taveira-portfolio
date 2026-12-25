@@ -201,7 +201,7 @@ Four hooks, one layer (`ui.css` + `ui/boot.ts` + `ui/motion.ts`):
 - `data-draw` (built into `Marginalia`): lines and notes draw the first time they are in view.
 - `{...scrub(moment)}`: scrubbed by scroll. GSAP + ScrollTrigger (`ui/scroll-moments.tsx`) load after the first scroll and only write `--scrub` (0 to 1); `ui.css` turns it into motion, and unset it is the finished state. `ink`: an interlude's words go from ink-3 to ink in reading order and a pen highlighter runs under its marked phrase (`quotes.*.mark`). `depth`: a project stage's layers drift by their own `--depth` (fit check 36px, Pegada phone 24px, Curvinha tour 12px), at rest when the stage is centered.
 
-Links inside the page jump, with no smooth scrolling: the page is 20,000px tall on a phone, and gliding down it kept a visitor waiting a second and a half for the contact form. Sections skipped by a jump still reveal when they are scrolled to.
+Links inside the page jump, with no smooth scrolling: the page is 20,000px tall on a phone, and gliding down it kept a visitor waiting a second and a half for the contact form. Sections skipped by a jump still reveal when they are scrolled to. On paper nothing starts hidden: every `.js`-gated state is `screen` only.
 
 Reduced motion: nothing starts hidden, nothing moves, strokes and notes are already drawn, quotes are already inked, GSAP never loads, the theme switch has no crossfade.
 

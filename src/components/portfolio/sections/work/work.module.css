@@ -177,7 +177,7 @@
 /* ── Motion ─────────────────────────────────────────────────────────── */
 
 /* The span draws from the job's first year once its row lands. */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .fill {
     transition:
       transform var(--dur-pen) var(--ease-in-out)

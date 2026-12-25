@@ -1265,7 +1265,7 @@
 
 /* ── Motion: bars grow once their card is in view ───────────────────── */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   :global(.js) [data-reveal] .bar i {
     transition: transform 900ms var(--ease-out)
       calc(var(--dur-enter) * 0.4 + var(--i, 0) * 70ms);
