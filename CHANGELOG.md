@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.1](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.4.0...v1.4.1) (2026-12-25)
+
+
+### Chores
+
+* **deps:** update dependency oxfmt to v0.82.0 ([#681](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/681)) ([944ead4](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/944ead453356e7eafeb543da33e24d7b0a7963ef))
+* **deps:** update dependency oxlint to v1.97.0 ([#684](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/684)) ([a8f72d4](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a8f72d4b2653fc0c074b3f68384a4bc07402d06a))
+
 ## [1.4.0](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.3.23...v1.4.0) (2026-12-25)
 
 
