@@ -35,6 +35,22 @@ const SECURITY_HEADERS = [
 ];
 
 /**
+ * Vercel's own default for a prerendered page plus `no-transform`, which keeps
+ * Cloudflare from rewriting the HTML. Its rewrites, like email obfuscation,
+ * strip the ETag even from a page with nothing to rewrite, so every repeat visit
+ * downloaded the page again instead of getting a 304. The ETag changes with
+ * every build and with the live numbers in the daily rebuild, so the 304 is for
+ * visits in between.
+ *
+ * Cloudflare can't add its Web Analytics beacon to these pages either, so
+ * instrumentation-client.ts loads it.
+ *
+ * Vercel caches and revalidates these pages from their `revalidate`, never from
+ * this header.
+ */
+const HTML_CACHE_CONTROL = "public, max-age=0, must-revalidate, no-transform";
+
+/**
  * When the site last changed: the deployed commit's date, so the footer's
  * "Updated" line moves with every deploy and never needs a hand edit. Falls
  * back to build time where git isn't available.
@@ -75,6 +91,16 @@ const nextConfig = {
   headers: () =>
     Promise.resolve([
       { source: "/(.*)", headers: SECURITY_HEADERS },
+      {
+        source: `/:locale(${routing.locales.join("|")})/:path*`,
+        /**
+         * Only a browser opening a page sends this. Cloudflare can't re-encode
+         * a `no-transform` response, so a client without Brotli would get the
+         * page uncompressed, and every browser that sends this has Brotli.
+         */
+        has: [{ type: "header", key: "sec-fetch-dest", value: "document" }],
+        headers: [{ key: "Cache-Control", value: HTML_CACHE_CONTROL }],
+      },
       {
         source: "/security",
         headers: [
