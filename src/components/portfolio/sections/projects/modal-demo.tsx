@@ -15,6 +15,8 @@ import { createPortal } from "react-dom";
 
 import { cn } from "@/utils/cn";
 
+import { whenNear } from "./tour";
+
 import styles from "./projects.module.css";
 
 type MagicModal = {
@@ -49,7 +51,7 @@ export type ModalDemoCopy = {
 type Status = "idle" | "loading" | "open" | "done" | "error";
 
 let loading: Promise<MagicModal> | undefined;
-/** The package's web entry, fetched once, the first time someone reaches for the button. */
+/** The package's web entry, fetched once: as the demo nears, or on a reach. */
 const load = () => {
   loading ??= import("magic-modal").catch((error: unknown) => {
     loading = undefined;
@@ -155,6 +157,7 @@ export const ModalDemo = ({
   const [status, setStatus] = useState<Status>("idle");
   const [result, setResult] = useState("");
   const busy = status === "loading" || status === "open";
+  const button = useRef<HTMLButtonElement>(null);
   const handle = useRef<ModalHandle<Choice>>(undefined);
   const demo = useMemo(
     () => ({
@@ -164,6 +167,14 @@ export const ModalDemo = ({
     }),
     [copy.modal, copy.label],
   );
+
+  // A finger gives no hover to start on, so the package is fetched before the
+  // tap. With Save-Data on, only the button's own handlers fetch it.
+  useEffect(() => {
+    const { connection } = navigator as { connection?: { saveData?: boolean } };
+    if (!button.current || connection?.saveData) return;
+    return whenNear(button.current, preload);
+  }, []);
 
   const run = async () => {
     if (busy) return;
@@ -221,6 +232,7 @@ export const ModalDemo = ({
       {children}
       <div className={styles.sbStage}>
         <button
+          ref={button}
           className="btn btn-small"
           type="button"
           onPointerEnter={preload}

@@ -46,10 +46,19 @@ export const SKILL_GROUPS = {
     "Expo",
     "Next.js",
     "Node.js",
+    "PostgreSQL",
+    "Cloudflare Workers",
+    "Three.js",
+    "WebGPU",
     "Swift",
     "SwiftUI",
   ],
-  ai: ["RL training environments", "Model evaluation", "AI agents"],
+  ai: [
+    "RL training environments",
+    "Model evaluation",
+    "AI agents",
+    "MCP servers",
+  ],
 } as const;
 
 /** Every keyword, flat: the JSON-LD `knowsAbout` and llms.txt. */

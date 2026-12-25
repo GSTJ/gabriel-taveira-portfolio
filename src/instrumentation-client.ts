@@ -2,6 +2,7 @@ import {
   configureTelemetry,
   loadTelemetry,
 } from "@/components/observability/telemetry";
+import { afterLoad } from "@/utils/after-load";
 
 const GTM_ID = "G-1S8PR4TDYM";
 
@@ -13,6 +14,9 @@ const GTM_ID = "G-1S8PR4TDYM";
 configureTelemetry({
   environment: process.env.NEXT_PUBLIC_VERCEL_ENV ?? "development",
   release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA,
+  // No surveys here, yet posthog-js fetches surveys.js (~50 KB on the wire)
+  // on every visit even when the project has them off. Remove to run one.
+  posthogOptions: { disable_surveys: true },
 });
 
 /**
@@ -54,5 +58,4 @@ const start = () => {
   }, 2000);
 };
 
-if (document.readyState === "complete") start();
-else window.addEventListener("load", start, { once: true });
+afterLoad(start);
