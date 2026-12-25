@@ -145,7 +145,7 @@ export const PegadaCard = ({
       </ul>
 
       <section className={styles.pgShipped} aria-labelledby={`${id}-shipped`}>
-        <h4 id={`${id}-shipped`} className={styles.pgShippedTitle}>
+        <h4 id={`${id}-shipped`} className={styles.bandTitle}>
           {copy.shipped.title}
         </h4>
         <ol className={styles.prs}>
