@@ -5,6 +5,8 @@ import type { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { useEffect } from "react";
 
+import { afterLoad } from "@/utils/after-load";
+
 /** Where each moment runs on the page, and how much the scrub lags the scroll. */
 const RANGES = {
   ink: { start: "top 85%", end: "center 45%", scrub: 0.6 },
@@ -71,11 +73,10 @@ export const ScrollMoments = () => {
       });
     const arm = () =>
       addEventListener("scroll", observe, { once: true, passive: true });
-    if (document.readyState === "complete") arm();
-    else addEventListener("load", arm, { once: true });
+    const cancelArm = afterLoad(arm);
     return () => {
       cancelled = true;
-      removeEventListener("load", arm);
+      cancelArm();
       removeEventListener("scroll", observe);
       io.disconnect();
       revert?.();
