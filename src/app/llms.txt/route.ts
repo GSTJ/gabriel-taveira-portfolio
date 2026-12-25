@@ -4,7 +4,12 @@ import { yearsInIndustry } from "@/components/portfolio/lifeline";
 import { SKILLS, SPACE_CAST } from "@/components/portfolio/profile";
 import { CHANNELS } from "@/components/portfolio/sections/contact/data";
 import { AWARDS, NOW, TALKS } from "@/components/portfolio/sections/notes/data";
-import { PROJECTS } from "@/components/portfolio/sections/projects/data";
+import { getCatalog } from "@/components/portfolio/sections/projects/catalog";
+import {
+  CATALOG_MODELS,
+  CURVINHA_ENGINE,
+  PROJECTS,
+} from "@/components/portfolio/sections/projects/data";
 import { SERVICES } from "@/components/portfolio/sections/services/data";
 import { WORK, workDates } from "@/components/portfolio/sections/work/data";
 import en from "@/i18n/locales/en-US.json";
@@ -39,6 +44,17 @@ export async function GET() {
   const plain = (key: Parameters<typeof t.markup>[0]) =>
     t.markup(key, { ...plainTags, years });
 
+  const number = new Intl.NumberFormat("en-US");
+  const { products, stores } = await getCatalog();
+  const engine = CURVINHA_ENGINE.map((part) => {
+    const key = `projects.items.curvinha.engine.items.${part}` as const;
+    const title = t(`${key}.title`, {
+      products: number.format(products),
+      models: number.format(CATALOG_MODELS),
+    });
+    return `  - ${title}: ${t(`${key}.detail`, { stores })}`;
+  });
+
   const body = [
     "# Gabriel Taveira",
     "",
@@ -57,9 +73,10 @@ export async function GET() {
     "",
     "## Projects",
     "",
-    ...PROJECTS.map((p) => {
+    ...PROJECTS.flatMap((p) => {
       const item = en.projects.items[p.id];
-      return `- [${item.title}](${p.href}): ${item.body}`;
+      const line = `- [${item.title}](${p.href}): ${item.body}`;
+      return p.id === "curvinha" ? [line, ...engine] : [line];
     }),
     "",
     "## Now",

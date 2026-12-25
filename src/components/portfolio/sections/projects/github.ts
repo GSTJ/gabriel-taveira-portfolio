@@ -2,7 +2,7 @@ import { cache } from "react";
 
 import { GITHUB_TOKEN } from "@/env";
 
-import { count, get as live } from "../live";
+import { answeredOn, count, get as live } from "../live";
 import { GITHUB_SNAPSHOT, REPOS, type RepoId } from "./data";
 
 export type GitHubNumbers = typeof GITHUB_SNAPSHOT;
@@ -14,13 +14,6 @@ const get = (path: string) =>
     Accept: "application/vnd.github+json",
     ...(GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {}),
   });
-
-/** The day GitHub answered, from its own `Date` header, kept with the cached response. */
-const answeredOn = (res: Response) => {
-  const date = new Date(res.headers.get("date") ?? "");
-  if (Number.isNaN(date.getTime())) throw new TypeError("github: no date");
-  return date.toISOString().slice(0, 10);
-};
 
 const read = async (): Promise<GitHubNumbers> => {
   const [commits, ...repos] = await Promise.all([
