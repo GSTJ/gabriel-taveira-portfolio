@@ -66,7 +66,7 @@ const home = ({ hero }) =>
       box-shadow: 0 0 0 1px rgb(25 25 23 / 0.1), 0 2px 4px rgb(25 25 23 / 0.06), 0 22px 40px -20px rgb(25 25 23 / 0.35); }`,
     `<h1>${escapeHtml(hero.title)}</h1>${APPS.map(
       ({ id, x, y, size, turn }) =>
-        `<img class="app" src="${dataUri(`public/hero/${id}.webp`, "image/webp")}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;rotate:${turn}deg">`,
+        `<img class="app" src="${dataUri(`src/images/hero/${id}.webp`, "image/webp")}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;rotate:${turn}deg">`,
     ).join("")}`,
   );
 

@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/utils/cn";
+import { imageUrl } from "@/utils/image";
 
 import { Medal } from "../../ui/badges";
 import { reveal } from "../../ui/motion";
@@ -11,10 +12,12 @@ import { CurvinhaCard } from "./curvinha-card";
 import {
   CATALOG_MODELS,
   CURVINHA_ENGINE,
+  CURVINHA_SHOTS,
   CURVINHA_STACK,
   CURVINHA_STEPS,
   PEGADA_FACTS,
   PEGADA_SHIPPED,
+  PEGADA_SHOTS,
   PEGADA_STEPS,
   PEGADA_STORES,
   PEGAVA_HREF,
@@ -90,6 +93,8 @@ export const ProjectsSection = async () => {
     }).format(new Date(`${iso}T00:00:00Z`));
   const stars = (count: number) => t("stars", { count: fmt.format(count) });
 
+  const lang = locale.startsWith("pt") ? "pt" : "en";
+
   const maxDownloads = Math.max(...npm.rows.map((r) => r.total));
 
   return (
@@ -109,7 +114,18 @@ export const ProjectsSection = async () => {
         <div id="project-curvinha" className={styles.areaCv} {...reveal()}>
           <CurvinhaCard
             href={href("curvinha")}
-            lang={locale.startsWith("pt") ? "pt" : "en"}
+            lang={lang}
+            shots={
+              Object.fromEntries(
+                CURVINHA_SHOTS.map((shot) => [
+                  shot,
+                  {
+                    light: imageUrl(`projects/curvinha/${shot}-light-${lang}`),
+                    dark: imageUrl(`projects/curvinha/${shot}-dark-${lang}`),
+                  },
+                ]),
+              ) as Parameters<typeof CurvinhaCard>[0]["shots"]
+            }
             copy={{
               title: t("items.curvinha.title"),
               role: t("items.curvinha.role"),
@@ -166,6 +182,14 @@ export const ProjectsSection = async () => {
 
         <div id="project-pegada" className={styles.areaPg} {...reveal(1)}>
           <PegadaCard
+            shots={
+              Object.fromEntries(
+                PEGADA_SHOTS.map((shot) => [
+                  shot,
+                  imageUrl(`projects/pegada/${shot}`),
+                ]),
+              ) as Parameters<typeof PegadaCard>[0]["shots"]
+            }
             copy={{
               title: t("items.pegada.title"),
               role: t("items.pegada.role"),

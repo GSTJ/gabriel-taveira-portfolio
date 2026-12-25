@@ -12,6 +12,7 @@ import {
   PEGADA_SHIPPED,
   PEGADA_STEPS,
   type PegadaShippedId,
+  type PegadaShot,
   type PegadaStep,
 } from "./data";
 import { TourScreen, TourSteps, useTour, type TourStep } from "./tour";
@@ -45,10 +46,13 @@ export type PegadaCopy = {
  */
 export const PegadaCard = ({
   copy,
+  shots,
   links,
   facts,
 }: {
   copy: PegadaCopy;
+  /** Each picture's URL. */
+  shots: Record<PegadaShot, string>;
   links: { appStore: string; googlePlay: string; github: string };
   facts: { commits: ReactNode; productHunt: ReactNode; github: ReactNode };
 }) => {
@@ -105,7 +109,7 @@ export const PegadaCard = ({
       <figure className={styles.pgStage} {...scrub("depth")}>
         <div className={styles.pgPhoto}>
           <Image
-            src="/projects/pegada/lua.webp"
+            src={shots.lua}
             fill
             sizes="(width < 760px) 66vw, 300px"
             alt={copy.luaAlt}
@@ -120,7 +124,7 @@ export const PegadaCard = ({
             const name = PEGADA_STEPS[i] ?? "deck";
             return (
               <Image
-                src={`/projects/pegada/${name}.webp`}
+                src={shots[name]}
                 width={450}
                 height={980}
                 sizes="(width < 760px) 46vw, 220px"
