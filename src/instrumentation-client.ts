@@ -1,6 +1,7 @@
 import {
   configureTelemetry,
   loadTelemetry,
+  opened,
 } from "@/components/observability/telemetry";
 
 const GTM_ID = "G-1S8PR4TDYM";
@@ -44,7 +45,9 @@ const run = () => {
   void loadTelemetry();
 };
 
-const start = () => {
+const start = async () => {
+  // Prerendered pages load long before anyone opens them, or never are.
+  await opened();
   setTimeout(() => {
     if ("requestIdleCallback" in window) {
       requestIdleCallback(run, { timeout: 3000 });

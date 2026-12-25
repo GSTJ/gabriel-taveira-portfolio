@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 
 import { notFound } from "next/navigation";
 
-import { Analytics } from "@vercel/analytics/react";
 import { setRequestLocale } from "next-intl/server";
 
 import { ObservabilityProviders } from "@/components/observability/providers";
 import { BODY_SCRIPT, HEAD_SCRIPT } from "@/components/portfolio/ui/boot";
+import { PRERENDER_SCRIPT } from "@/components/portfolio/ui/prerender";
 import { THEME_COLORS } from "@/components/portfolio/ui/theme";
 import { routing } from "@/utils/routing";
 import { SITE_URL } from "@/utils/site";
@@ -65,6 +65,10 @@ const LocaleLayout = async ({
           // eslint-disable-next-line react/no-danger -- must run before first paint, so it cannot wait for a bundle. A static string from boot.ts, no input.
           dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }}
         />
+        <script
+          // eslint-disable-next-line react/no-danger -- a page prerendered in the background needs it as it parses, and a click can come before hydration. A static string from prerender.ts, no input.
+          dangerouslySetInnerHTML={{ __html: PRERENDER_SCRIPT }}
+        />
         {/* Ahrefs Web Analytics: cookieless, the data-key is public. */}
         <script
           src="https://analytics.ahrefs.com/analytics.js"
@@ -78,7 +82,6 @@ const LocaleLayout = async ({
           // eslint-disable-next-line react/no-danger -- the reveal observer runs as soon as the HTML is parsed, not after hydration. A static string from boot.ts, no input.
           dangerouslySetInnerHTML={{ __html: BODY_SCRIPT }}
         />
-        <Analytics />
       </body>
     </html>
   );
