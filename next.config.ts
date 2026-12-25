@@ -4,6 +4,8 @@ import { execSync } from "node:child_process";
 
 import withNextIntl from "next-intl/plugin";
 
+import { routing } from "./src/utils/routing";
+
 const createNextIntl = withNextIntl(
   // This is the default (also the `src` folder is supported out of the box)
   "./src/i18n/index.ts",
@@ -51,6 +53,20 @@ const nextConfig = {
   reactCompiler: true,
   /** `X-Powered-By: Next.js` tells an attacker which CVEs to try. */
   poweredByHeader: false,
+  /**
+   * An address under a locale that no route owns gets that locale's 404.
+   * `fallback` runs after every page and file has had its turn, so a new page
+   * needs nothing here.
+   */
+  rewrites: () =>
+    Promise.resolve({
+      fallback: [
+        {
+          source: `/:locale(${routing.locales.join("|")})/:path+`,
+          destination: "/:locale/missing",
+        },
+      ],
+    }),
   headers: () =>
     Promise.resolve([
       { source: "/(.*)", headers: SECURITY_HEADERS },
