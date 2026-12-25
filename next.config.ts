@@ -38,7 +38,8 @@ const SECURITY_HEADERS = [
  * Vercel's own default for a prerendered page plus `no-transform`, which keeps
  * Cloudflare from rewriting the HTML. Its email obfuscation strips the ETag, so
  * every repeat visit downloaded the page again instead of getting a 304, and
- * injects a blocking script ahead of the reveal one.
+ * injects a blocking script. The ETag changes with every build and every daily
+ * rebuild, so the 304 is for visits in between.
  *
  * Two costs: Cloudflare can't inject its Web Analytics beacon either, and a
  * client that takes gzip but not Brotli gets the page uncompressed.
