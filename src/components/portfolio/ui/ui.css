@@ -250,7 +250,9 @@
  * [data-enter]   first viewport. CSS keyframes from first paint, no JS wait.
  * [data-reveal]  below the fold. Hidden only once `.js` is on <html> (set in
  *                <head> before paint), shown by the boot script's observer
- *                the first time it is 12% into view. Never re-hides.
+ *                the first time it is 12% into view. Never re-hides. What a
+ *                link landed on (the `:target`, the blocks in it, the block
+ *                around it) is there the moment the page jumps, with no fade.
  * [data-draw]    a drawn line or a margin note: drawn when it enters view.
  *
  * `--i` is a sibling's index (staggered by `--stagger`, reading order) and
@@ -272,14 +274,14 @@
       enter-rise var(--dur-rise) var(--ease-out) var(--delay) both;
   }
 
-  .js [data-reveal] {
+  .js [data-reveal]:not(:target, :target *, :has(:target)) {
     transition:
       opacity var(--dur-enter) var(--ease-out) var(--delay),
       transform var(--dur-rise) var(--ease-out) var(--delay),
       filter var(--dur-enter) var(--ease-out) var(--delay);
   }
 
-  .js [data-reveal]:not([data-in]) {
+  .js [data-reveal]:not([data-in], :target, :target *, :has(:target)) {
     opacity: 0;
     transform: translateY(var(--rise));
     filter: blur(var(--rise-blur));

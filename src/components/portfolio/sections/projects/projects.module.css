@@ -1275,14 +1275,15 @@
     transform: scaleX(0);
   }
 
-  /* The fit check lifts off its page a beat after the Curvinha card lands. */
-  :global(.js) [data-reveal] .cvPull {
+  /* The fit check lifts off its page a beat after the Curvinha card lands.
+     When a link landed on the card, it is already there (ui.css). */
+  :global(.js) [data-reveal]:not(:target, :target *) .cvPull {
     transition:
       opacity var(--dur-enter) var(--ease-out) calc(var(--dur-enter) * 0.5),
       transform var(--dur-enter) var(--ease-out) calc(var(--dur-enter) * 0.5);
   }
 
-  :global(.js) [data-reveal]:not([data-in]) .cvPull {
+  :global(.js) [data-reveal]:not([data-in], :target, :target *) .cvPull {
     opacity: 0;
     transform: translateY(var(--rise)) scale(0.97);
   }
@@ -1319,7 +1320,8 @@
 
 /*
  * Following a link to a project (a hero icon) runs his highlighter under its
- * name once the scroll gets there, the same marker the quotes use.
+ * name, the same marker the quotes use. No delay: the page jumps there, so
+ * there is no scroll to wait out.
  */
 :is(.areaCv, .areaPg):target .mark {
   --marker: color-mix(in oklab, var(--pen) 22%, transparent);
@@ -1329,7 +1331,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.areaCv, .areaPg):target .mark {
-    animation: mark var(--dur-pen) var(--ease-pen) var(--dur-enter) backwards;
+    animation: mark var(--dur-pen) var(--ease-pen);
   }
 }
 
