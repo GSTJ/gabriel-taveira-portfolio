@@ -39,7 +39,8 @@ const SECURITY_HEADERS = [
  * Cloudflare from rewriting the HTML. Its rewrites, like email obfuscation,
  * strip the ETag even from a page with nothing to rewrite, so every repeat visit
  * downloaded the page again instead of getting a 304. The ETag changes with
- * every build and every daily rebuild, so the 304 is for visits in between.
+ * every build and with the live numbers in the daily rebuild, so the 304 is for
+ * visits in between.
  *
  * Cloudflare can't add its Web Analytics beacon to these pages either, so
  * instrumentation-client.ts loads it.
