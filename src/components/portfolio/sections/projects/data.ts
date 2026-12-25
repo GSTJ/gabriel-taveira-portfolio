@@ -58,6 +58,30 @@ export const CURVINHA_STACK = [
 ] as const;
 export type CurvinhaStackId = (typeof CURVINHA_STACK)[number]["id"];
 
+/** What runs behind the app, across the card's foot. */
+export const CURVINHA_ENGINE = ["catalog", "models", "fit", "engine"] as const;
+export type CurvinhaEngineId = (typeof CURVINHA_ENGINE)[number];
+
+/** The catalog's size as read on `read`. `catalog.ts` reads it live. */
+export const CATALOG_SNAPSHOT = {
+  read: "2026-12-23",
+  products: 11_144,
+  stores: 14,
+};
+
+/** 3D models generated from product photos, floored (2,392 on 2026-11-11). */
+export const CATALOG_MODELS = 2000;
+
+/** Curvinha inside an AI assistant: the public page of its MCP server. */
+export const CURVINHA_MCP = {
+  en: "https://curvinha.app/en/mcp?ct=gabriel-site",
+  pt: "https://curvinha.app/mcp?ct=gabriel-site",
+} as const;
+
+/** His two merged fixes in Shopify's Tophat, November 2024. */
+export const TOPHAT_HREF =
+  "https://github.com/Shopify/tophat/pulls?q=is%3Apr+author%3AGSTJ+is%3Amerged";
+
 /** Each star count's repo. Observability lives in the `magic` monorepo. */
 export const REPOS = {
   magicModal: "GSTJ/magic-modal",
@@ -177,16 +201,17 @@ export const NPM_SINCE = "2022-02-22";
 /**
  * All-time downloads up to `end`: npm's daily counts summed in 365-day
  * windows from `NPM_SINCE`. The live read adds the days after `end`, and
- * falls back to this whole when npm doesn't answer.
+ * falls back to this whole when npm doesn't answer. npm revises past days
+ * upward, so recount from `NPM_SINCE` now and then.
  */
 export const NPM_SNAPSHOT = {
-  end: "2026-10-18",
+  end: "2026-12-22",
   downloads: {
-    "magic-modal": 2384,
-    "react-native-magic-modal": 219524,
-    "eslint-plugin-safe-jsx": 56574,
-    "react-native-magic-toast": 10021,
-    "magic-observability": 3422,
-    "react-native-code-push-plugin": 44907,
+    "magic-modal": 8814,
+    "react-native-magic-modal": 261138,
+    "eslint-plugin-safe-jsx": 85368,
+    "react-native-magic-toast": 11848,
+    "magic-observability": 8457,
+    "react-native-code-push-plugin": 45974,
   } as Record<string, number>,
 };
