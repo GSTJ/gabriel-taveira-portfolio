@@ -69,6 +69,25 @@ const nextConfig = {
   reactCompiler: true,
   /** `X-Powered-By: Next.js` tells an attacker which CVEs to try. */
   poweredByHeader: false,
+  /**
+   * An address under a locale that no route owns gets that locale's 404.
+   * `fallback` runs after every page and file has had its turn, so a new page
+   * needs nothing here.
+   *
+   * Next answers a form POST to a static page by rendering it with a 200. A
+   * request with a body has a `content-type`, so `missing` leaves those to
+   * Next's own 404.
+   */
+  rewrites: () =>
+    Promise.resolve({
+      fallback: [
+        {
+          source: `/:locale(${routing.locales.join("|")})/:path+`,
+          destination: "/:locale/missing",
+          missing: [{ type: "header", key: "content-type" }],
+        },
+      ],
+    }),
   headers: () =>
     Promise.resolve([
       { source: "/(.*)", headers: SECURITY_HEADERS },
@@ -113,11 +132,17 @@ const nextConfig = {
      */
     optimizeCss: true,
     /**
-     * The whole stylesheet is ~12 KB gzipped, so it ships inside the HTML as
-     * <style> instead of two render-blocking <link>s. Lighthouse mobile put
-     * those links at ~460 ms of blocked first paint.
+     * A page's CSS is 5 to 16 KB gzipped, so it ships inside the HTML as
+     * <style> instead of render-blocking <link>s. Lighthouse mobile put those
+     * links at ~460 ms of blocked first paint.
      */
     inlineCss: true,
+    /**
+     * Each page gets only its own CSS. By default Next merges every CSS module
+     * into one file, and `inlineCss` then puts the home page's styles in the
+     * HTML of every other page.
+     */
+    cssChunking: false,
     /**
      * TypeScript 7 ships the native compiler and no `lib/typescript.js`, so
      * Next has to spawn the `tsc` binary instead of importing the compiler API.

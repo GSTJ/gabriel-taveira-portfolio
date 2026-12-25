@@ -3,19 +3,26 @@ import type { CSSProperties, ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/utils/cn";
+import { imageUrl } from "@/utils/image";
 
 import { Medal } from "../../ui/badges";
 import { reveal } from "../../ui/motion";
+import { getCatalog } from "./catalog";
 import { CurvinhaCard } from "./curvinha-card";
 import {
+  CATALOG_MODELS,
+  CURVINHA_ENGINE,
+  CURVINHA_SHOTS,
   CURVINHA_STACK,
   CURVINHA_STEPS,
   PEGADA_FACTS,
   PEGADA_SHIPPED,
+  PEGADA_SHOTS,
   PEGADA_STEPS,
   PEGADA_STORES,
   PEGAVA_HREF,
   PROJECTS,
+  TOPHAT_HREF,
 } from "./data";
 import { getGitHub } from "./github";
 import { ModalDemo } from "./modal-demo";
@@ -64,7 +71,11 @@ const nowrap = (chunks: ReactNode) => (
 export const ProjectsSection = async () => {
   const t = await getTranslations("projects");
   const locale = await getLocale();
-  const [npm, github] = await Promise.all([getNpmLedger(), getGitHub()]);
+  const [npm, github, catalog] = await Promise.all([
+    getNpmLedger(),
+    getGitHub(),
+    getCatalog(),
+  ]);
 
   const fmt = new Intl.NumberFormat(locale);
   const day = (iso: string) =>
@@ -81,6 +92,8 @@ export const ProjectsSection = async () => {
       timeZone: "UTC",
     }).format(new Date(`${iso}T00:00:00Z`));
   const stars = (count: number) => t("stars", { count: fmt.format(count) });
+
+  const lang = locale.startsWith("pt") ? "pt" : "en";
 
   const maxDownloads = Math.max(...npm.rows.map((r) => r.total));
 
@@ -101,7 +114,18 @@ export const ProjectsSection = async () => {
         <div id="project-curvinha" className={styles.areaCv} {...reveal()}>
           <CurvinhaCard
             href={href("curvinha")}
-            lang={locale.startsWith("pt") ? "pt" : "en"}
+            lang={lang}
+            shots={
+              Object.fromEntries(
+                CURVINHA_SHOTS.map((shot) => [
+                  shot,
+                  {
+                    light: imageUrl(`projects/curvinha/${shot}-light-${lang}`),
+                    dark: imageUrl(`projects/curvinha/${shot}-dark-${lang}`),
+                  },
+                ]),
+              ) as Parameters<typeof CurvinhaCard>[0]["shots"]
+            }
             copy={{
               title: t("items.curvinha.title"),
               role: t("items.curvinha.role"),
@@ -114,6 +138,7 @@ export const ProjectsSection = async () => {
               ) as Parameters<typeof CurvinhaCard>[0]["copy"]["stack"],
               body: t("items.curvinha.body"),
               cta: t("items.curvinha.cta"),
+              mcp: t("items.curvinha.mcp"),
               caption: t("items.curvinha.caption"),
               stepsLabel: t("items.curvinha.stepsLabel"),
               steps: Object.fromEntries(
@@ -129,12 +154,42 @@ export const ProjectsSection = async () => {
               roomAlt: t("items.curvinha.roomAlt"),
               fitAlt: t("items.curvinha.fitAlt"),
               fitNote: t("items.curvinha.fitNote"),
+              engine: {
+                title: t("items.curvinha.engine.title"),
+                items: Object.fromEntries(
+                  CURVINHA_ENGINE.map((part) => [
+                    part,
+                    {
+                      title: t(`items.curvinha.engine.items.${part}.title`, {
+                        products: fmt.format(catalog.products),
+                        models: fmt.format(CATALOG_MODELS),
+                      }),
+                      detail: t(`items.curvinha.engine.items.${part}.detail`, {
+                        stores: catalog.stores,
+                      }),
+                    },
+                  ]),
+                ) as Parameters<
+                  typeof CurvinhaCard
+                >[0]["copy"]["engine"]["items"],
+                source: t("items.curvinha.engine.source", {
+                  date: day(catalog.read),
+                }),
+              },
             }}
           />
         </div>
 
         <div id="project-pegada" className={styles.areaPg} {...reveal(1)}>
           <PegadaCard
+            shots={
+              Object.fromEntries(
+                PEGADA_SHOTS.map((shot) => [
+                  shot,
+                  imageUrl(`projects/pegada/${shot}`),
+                ]),
+              ) as Parameters<typeof PegadaCard>[0]["shots"]
+            }
             copy={{
               title: t("items.pegada.title"),
               role: t("items.pegada.role"),
@@ -261,6 +316,9 @@ export const ProjectsSection = async () => {
               </li>
             ))}
           </ol>
+          <p className="t-small">
+            {t.rich("npm.upstream", { tophat: linkTo(TOPHAT_HREF) })}
+          </p>
           <p className={cn("t-meta", styles.end)}>
             {t.rich("npm.source", {
               total: fmt.format(npm.total),

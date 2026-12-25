@@ -7,6 +7,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/utils/cn";
+import { imageUrl } from "@/utils/image";
 
 import { currentMonthLabel } from "../../lifeline";
 import { ArrowUpRight } from "../../ui/icons";
@@ -141,7 +142,7 @@ const Talks = ({ t }: { t: T }) => (
               <a className={styles.slide} href={talk.href}>
                 {talk.image ? (
                   <Image
-                    src={talk.image}
+                    src={imageUrl(talk.image)}
                     width={640}
                     height={360}
                     sizes="(width < 1000px) 80vw, 300px"
@@ -161,6 +162,18 @@ const Talks = ({ t }: { t: T }) => (
     </ol>
   </section>
 );
+
+/** An episode's cover, 208 or 320px wide (`pnpm get:thumbs` renders the 208). */
+const cover = (id: string, width: 208 | 320) =>
+  imageUrl(`notes/space-cast/${width}/${id}`);
+
+/**
+ * Below 1000px, a fifth of the page less its gutters and the sheet's gaps. On
+ * a phone that is 61 to 77px, called 67 here so every 3x phone takes the 208:
+ * the 320 is twice the bytes for a difference too small to see.
+ */
+const COVER_SIZES =
+  "(width < 500px) 67px, (width < 1000px) calc(20vw - 11px), 72px";
 
 /**
  * All forty episodes as a contact sheet, in airing order, grayscale so the pen
@@ -185,13 +198,16 @@ const Podcast = ({ t, locale }: { t: T; locale: string }) => (
         {EPISODES.map((ep, i) => (
           <li key={ep.id} style={{ "--n": i } as CSSProperties}>
             <a className={styles.tile} href={episodeUrl(ep.id)}>
-              <Image
-                src={`/notes/space-cast/${ep.id}.webp`}
+              {/* eslint-disable-next-line next/no-img-element -- `next/image` only writes a `srcset` through its optimizer, and these are already the right size. */}
+              <img
+                srcSet={`${cover(ep.id, 208)} 208w, ${cover(ep.id, 320)} 320w`}
+                src={cover(ep.id, 320)}
+                sizes={COVER_SIZES}
                 width={320}
                 height={180}
-                sizes="(width < 1000px) 20vw, 72px"
                 alt=""
-                unoptimized
+                loading="lazy"
+                decoding="async"
               />
               <span className={cn("t-meta", styles.cap)}>
                 <span className={styles.capTitle} lang="pt-BR">
