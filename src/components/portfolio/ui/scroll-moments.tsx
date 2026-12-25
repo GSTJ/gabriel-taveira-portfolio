@@ -67,8 +67,9 @@ const start = (viewport: HTMLElement) => {
   };
 
   const tick = (now: number) => {
-    // From rest, or back from a stall, a frame counts as long as the one before.
-    if (now - last < 500) step = now - last;
+    // From rest, or back from a stall, a frame counts as long as the one before,
+    // up to a slow phone's 15 fps. A longer one would use up the whole ease.
+    step = now - last < 500 ? now - last : Math.min(step, 1000 / 15);
     let moving = false;
     frame = 0;
     for (const moment of moments) {
