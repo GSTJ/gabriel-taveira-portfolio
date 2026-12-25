@@ -58,7 +58,10 @@ export const CurvinhaCard = ({
   const id = useId();
   const tour = useTour(CURVINHA_STEPS.length, 0, 0);
 
-  /** Both themes of one capture; CSS shows the one that matches the page. */
+  /**
+   * Both themes of one capture; CSS shows the one that matches the page, or the
+   * other one while that is still loading.
+   */
   const capture = (
     name: string,
     alt: string,
@@ -70,6 +73,9 @@ export const CurvinhaCard = ({
         className={THEMES[theme]}
         src={`/projects/curvinha/${name}-${theme}-${lang}.webp`}
         alt={alt}
+        onLoad={(e) => {
+          e.currentTarget.dataset.loaded = "";
+        }}
         {...size}
       />
     ));

@@ -218,6 +218,21 @@
   user-select: none;
 }
 
+/* Both themes of a capture in one cell, for the moment both show (ui.css). */
+.shot,
+.cvBack,
+.cvPull {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.shot > img,
+.cvBack > img,
+.cvPull > img {
+  grid-area: 1 / 1;
+}
+
 .shot {
   position: absolute;
   inset: 0;
