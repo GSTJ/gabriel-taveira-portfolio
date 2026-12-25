@@ -9,9 +9,9 @@ export type HeroApp = {
   id:
     | "meta"
     | "coinbase"
-    | "ze"
-    | "did"
+    | "abinbev"
     | "mm"
+    | "did"
     | "g2i"
     | "groundswell"
     | "alfred"
@@ -64,40 +64,39 @@ export const HERO_APPS: readonly HeroApp[] = [
     },
   },
   {
-    id: "ze",
-    name: "Zé Delivery",
+    id: "abinbev",
+    name: "AB InBev",
     tier: "core",
     href: "#work-ze",
     source: {
-      store: "https://apps.apple.com/br/app/z%C3%A9-delivery/id1070070438",
-      artwork:
-        "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e2/71/78/e271783c-752b-bb73-6351-15a4502c58b0/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/512x512bb.png",
-      fetched: "2026-10-20",
-    },
-  },
-  {
-    id: "did",
-    name: "D-ID",
-    tier: "core",
-    href: "#work-ateam",
-    source: {
-      store:
-        "https://apps.apple.com/us/app/d-id-ai-video-generator/id6463755563",
-      artwork:
-        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4e/42/1d/4e421d2c-6283-2300-b2fd-64c37c45b21b/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.png",
-      fetched: "2026-10-20",
+      store: "https://www.ab-inbev.com/",
+      artwork: "https://www.ab-inbev.com/images/Header/abinbev-logo.svg",
+      fetched: "2026-12-24",
     },
   },
   {
     id: "mm",
     name: "Morgan & Morgan",
-    tier: "orbit",
+    tier: "core",
     // No work row: the section itself.
     href: "#work",
     source: {
       store: "https://apps.apple.com/us/app/morgan-morgan-mobile/id1605206916",
       artwork:
         "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6a/7b/8f/6a7b8f36-364e-4a86-b51c-d1e7238f2e23/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.png",
+      fetched: "2026-10-20",
+    },
+  },
+  {
+    id: "did",
+    name: "D-ID",
+    tier: "orbit",
+    href: "#work-ateam",
+    source: {
+      store:
+        "https://apps.apple.com/us/app/d-id-ai-video-generator/id6463755563",
+      artwork:
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4e/42/1d/4e421d2c-6283-2300-b2fd-64c37c45b21b/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.png",
       fetched: "2026-10-20",
     },
   },

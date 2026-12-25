@@ -15,27 +15,27 @@
 
 .section {
   padding-block: var(--sec-y);
-  scroll-margin-top: var(--nav-h);
 }
 
-/* A hairline between consecutive sections, inset to the content width. */
-.section + .section {
-  background: linear-gradient(var(--rule), var(--rule)) no-repeat top center /
-    calc(min(100%, var(--wrap)) - 2 * var(--gutter)) 1px;
+/* The next section supplies the gap. Hash links clear the sticky nav via
+   scroll-padding on the root. */
+.section:has(+ .section) {
+  padding-bottom: 0;
 }
 
 .section-head {
-  display: grid;
-  gap: var(--space-5);
-  max-width: 40em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
   margin-bottom: var(--sec-head-gap);
 }
 
 .section-head > p {
-  font-size: var(--fs-lede);
+  font-size: var(--fs-body);
   line-height: var(--lh-lede);
   color: var(--ink-2);
-  max-width: 34em;
+  max-width: 42em;
 }
 
 /* ── Type roles ─────────────────────────────────────────────────────── */
@@ -44,7 +44,7 @@
   font-size: var(--fs-display);
   line-height: var(--lh-display);
   letter-spacing: var(--tr-display);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-medium);
   font-family: var(--font-narrow);
   font-stretch: var(--wd-display);
 }
@@ -60,9 +60,9 @@
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
   letter-spacing: var(--tr-h2);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-heading);
   font-family: var(--font-narrow);
-  font-stretch: var(--wd-heading);
+  font-stretch: var(--wd-display);
 }
 
 .t-title {
@@ -436,14 +436,13 @@
   display: grid;
   justify-items: center;
   gap: var(--space-4);
-  padding-block: var(--space-9);
   text-align: center;
 }
 
 .interlude-text {
-  max-width: 22em;
+  max-width: 24em;
   margin: 0;
-  font-size: var(--fs-h1);
+  font-size: clamp(1.375rem, 1.25vw + 1rem, 2.125rem);
   line-height: var(--lh-title);
   letter-spacing: var(--tr-h2);
   color: var(--ink-3);

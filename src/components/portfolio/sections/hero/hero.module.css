@@ -1,8 +1,5 @@
-/* No bottom padding: Projects' own section rhythm is the only gap, so the
-   work starts inside the first scroll. */
 .hero {
-  padding-top: clamp(2.5rem, 7vw, 7rem);
-  scroll-margin-top: var(--nav-h);
+  padding-top: clamp(1.75rem, 5vw, 4rem);
 }
 
 .title {
@@ -11,9 +8,9 @@
 
 .body {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
   max-width: var(--measure);
-  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  margin-top: var(--sec-head-gap);
 }
 
 .body strong {
@@ -33,6 +30,21 @@
   color: var(--ink-2);
 }
 
+/* Keep the three actions together on phones without shrinking tap targets. */
+@media (width < 480px) {
+  .actions {
+    gap: var(--space-2);
+  }
+
+  .actions a {
+    font-size: var(--fs-small);
+  }
+
+  .actions a:not(.plain) {
+    padding-inline: var(--space-3);
+  }
+}
+
 /*
  * Real icons of apps he worked on. Narrow: a compact row under the CTAs.
  * 1000px and up: a cluster in the hero's empty right column, where they can be
@@ -45,7 +57,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
 }
 
 .app a {
@@ -242,14 +254,14 @@
     --label-at: 100%;
   }
 
-  /* Zé Delivery */
+  /* AB InBev */
   .app:nth-child(3) {
     --x: 84cqi;
     --y: 36cqi;
     --r: 5deg;
   }
 
-  /* D-ID, a step down */
+  /* Morgan & Morgan */
   .app:nth-child(4) {
     --x: 60cqi;
     --y: 75cqi;
@@ -257,7 +269,7 @@
     --icon: 20cqi;
   }
 
-  /* Morgan & Morgan */
+  /* D-ID */
   .app:nth-child(5) {
     --x: 25cqi;
     --y: 69cqi;

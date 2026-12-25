@@ -30,6 +30,11 @@ const start = async () => {
         },
       );
     }
+    // Opening a project or changing the selected service moves later triggers.
+    const content = document.querySelector("#main");
+    const resize = new ResizeObserver(() => ScrollTrigger.refresh(true));
+    if (content) resize.observe(content);
+    return () => resize.disconnect();
   });
   return () => mm.revert();
 };

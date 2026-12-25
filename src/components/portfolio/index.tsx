@@ -12,8 +12,7 @@ import { Interlude } from "./ui/interlude";
 import { ScrollMoments } from "./ui/scroll-moments";
 
 /**
- * The home page, in reading order: who he is and the offer, what he made,
- * the teams he led, what you can hire him for, his public work, the ask.
+ * The team lead's recommendation follows Services and the manager's follows Work.
  * Every section is a server component, so all copy is in the first HTML.
  * Section ids are stable: nav links, llms.txt and the section agents use them.
  */
@@ -28,11 +27,11 @@ export const Portfolio = async () => {
       <Nav />
       <main id="main">
         <HeroSection />
+        <ServicesSection />
+        <Interlude id="brandon" />
         <ProjectsSection />
         <WorkSection />
         <Interlude id="patrick" />
-        <ServicesSection />
-        <Interlude id="brandon" />
         <NotesSection />
         <ContactSection />
       </main>

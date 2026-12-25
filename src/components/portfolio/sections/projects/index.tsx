@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import Image from "next/image";
+
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/utils/cn";
@@ -25,10 +27,13 @@ import { getGitHub } from "./github";
 import { ModalDemo } from "./modal-demo";
 import { getNpmLedger } from "./npm";
 import { PegadaCard } from "./pegada-card";
+import { ProjectTile } from "./project-tile";
 import { SafeJsxDemo } from "./safe-jsx-demo";
 import { Star } from "./star";
 
 import styles from "./projects.module.css";
+
+const THEMES = { light: "only-light", dark: "only-dark" } as const;
 
 const href = (id: (typeof PROJECTS)[number]["id"]) =>
   PROJECTS.find((p) => p.id === id)?.href ?? "";
@@ -47,11 +52,6 @@ const second = (chunks: ReactNode) => (
     {chunks}
     <Medal award="second" />
   </strong>
-);
-
-/** A `t.rich` tag for the npm card's big number. */
-const big = (chunks: ReactNode) => (
-  <span className={styles.npmBig}>{chunks}</span>
 );
 
 /** A `t.rich` tag for a name that must not break at its hyphen. */
@@ -90,6 +90,8 @@ export const ProjectsSection = async () => {
     }).format(new Date(`${iso}T00:00:00Z`));
   const stars = (count: number) => t("stars", { count: fmt.format(count) });
 
+  const lang = locale.startsWith("pt") ? "pt" : "en";
+  const downloads = fmt.format(Math.floor(npm.total / 1000));
   const maxDownloads = Math.max(...npm.rows.map((r) => r.total));
 
   return (
@@ -106,10 +108,31 @@ export const ProjectsSection = async () => {
       </div>
 
       <div className={styles.bento}>
-        <div id="project-curvinha" className={styles.areaCv} {...reveal()}>
+        <ProjectTile
+          id="project-curvinha"
+          group="apps"
+          index={0}
+          title={t("items.curvinha.title")}
+          fact={t("items.curvinha.engine.items.models.title", {
+            models: fmt.format(CATALOG_MODELS),
+          })}
+        >
+          <span className={styles.room}>
+            {(["light", "dark"] as const).map((theme) => (
+              <Image
+                key={theme}
+                className={THEMES[theme]}
+                src={`/projects/curvinha/room-${theme}-${lang}.webp`}
+                width={600}
+                height={1304}
+                sizes="230px"
+                alt=""
+              />
+            ))}
+          </span>
           <CurvinhaCard
             href={href("curvinha")}
-            lang={locale.startsWith("pt") ? "pt" : "en"}
+            lang={lang}
             copy={{
               title: t("items.curvinha.title"),
               role: t("items.curvinha.role"),
@@ -162,9 +185,33 @@ export const ProjectsSection = async () => {
               },
             }}
           />
-        </div>
+        </ProjectTile>
 
-        <div id="project-pegada" className={styles.areaPg} {...reveal(1)}>
+        <ProjectTile
+          id="project-pegada"
+          group="apps"
+          index={1}
+          title={t("items.pegada.title")}
+          fact={t("items.pegada.preview")}
+        >
+          <>
+            <Image
+              className={styles.dog}
+              src="/projects/pegada/lua.webp"
+              width={720}
+              height={1028}
+              sizes="210px"
+              alt=""
+            />
+            <Image
+              className={styles.deck}
+              src="/projects/pegada/deck.webp"
+              width={450}
+              height={980}
+              sizes="165px"
+              alt=""
+            />
+          </>
           <PegadaCard
             copy={{
               title: t("items.pegada.title"),
@@ -234,177 +281,216 @@ export const ProjectsSection = async () => {
               }),
             }}
           />
-        </div>
+        </ProjectTile>
 
-        <article
-          className={cn(styles.card, styles.areaNpm)}
-          aria-labelledby="npm-title"
-          {...reveal(2)}
+        <ProjectTile
+          id="project-npm"
+          group="libraries"
+          index={0}
+          title={t("npm.label")}
+          fact={stars(npm.stars)}
         >
-          <div className={styles.npmHead}>
-            <h3 id="npm-title" className={cn("t-title", styles.npmTitle)}>
-              {t.rich("npm.title", {
-                count: fmt.format(Math.floor(npm.total / 1000)),
-                big,
-              })}
-            </h3>
-            <p className="t-small">
-              {t("npm.stars", { count: fmt.format(npm.stars) })}
-            </p>
-          </div>
-          <ol className={styles.dl}>
-            {npm.rows.map((row, i) => (
-              <li
-                key={row.id}
-                className={styles.dlRow}
-                style={{ "--i": i } as CSSProperties}
-              >
-                <span className={styles.dlName}>
-                  <a
-                    className="t-mono"
-                    href={`https://www.npmjs.com/package/${row.names[0]}`}
-                  >
-                    {row.names[0]}
-                  </a>
-                  <span className="t-meta">{t(`npm.rows.${row.id}`)}</span>
-                  {row.stars > 0 ? (
-                    <span
-                      className={cn("t-meta", styles.dlStars)}
-                      aria-label={stars(row.stars)}
+          <span className={styles.total}>
+            {t("npm.count", { count: downloads })}
+          </span>
+          <article className={styles.card} aria-labelledby="npm-title">
+            <div className={styles.npmHead}>
+              <h3 id="npm-title" className={cn("t-title", styles.npmTitle)}>
+                <span className={styles.npmBig}>
+                  {t("npm.count", { count: downloads })}
+                </span>{" "}
+                {t("npm.label")}
+              </h3>
+              <p className="t-small">
+                {t("npm.stars", { count: fmt.format(npm.stars) })}
+              </p>
+            </div>
+            <ol className={styles.dl}>
+              {npm.rows.map((row, i) => (
+                <li
+                  key={row.id}
+                  className={styles.dlRow}
+                  style={{ "--i": i } as CSSProperties}
+                >
+                  <span className={styles.dlName}>
+                    <a
+                      className="t-mono"
+                      href={`https://www.npmjs.com/package/${row.names[0]}`}
                     >
-                      <Star />
-                      <span className="num">{fmt.format(row.stars)}</span>
-                    </span>
-                  ) : null}
-                </span>
-                <span className={cn("num", styles.dlValue)}>
-                  {fmt.format(row.total)}
-                </span>
-                <span className={styles.bar} aria-hidden="true">
-                  <i
-                    style={
-                      {
-                        "--w": row.total / maxDownloads,
-                      } as CSSProperties
-                    }
-                  />
-                </span>
-              </li>
-            ))}
-          </ol>
-          <p className="t-small">
-            {t.rich("npm.upstream", { tophat: linkTo(TOPHAT_HREF) })}
-          </p>
-          <p className={cn("t-meta", styles.end)}>
-            {t.rich("npm.source", {
-              total: fmt.format(npm.total),
-              start: day(npm.since),
-              end: day(npm.end),
-              npm: linkTo(
-                `https://npm-stat.com/charts.html?package=${npm.rows
-                  .flatMap((r) => r.names)
-                  .join("&package=")}&from=${npm.since}&until=${npm.end}`,
-              ),
-            })}{" "}
-            {t("starsSource", { date: day(github.read) })}
-          </p>
-        </article>
+                      {row.names[0]}
+                    </a>
+                    <span className="t-meta">{t(`npm.rows.${row.id}`)}</span>
+                    {row.stars > 0 ? (
+                      <span
+                        className={cn("t-meta", styles.dlStars)}
+                        aria-label={stars(row.stars)}
+                      >
+                        <Star />
+                        <span className="num">{fmt.format(row.stars)}</span>
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className={cn("num", styles.dlValue)}>
+                    {fmt.format(row.total)}
+                  </span>
+                  <span className={styles.bar} aria-hidden="true">
+                    <i
+                      style={
+                        {
+                          "--w": row.total / maxDownloads,
+                        } as CSSProperties
+                      }
+                    />
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="t-small">
+              {t.rich("npm.upstream", { tophat: linkTo(TOPHAT_HREF) })}
+            </p>
+            <p className={cn("t-meta", styles.end)}>
+              {t.rich("npm.source", {
+                total: fmt.format(npm.total),
+                start: day(npm.since),
+                end: day(npm.end),
+                npm: linkTo(
+                  `https://npm-stat.com/charts.html?package=${npm.rows
+                    .flatMap((r) => r.names)
+                    .join("&package=")}&from=${npm.since}&until=${npm.end}`,
+                ),
+              })}{" "}
+              {t("starsSource", { date: day(github.read) })}
+            </p>
+          </article>
+        </ProjectTile>
 
-        <article
-          className={cn(styles.card, styles.areaMm)}
-          aria-labelledby="mm-title"
-          {...reveal(2)}
+        <ProjectTile
+          id="project-magic-modal"
+          group="libraries"
+          index={1}
+          title={t("items.magicModal.title")}
+          fact={t("items.magicModal.preview")}
         >
-          <div className={styles.cardTop}>
-            <h3 id="mm-title" className="t-title">
-              {t("items.magicModal.title")}
-            </h3>
-            <a
-              className={styles.stars}
-              href={href("magicModal")}
-              aria-label={`${t("items.magicModal.title")}, ${stars(github.stars.magicModal)}`}
-            >
-              <Star />
-              <span className="num">{fmt.format(github.stars.magicModal)}</span>
-            </a>
-          </div>
-          <p className="t-small">{t("items.magicModal.body")}</p>
-          <ModalDemo
-            file="example.tsx"
-            copy={{
-              label: t("items.magicModal.label"),
-              run: t("items.magicModal.run"),
-              idle: t("items.magicModal.idle"),
-              loading: t("items.magicModal.loading"),
-              pending: t("items.magicModal.pending"),
-              resolved: t("items.magicModal.resolved"),
-              failed: t("items.magicModal.failed"),
-              hint: t("items.magicModal.hint"),
-              console: t("items.magicModal.console"),
-              modal: {
-                label: t("items.magicModal.modal.label"),
-                title: t.rich("items.magicModal.modal.title", { name: nowrap }),
-                body: t("items.magicModal.modal.body"),
-                yes: t("items.magicModal.modal.yes"),
-                no: t("items.magicModal.modal.no"),
-                close: t("items.magicModal.modal.close"),
-                returns: t("items.magicModal.modal.returns"),
-                dismiss: t("items.magicModal.modal.dismiss"),
-              },
-            }}
+          <span className={styles.dialog} aria-hidden="true">
+            <code>await</code>
+            <span>{t("items.magicModal.modal.yes")}</span>
+            <span>{t("items.magicModal.modal.no")}</span>
+          </span>
+          <article
+            className={cn(styles.card, styles.library)}
+            aria-labelledby="mm-title"
           >
-            <pre className={styles.sbCode} aria-label={t("codeLabel")}>
-              <code>
-                <span className={styles.k}>const</span>
-                {" answer = "}
-                <span className={styles.k}>await</span>
-                {" magicModal.show(\n  HelloModal,\n);\n"}
-                <span className={styles.c}>
-                  {t("items.magicModal.comment")}
+            <div className={styles.cardTop}>
+              <h3 id="mm-title" className="t-title">
+                {t("items.magicModal.title")}
+              </h3>
+              <a
+                className={styles.stars}
+                href={href("magicModal")}
+                aria-label={`${t("items.magicModal.title")}, ${stars(github.stars.magicModal)}`}
+              >
+                <Star />
+                <span className="num">
+                  {fmt.format(github.stars.magicModal)}
                 </span>
-                {"\nconsole.log(answer);"}
-              </code>
-            </pre>
-          </ModalDemo>
-        </article>
-
-        <article
-          className={cn(styles.card, styles.areaSj)}
-          aria-labelledby="sj-title"
-          {...reveal(1)}
-        >
-          <div className={styles.cardTop}>
-            <h3 id="sj-title" className="t-title">
-              {t("items.safeJsx.title")}
-            </h3>
-            <a
-              className={styles.stars}
-              href={href("safeJsx")}
-              aria-label={`${t("items.safeJsx.title")}, ${stars(github.stars.safeJsx)}`}
+              </a>
+            </div>
+            <p className="t-small">{t("items.magicModal.body")}</p>
+            <ModalDemo
+              file="example.tsx"
+              copy={{
+                label: t("items.magicModal.label"),
+                run: t("items.magicModal.run"),
+                idle: t("items.magicModal.idle"),
+                loading: t("items.magicModal.loading"),
+                pending: t("items.magicModal.pending"),
+                resolved: t("items.magicModal.resolved"),
+                failed: t("items.magicModal.failed"),
+                hint: t("items.magicModal.hint"),
+                console: t("items.magicModal.console"),
+                modal: {
+                  label: t("items.magicModal.modal.label"),
+                  title: t.rich("items.magicModal.modal.title", {
+                    name: nowrap,
+                  }),
+                  body: t("items.magicModal.modal.body"),
+                  yes: t("items.magicModal.modal.yes"),
+                  no: t("items.magicModal.modal.no"),
+                  close: t("items.magicModal.modal.close"),
+                  returns: t("items.magicModal.modal.returns"),
+                  dismiss: t("items.magicModal.modal.dismiss"),
+                },
+              }}
             >
-              <Star />
-              <span className="num">{fmt.format(github.stars.safeJsx)}</span>
-            </a>
-          </div>
-          <p className="t-small">{t("items.safeJsx.short")}</p>
-          <SafeJsxDemo
-            copy={{
-              codeLabel: t("codeLabel"),
-              countLabel: t("items.safeJsx.countLabel"),
-              fix: t("items.safeJsx.fix"),
-              inbox: t("items.safeJsx.inbox"),
-              stray: t("items.safeJsx.stray"),
-              strayLabel: t("items.safeJsx.strayLabel"),
-              badgeLabel: t("items.safeJsx.badgeLabel"),
-              nothing: t("items.safeJsx.nothing"),
-              explain: t("items.safeJsx.explain"),
-              resolved: t("items.safeJsx.resolved"),
-              problems: t("items.safeJsx.problems"),
-              problemsOne: t("items.safeJsx.problemsOne"),
-              problemsNone: t("items.safeJsx.problemsNone"),
-            }}
-          />
-        </article>
+              <pre className={styles.sbCode} aria-label={t("codeLabel")}>
+                <code>
+                  <span className={styles.k}>const</span>
+                  {" answer = "}
+                  <span className={styles.k}>await</span>
+                  {" magicModal.show(\n  HelloModal,\n);\n"}
+                  <span className={styles.c}>
+                    {t("items.magicModal.comment")}
+                  </span>
+                  {"\nconsole.log(answer);"}
+                </code>
+              </pre>
+            </ModalDemo>
+          </article>
+        </ProjectTile>
+
+        <ProjectTile
+          id="project-safe-jsx"
+          group="libraries"
+          index={2}
+          title={t("items.safeJsx.title")}
+          fact={t("items.safeJsx.short")}
+        >
+          <span className={styles.snippet} aria-hidden="true">
+            <code>
+              <span className={styles.squiggle}>count</span>
+              {" && <Badge />"}
+            </code>
+            <span>
+              {t("items.safeJsx.inbox")} <span className={styles.zero}>0</span>
+            </span>
+          </span>
+          <article
+            className={cn(styles.card, styles.library)}
+            aria-labelledby="sj-title"
+          >
+            <div className={styles.cardTop}>
+              <h3 id="sj-title" className="t-title">
+                {t("items.safeJsx.title")}
+              </h3>
+              <a
+                className={styles.stars}
+                href={href("safeJsx")}
+                aria-label={`${t("items.safeJsx.title")}, ${stars(github.stars.safeJsx)}`}
+              >
+                <Star />
+                <span className="num">{fmt.format(github.stars.safeJsx)}</span>
+              </a>
+            </div>
+            <p className="t-small">{t("items.safeJsx.body")}</p>
+            <SafeJsxDemo
+              copy={{
+                codeLabel: t("codeLabel"),
+                countLabel: t("items.safeJsx.countLabel"),
+                fix: t("items.safeJsx.fix"),
+                inbox: t("items.safeJsx.inbox"),
+                stray: t("items.safeJsx.stray"),
+                strayLabel: t("items.safeJsx.strayLabel"),
+                badgeLabel: t("items.safeJsx.badgeLabel"),
+                nothing: t("items.safeJsx.nothing"),
+                explain: t("items.safeJsx.explain"),
+                resolved: t("items.safeJsx.resolved"),
+                problems: t("items.safeJsx.problems"),
+                problemsOne: t("items.safeJsx.problemsOne"),
+                problemsNone: t("items.safeJsx.problemsNone"),
+              }}
+            />
+          </article>
+        </ProjectTile>
       </div>
     </section>
   );

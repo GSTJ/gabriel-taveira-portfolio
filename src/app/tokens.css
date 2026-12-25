@@ -2,8 +2,7 @@
  * Design tokens. The only place a raw color, size, curve or duration lives.
  * Everything else reads these. Documented in DESIGN.md.
  *
- * One accent: the blue of the pen Gabriel writes his margin notes with. It is
- * for his hand (notes, highlights), focus and selection. Nothing else.
+ * Pen blue marks handwriting, highlights, focus and selection.
  */
 
 :root {
@@ -13,8 +12,9 @@
    */
   color-scheme: light dark;
   --paper: light-dark(#f6f6f3, #121211);
-  --paper-2: light-dark(#eeede8, #1b1b19);
+  --paper-2: light-dark(#efefeb, #1b1b19);
   --paper-3: light-dark(#e6e4dd, #242421);
+  --panel: light-dark(#fff, #242421);
   --ink: light-dark(#191917, #edebe5);
   --ink-2: light-dark(#47463f, #bdbab2);
   --ink-3: light-dark(#62615a, #8f8c85);
@@ -59,9 +59,9 @@
     ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* Type scale, one token per role. Sizes clamp between 390 and 1440. */
-  --fs-display: clamp(2.5rem, 4.3vw + 1.5rem, 5.625rem); /* 40 → 90 */
+  --fs-display: clamp(2rem, 4vw + 1.25rem, 4.5rem); /* 32 → 72 */
   --fs-h1: clamp(2rem, 1.6vw + 1.375rem, 2.875rem); /* 32 → 46 */
-  --fs-h2: clamp(2rem, 2.2vw + 1.25rem, 3.375rem); /* 32 → 54 */
+  --fs-h2: clamp(2rem, 1.2vw + 1.75rem, 2.75rem); /* 32 → 44 */
   --fs-title: clamp(1.25rem, 0.4vw + 1.125rem, 1.375rem); /* 20 → 22 */
   --fs-lede: clamp(1.125rem, 0.3vw + 1rem, 1.3125rem); /* 18 → 21 */
   --fs-body: 1.03125rem; /* 16.5 */
@@ -71,13 +71,13 @@
   --fs-hand: clamp(1.3125rem, 0.5vw + 1.125rem, 1.625rem); /* 21 → 26 */
 
   /* Line height and tracking per role. Tracking tightens as size grows. */
-  --lh-display: 0.98;
+  --lh-display: 1.025;
   --lh-heading: 1.06;
   --lh-title: 1.2;
   --lh-lede: 1.5;
   --lh-body: 1.55;
-  --tr-display: -0.036em;
-  --tr-h2: -0.032em;
+  --tr-display: -0.024em;
+  --tr-h2: -0.029em;
   --tr-title: -0.02em;
   --tr-body: -0.01em;
 
@@ -85,10 +85,11 @@
   --fw-light: 380;
   --fw-regular: 420;
   --fw-medium: 520;
+  --fw-heading: 560;
   --fw-strong: 640;
 
   /* Width axis of Bricolage: display runs narrower than text. */
-  --wd-display: 92%;
+  --wd-display: 98%;
   --wd-heading: 94%;
 
   /* Space: a 4px base, named by step. */
@@ -107,15 +108,15 @@
   --wrap: 80rem; /* 1280 */
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --measure: 37em;
-  --sec-y: clamp(6rem, 9vw, 10.5rem);
-  --sec-head-gap: clamp(2.5rem, 5vw, 4.5rem);
+  --sec-y: clamp(3.25rem, 6vw, 5rem);
+  --sec-head-gap: clamp(1.25rem, 2.25vw, 1.75rem);
   --nav-h: 4.25rem;
 
   /* Radii. */
   --r-sm: 6px;
   --r-md: 10px;
   --r-lg: 14px;
-  --r-xl: 18px;
+  --r-xl: 22px;
   --r-pill: 999px;
 
   /*

@@ -17,6 +17,7 @@ import {
 } from "../profile";
 import { SITE_UPDATED } from "../sections/notes/data";
 import { ArrowUpRight, CHANNEL_ICONS } from "../ui/icons";
+import { SECTION_LINKS } from "./sections";
 
 import styles from "./shell.module.css";
 
@@ -41,8 +42,6 @@ const ELSEWHERE: readonly { name: string; url: string; icon: ReactNode }[] = [
   { name: "Medium", url: MEDIUM, icon: CHANNEL_ICONS.medium },
   { name: "npm", url: NPM, icon: NpmIcon },
 ];
-
-const SECTIONS = ["projects", "work", "services", "contact"] as const;
 
 /** A route handler serving plain text, not a page: a plain link is right. */
 const LLMS_TXT = "/llms.txt";
@@ -99,7 +98,7 @@ export const Footer = async () => {
 
           <nav aria-label={t("site")}>
             <h2>{t("site")}</h2>
-            {SECTIONS.map((id) => (
+            {SECTION_LINKS.map((id) => (
               <a key={id} href={`/${locale}#${id}`}>
                 {tNav(`sections.${id}`)}
               </a>

@@ -29,9 +29,9 @@ export const CHANNELS: readonly Channel[] = [
  * security one keeps it right on /security, where it starts picked.
  */
 export const TOPICS = [
-  "review",
-  "migration",
   "lead",
+  "migration",
+  "review",
   "system",
   "security",
   "other",

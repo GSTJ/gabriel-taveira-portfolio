@@ -10,10 +10,9 @@ import {
 
 import { cn } from "@/utils/cn";
 
-import styles from "./shell.module.css";
+import { SECTION_LINKS } from "./sections";
 
-/** In page order. `notes` is reached by scrolling, it has no link of its own. */
-const SECTION_LINKS = ["projects", "work", "services", "contact"] as const;
+import styles from "./shell.module.css";
 
 type SectionId = (typeof SECTION_LINKS)[number];
 
@@ -44,7 +43,7 @@ export const NavLinks = ({
     const last = SECTION_LINKS.at(-1) ?? null;
     const targets = [
       ...document.querySelectorAll<HTMLElement>(
-        "main section[id], main ~ footer",
+        "main > section[id], main ~ footer",
       ),
     ];
     const crossing = new Set<Element>();
@@ -76,7 +75,7 @@ export const NavLinks = ({
       const link = target
         ? nav.querySelector<HTMLElement>(`a[href="#${target}"]`)
         : null;
-      // Hidden links (Contact at 390, the CTA covers it) get no pill.
+      // The contact CTA replaces its matching link on smaller tablets.
       if (!link?.offsetWidth) {
         delete pill.dataset.on;
         return;
