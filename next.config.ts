@@ -36,13 +36,13 @@ const SECURITY_HEADERS = [
 
 /**
  * Vercel's own default for a prerendered page plus `no-transform`, which keeps
- * Cloudflare from rewriting the HTML. Its email obfuscation strips the ETag, so
- * every repeat visit downloaded the page again instead of getting a 304, and
- * injects a blocking script. The ETag changes with every build and every daily
- * rebuild, so the 304 is for visits in between.
+ * Cloudflare from rewriting the HTML. Its rewrites, like email obfuscation,
+ * strip the ETag even from a page with nothing to rewrite, so every repeat visit
+ * downloaded the page again instead of getting a 304. The ETag changes with
+ * every build and every daily rebuild, so the 304 is for visits in between.
  *
- * Two costs: Cloudflare can't inject its Web Analytics beacon either, and a
- * client that takes gzip but not Brotli gets the page uncompressed.
+ * Cloudflare can't add its Web Analytics beacon to these pages either, so
+ * instrumentation-client.ts loads it.
  *
  * Vercel caches and revalidates these pages from their `revalidate`, never from
  * this header.
@@ -73,8 +73,12 @@ const nextConfig = {
       { source: "/(.*)", headers: SECURITY_HEADERS },
       {
         source: `/:locale(${routing.locales.join("|")})/:path*`,
-        /** Client navigations fetch the same paths, but not as HTML. */
-        missing: [{ type: "header", key: "rsc" }],
+        /**
+         * Only a browser opening a page sends this. Cloudflare can't re-encode
+         * a `no-transform` response, so a client without Brotli would get the
+         * page uncompressed, and every browser that sends this has Brotli.
+         */
+        has: [{ type: "header", key: "sec-fetch-dest", value: "document" }],
         headers: [{ key: "Cache-Control", value: HTML_CACHE_CONTROL }],
       },
       {
