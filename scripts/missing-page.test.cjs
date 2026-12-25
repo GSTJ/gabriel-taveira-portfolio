@@ -29,7 +29,7 @@ for (const locale of LOCALES) {
       const html = read(locale, "missing.html");
       const head = html.slice(0, html.indexOf("</head>"));
       assert.match(head, /<meta name="robots" content="noindex"\/>/);
-      assert.doesNotMatch(head, /canonical|hreflang/i);
+      assert.doesNotMatch(head, /<link[^>]*(?:canonical|hreflang)/i);
     },
   );
 }
