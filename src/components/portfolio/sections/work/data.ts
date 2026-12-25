@@ -95,6 +95,12 @@ export const WORK: readonly WorkItem[] = [
     href: "https://www.d-id.com/",
     proof: [
       { id: "app", href: DID_APP.href, badge: "rating" },
+      // D-ID's press release, 2024-04-18: "over 1 million downloads worldwide
+      // five months after its release".
+      {
+        id: "downloads",
+        href: "https://www.d-id.com/news/press-release-d-id-mobile-app-1-million-downloads/",
+      },
       // Golden Kitty Awards 2023 winners (Jan 2024): "Marketing & Sales: D-ID".
       {
         id: "kitty",

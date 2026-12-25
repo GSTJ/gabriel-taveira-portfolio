@@ -5,7 +5,11 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { ObservabilityProviders } from "@/components/observability/providers";
-import { BODY_SCRIPT, HEAD_SCRIPT } from "@/components/portfolio/ui/boot";
+import {
+  BODY_SCRIPT,
+  END_SCRIPT,
+  HEAD_SCRIPT,
+} from "@/components/portfolio/ui/boot";
 import { PRERENDER_SCRIPT } from "@/components/portfolio/ui/prerender";
 import { THEME_COLORS } from "@/components/portfolio/ui/theme";
 import { routing } from "@/utils/routing";
@@ -77,10 +81,14 @@ const LocaleLayout = async ({
         />
       </head>
       <body>
+        <script
+          // eslint-disable-next-line react/no-danger -- first in <body>, so the reveal observer is watching before any content is parsed. A static string from boot.ts, no input.
+          dangerouslySetInnerHTML={{ __html: BODY_SCRIPT }}
+        />
         <ObservabilityProviders>{children}</ObservabilityProviders>
         <script
-          // eslint-disable-next-line react/no-danger -- the reveal observer runs as soon as the HTML is parsed, not after hydration. A static string from boot.ts, no input.
-          dangerouslySetInnerHTML={{ __html: BODY_SCRIPT }}
+          // eslint-disable-next-line react/no-danger -- reads the restored scroll before the first paint, so it cannot wait for hydration. A static string from boot.ts, no input.
+          dangerouslySetInnerHTML={{ __html: END_SCRIPT }}
         />
       </body>
     </html>
