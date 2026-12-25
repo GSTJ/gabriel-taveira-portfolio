@@ -2,12 +2,11 @@ name: CI
 
 on:
   pull_request:
+  # Only main. Renovate opens its PRs right away (`prCreation: immediate` in
+  # GSTJ/magic), so a push trigger on its branches runs everything twice.
   push:
     branches:
       - main
-      # Renovate waits for this workflow before it opens a PR, so its hidden
-      # branches need the same validation path as normal pull requests.
-      - "renovate/**"
   # For re-running verify by hand without pushing anything.
   workflow_dispatch:
 
@@ -27,6 +26,12 @@ jobs:
       contents: read
     with:
       node-version: "24"
+      # Nothing here opens a browser, and Puppeteer's two Chrome downloads were
+      # about 5s of every run.
+      install-command: PUPPETEER_SKIP_DOWNLOAD=true pnpm install --frozen-lockfile
+      # Most runs have a lockfile of their own, so they missed the cache and
+      # then spent about 5s saving a store no other run restored.
+      pnpm-store-cache: "false"
       build-command: pnpm run build
       test-command: pnpm test
       # No turbo here, so the cache proxy would just be a step that does
