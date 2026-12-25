@@ -32,6 +32,13 @@ export const day = (s: unknown) => {
   return s as string;
 };
 
+/** The day an API answered, from its own `Date` header, kept with the cached response. */
+export const answeredOn = (res: Response) => {
+  const date = new Date(res.headers.get("date") ?? "");
+  if (Number.isNaN(date.getTime())) throw new TypeError("live: no date");
+  return date.toISOString().slice(0, 10);
+};
+
 /**
  * Rejects once the deadline passes, whatever the promise is doing. Next drops
  * a fetch's `signal` when it revalidates stale data, so the signal alone
