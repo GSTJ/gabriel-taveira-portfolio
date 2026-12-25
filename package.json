@@ -43,7 +43,7 @@
     "magic-oxlint-config": "^3.0.2",
     "magic-oxlint-plugin": "^1.2.6",
     "magic-tsconfig": "^1.2.0",
-    "oxfmt": "0.81.0",
+    "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "puppeteer": "^26.0.0",
     "wrangler": "4.173.1"
