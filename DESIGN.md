@@ -199,9 +199,9 @@ Four hooks, one layer (`ui.css` + `ui/boot.ts` + `ui/motion.ts`):
 - `{...enter(delay)}`: first viewport. CSS keyframes from first paint, so the hero never waits for JS.
 - `{...reveal(index, delay)}`: below the fold. Hidden only when `<html class="js">` (set in `<head>` before paint), revealed once at 12% into view by one inline IntersectionObserver that runs before hydration. No JS means everything is visible.
 - `data-draw` (built into `Marginalia`): lines and notes draw the first time they are in view.
-- `{...scrub(moment)}`: scrubbed by scroll. GSAP + ScrollTrigger (`ui/scroll-moments.tsx`) load after the first scroll and only write `--scrub` (0 to 1); `ui.css` turns it into motion, and unset it is the finished state. `ink`: an interlude's words go from ink-3 to ink in reading order and a pen highlighter runs under its marked phrase (`quotes.*.mark`). `depth`: a project stage's layers drift by their own `--depth` (fit check 36px, Pegada phone 24px, Curvinha tour 12px), at rest when the stage is centered.
+- `{...scrub(moment)}`: scrubbed by scroll. `ui/scroll-moments.tsx` starts on the first scroll and only writes `--scrub` (0 to 1), easing it to the scroll and asking for no frames once it gets there; `ui.css` turns it into motion, and unset it is the finished state. `ink`: an interlude's words go from ink-3 to ink in reading order and a pen highlighter runs under its marked phrase (`quotes.*.mark`). `depth`: a project stage's layers drift by their own `--depth` (fit check 36px, Pegada phone 24px, Curvinha tour 12px), at rest when the stage is centered.
 
-Reduced motion: nothing starts hidden, nothing moves, strokes and notes are already drawn, quotes are already inked, GSAP never loads, the theme switch has no crossfade.
+Reduced motion: nothing starts hidden, nothing moves, strokes and notes are already drawn, quotes are already inked, the scrub never starts, the theme switch has no crossfade.
 
 ## Do's and Don'ts
 
