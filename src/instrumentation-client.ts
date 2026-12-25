@@ -11,6 +11,8 @@ const GTM_ID = "G-1S8PR4TDYM";
  * is `development`.
  */
 configureTelemetry({
+  key: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+  host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   environment: process.env.NEXT_PUBLIC_VERCEL_ENV ?? "development",
   release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA,
 });
