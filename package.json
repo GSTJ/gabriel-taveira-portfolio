@@ -9,6 +9,7 @@
     "get:pdf": "node ./scripts/get-pdf.js",
     "get:og": "node ./scripts/get-og.js",
     "get:icons": "node ./scripts/get-icons.js",
+    "get:thumbs": "node ./scripts/get-thumbs.js",
     "check:live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ./scripts/check-live.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --report-unused-disable-directives",

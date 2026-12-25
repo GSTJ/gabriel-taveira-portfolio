@@ -4,6 +4,8 @@ import type { Scrub } from "./motion";
 
 import { useEffect, useRef } from "react";
 
+import { afterLoad } from "@/utils/after-load";
+
 /**
  * Where each moment runs on the page: the point on the element that meets the
  * point on the screen, 0 at the top and 1 at the bottom. `lag` is how long, in
@@ -146,10 +148,9 @@ export const ScrollMoments = () => {
     };
     const arm = () =>
       addEventListener("scroll", begin, { once: true, passive: true });
-    if (document.readyState === "complete") arm();
-    else addEventListener("load", arm, { once: true });
+    const cancelArm = afterLoad(arm);
     return () => {
-      removeEventListener("load", arm);
+      cancelArm();
       removeEventListener("scroll", begin);
       still.removeEventListener("change", sync);
       stop?.();

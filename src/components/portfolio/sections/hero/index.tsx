@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { cn } from "@/utils/cn";
+import { imageUrl } from "@/utils/image";
 
 import { ArrowUpRight } from "../../ui/icons";
 import { enter } from "../../ui/motion";
@@ -69,7 +70,7 @@ export const HeroSection = async () => {
           >
             <a href={app.href}>
               <Image
-                src={`/hero/${app.id}.webp`}
+                src={imageUrl(`hero/${app.id}`)}
                 alt=""
                 width={96}
                 height={96}

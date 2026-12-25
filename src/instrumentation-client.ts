@@ -2,6 +2,7 @@ import {
   configureTelemetry,
   loadTelemetry,
 } from "@/components/observability/telemetry";
+import { afterLoad } from "@/utils/after-load";
 
 const GTM_ID = "G-1S8PR4TDYM";
 
@@ -54,5 +55,4 @@ const start = () => {
   }, 2000);
 };
 
-if (document.readyState === "complete") start();
-else window.addEventListener("load", start, { once: true });
+afterLoad(start);
