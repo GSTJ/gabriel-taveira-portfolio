@@ -57,6 +57,10 @@ const nextConfig = {
    * An address under a locale that no route owns gets that locale's 404.
    * `fallback` runs after every page and file has had its turn, so a new page
    * needs nothing here.
+   *
+   * Next answers a form POST to a static page by rendering it with a 200. A
+   * request with a body has a `content-type`, so `missing` leaves those to
+   * Next's own 404.
    */
   rewrites: () =>
     Promise.resolve({
@@ -64,6 +68,7 @@ const nextConfig = {
         {
           source: `/:locale(${routing.locales.join("|")})/:path+`,
           destination: "/:locale/missing",
+          missing: [{ type: "header", key: "content-type" }],
         },
       ],
     }),

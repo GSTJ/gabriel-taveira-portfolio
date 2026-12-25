@@ -6,18 +6,30 @@ const { LOCALES } = require("./get-og.js");
 
 /**
  * The 404 page is static, so its status is whatever the build recorded. If a
- * Next upgrade stops recording it, every dead link quietly answers 200. CI
- * builds before it tests; without a build there is nothing to read.
+ * Next upgrade stops recording it, every dead link quietly answers 200. The
+ * `noindex` and the missing canonical are the safety net: with them, a wrong
+ * status still can't put a dead link in search results.
+ *
+ * Without a build there is nothing to read, so it skips on a fresh clone. CI
+ * builds first, and there a missing build fails.
  */
 const BUILT = path.join(__dirname, "../.next/server/app");
+const skip = !process.env.CI && !fs.existsSync(BUILT) && "no build";
 
-test(
-  "the prerendered 404 answers with a 404",
-  { skip: !fs.existsSync(BUILT) && "no build" },
-  () => {
-    for (const locale of LOCALES) {
-      const meta = path.join(BUILT, locale, "missing.meta");
-      assert.equal(JSON.parse(fs.readFileSync(meta, "utf8")).status, 404);
-    }
-  },
-);
+const read = (locale, file) =>
+  fs.readFileSync(path.join(BUILT, locale, file), "utf8");
+
+for (const locale of LOCALES) {
+  test(
+    `the built 404 in ${locale} is a 404 that search skips`,
+    { skip },
+    () => {
+      assert.equal(JSON.parse(read(locale, "missing.meta")).status, 404);
+
+      const html = read(locale, "missing.html");
+      const head = html.slice(0, html.indexOf("</head>"));
+      assert.match(head, /<meta name="robots" content="noindex"\/>/);
+      assert.doesNotMatch(head, /canonical|hreflang/i);
+    },
+  );
+}
