@@ -61,7 +61,7 @@ const APPS = [
 
 const home = ({ hero }) =>
   card(
-    `h1 { top: 170px; width: 660px; font-size: 104px; text-wrap: balance; }
+    `h1 { top: 170px; width: 600px; font-size: 92px; text-wrap: balance; }
     .app { position: absolute; border-radius: 22.5%; translate: -50% -50%;
       box-shadow: 0 0 0 1px rgb(25 25 23 / 0.1), 0 2px 4px rgb(25 25 23 / 0.06), 0 22px 40px -20px rgb(25 25 23 / 0.35); }`,
     `<h1>${escapeHtml(hero.title)}</h1>${APPS.map(
