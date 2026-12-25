@@ -47,8 +47,6 @@ export const useTour = (count: number, still = 0, rest = count - 1) => {
   const [near, setNear] = useState(false);
   const [owned, setOwned] = useState(false);
   const [done, setDone] = useState(false);
-  /** Screens shown so far stay mounted; the rest load one step ahead. */
-  const [seen, setSeen] = useState<readonly number[]>([]);
   const reduce = useSyncExternalStore(
     subscribeReduce,
     () => matchMedia(REDUCE).matches,
@@ -58,7 +56,6 @@ export const useTour = (count: number, still = 0, rest = count - 1) => {
   const active = reduce && !owned ? still : step;
   const auto = !owned && !reduce && !done;
   const playing = inView && auto;
-  if (!seen.includes(active)) setSeen([...seen, active]);
 
   useEffect(() => {
     const el = screen.current;
@@ -120,7 +117,6 @@ export const useTour = (count: number, still = 0, rest = count - 1) => {
     active,
     playing,
     near,
-    seen,
     select,
     takeOver,
   };
@@ -216,8 +212,10 @@ export const TourScreen = ({
   className?: string;
   render: (index: number) => ReactNode;
 }) => {
-  const { screen, active, near, seen, select } = tour;
+  const { screen, active, near, select } = tour;
   const start = useRef<number | null>(null);
+  /** The picture on show is in, so the others can't slow it down. */
+  const [ready, setReady] = useState(false);
   const down = (e: PointerEvent) => {
     start.current = e.clientX;
   };
@@ -236,6 +234,7 @@ export const TourScreen = ({
       className={cn(styles.screen, styles.tourScreen, className)}
       role="tabpanel"
       aria-labelledby={`${id}-tab-${active}`}
+      onLoadCapture={() => setReady(true)}
       onPointerDown={down}
       onPointerUp={up}
       onPointerCancel={() => {
@@ -249,9 +248,9 @@ export const TourScreen = ({
           data-on={i === active ? "" : undefined}
           aria-hidden={i === active ? undefined : true}
         >
-          {/* Fetched once the screen is a viewport away: the step on show,
-              the next one, and any already seen. */}
-          {near && (seen.includes(i) || i === active + 1) ? render(i) : null}
+          {/* Fetched once the screen is a viewport away: the step on show, then
+              all the others. A tap can come before the tour gets there. */}
+          {near && (ready || i === active) ? render(i) : null}
           {i === 0 ? <noscript>{render(i)}</noscript> : null}
         </div>
       ))}
