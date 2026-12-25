@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { bricolageText } from "@/app/fonts";
+import { bricolageText } from "@/app/resume-font";
 import { yearsInIndustry } from "@/components/portfolio/lifeline";
 import {
   CURRICULUM_PDF,
