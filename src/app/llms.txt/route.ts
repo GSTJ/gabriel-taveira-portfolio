@@ -10,6 +10,9 @@ import { WORK, workDates } from "@/components/portfolio/sections/work/data";
 import en from "@/i18n/locales/en-US.json";
 import { SITE_URL } from "@/utils/site";
 
+// Prerendered and rebuilt daily like the pages, so the year count rolls over.
+export const revalidate = 86400;
+
 /**
  * https://llmstxt.org: a markdown summary for LLMs and AI search, built from
  * the same copy and data as the page so it can't drift from it.
