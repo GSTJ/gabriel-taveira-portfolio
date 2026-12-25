@@ -26,11 +26,11 @@ jobs:
       contents: read
     with:
       node-version: "24"
-      # Nothing here opens a browser, and Puppeteer's two Chrome downloads were
-      # about 5s of every run.
+      # Nothing here opens a browser, so Puppeteer's two Chrome downloads were
+      # wasted time.
       install-command: PUPPETEER_SKIP_DOWNLOAD=true pnpm install --frozen-lockfile
       # Most runs have a lockfile of their own, so they missed the cache and
-      # then spent about 5s saving a store no other run restored.
+      # then spent about 5s saving a store that was rarely restored.
       pnpm-store-cache: "false"
       build-command: pnpm run build
       test-command: pnpm test
