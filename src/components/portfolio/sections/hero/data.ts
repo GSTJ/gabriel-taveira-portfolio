@@ -26,7 +26,7 @@ export type HeroApp = {
   /** The work row or project card that says what he did on it. */
   href: `#${string}`;
   /**
-   * Where `public/hero/<id>.webp` came from. Store apps: the listing's
+   * Where `src/images/hero/<id>.webp` came from. Store apps: the listing's
    * `artworkUrl512` (iTunes Lookup API) as PNG. Brand marks: the official
    * asset set on a full-bleed tile. Then resized to 192px, webp q82.
    */

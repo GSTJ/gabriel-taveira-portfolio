@@ -2,6 +2,10 @@ import {
   configureTelemetry,
   loadTelemetry,
 } from "@/components/observability/telemetry";
+import { afterLoad } from "@/utils/after-load";
+
+/** Names the site in Cloudflare Web Analytics. Public by design. */
+const CLOUDFLARE_BEACON_TOKEN = "d83a937b668e4633be0abd5ab8532d21";
 
 /**
  * Without a `.env` the PostHog client is a no-op, so a clone boots
@@ -11,7 +15,25 @@ import {
 configureTelemetry({
   environment: process.env.NEXT_PUBLIC_VERCEL_ENV ?? "development",
   release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA,
+  // No surveys here, yet posthog-js fetches surveys.js (~50 KB on the wire)
+  // on every visit even when the project has them off. Remove to run one.
+  posthogOptions: { disable_surveys: true },
 });
+
+/**
+ * Cloudflare Web Analytics. Cloudflare adds this tag to the HTML by itself, but
+ * not to pages sent with `no-transform` (next.config.ts). Where it still does,
+ * the second copy to run exits without counting. Cloudflare rejects hits from
+ * other domains, so only production loads it.
+ */
+const loadCloudflareBeacon = () => {
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV !== "production") return;
+  const script = document.createElement("script");
+  script.type = "module";
+  script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  script.dataset.cfBeacon = JSON.stringify({ token: CLOUDFLARE_BEACON_TOKEN });
+  document.head.append(script);
+};
 
 /**
  * Next runs this file before hydration. The PostHog SDK used to load right
@@ -21,6 +43,7 @@ configureTelemetry({
  * captures the current page when it initialises.
  */
 const run = () => {
+  loadCloudflareBeacon();
   void loadTelemetry();
 };
 
@@ -34,5 +57,4 @@ const start = () => {
   }, 2000);
 };
 
-if (document.readyState === "complete") start();
-else window.addEventListener("load", start, { once: true });
+afterLoad(start);

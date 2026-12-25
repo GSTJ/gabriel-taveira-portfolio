@@ -94,3 +94,74 @@ test("every icon exists at its size", () => {
   });
   assert.deepEqual(sizes, ["16x16", "32x32", "48x48"]);
 });
+
+const filesIn = (dir) =>
+  fs
+    .readdirSync(path.join(root, dir), { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) =>
+      path.relative(
+        path.join(root, dir),
+        path.join(entry.parentPath, entry.name),
+      ),
+    );
+
+/** What the site serves from its root: `public`, and Next's icons in `src/app`. */
+const served = ["public", "src/app"].flatMap(filesIn);
+const HOLE = /\$\{[^}]*\}/;
+const IMAGE_PATH =
+  /(?:["'`]|url\()\/(?!\/)((?:\$\{[^}]*\}|[^"'`()\s$])*?\.(?:avif|gif|ico|jpe?g|png|svg|webp))(?=["'`)?#])/g;
+
+/**
+ * The root-relative image paths in a source that match no served file, with
+ * their lines. A `${}` stands for anything, so one file that fits is enough.
+ */
+const brokenImages = (source) =>
+  source.split("\n").flatMap((text, i) => {
+    if (/^\s*(?:\/?\*|\/\/)/.test(text)) return [];
+    return [...text.matchAll(IMAGE_PATH)]
+      .map(([, image]) => ({ line: i + 1, image }))
+      .filter(({ image }) => {
+        const parts = image.split(HOLE).map((part) => RegExp.escape(part));
+        const fits = new RegExp(`^${parts.join(".+")}$`);
+        return !served.some((file) => fits.test(file));
+      });
+  });
+
+/**
+ * To types, lint and the build an image path is only text, so a file that
+ * moves away leaves a broken image on the page and everything green.
+ */
+test("every hard-coded image path in src has its file in public", () => {
+  const broken = filesIn("src")
+    .filter((file) => /\.(?:css|tsx?)$/.test(file))
+    .flatMap((file) =>
+      brokenImages(read(`src/${file}`).toString()).map(({ line, image }) => {
+        const quote = HOLE.test(image) ? "`" : '"';
+        const name = `${quote}${image.replace(/\.\w+$/, "")}${quote}`;
+        return `src/${file}:${line} points at /${image}, which is not in public/, so the page would show a broken image. If the file is in src/images/, use imageUrl(${name}). If not, put it in public/.`;
+      }),
+    );
+  assert.equal(broken.length, 0, `\n${broken.join("\n")}`);
+});
+
+test("a broken image path is caught and everything else left alone", () => {
+  for (const line of [
+    'src="/nope/lua.webp"',
+    `src={\`/nope/room-\${theme}-\${lang}.webp\`}`,
+    `src={\`/icons/nope-\${size}.png\`}`,
+    "mask: url(/nope.svg)",
+  ]) {
+    assert.equal(brokenImages(line).length, 1, line);
+  }
+  for (const line of [
+    'mask: url("/signature.svg") center',
+    `src={\`/icons/icon-\${size}.png\`}`,
+    'href="/icon.svg"',
+    'href="/en-US/resume"',
+    'src="https://example.com/nope.png"',
+    " * `/anything.png` is a plain 404, not a locale.",
+  ]) {
+    assert.equal(brokenImages(line).length, 0, line);
+  }
+});
