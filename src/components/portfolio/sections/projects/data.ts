@@ -50,6 +50,10 @@ export const PROJECTS: readonly ProjectItem[] = [
 export const CURVINHA_STEPS = ["scan", "plan", "list"] as const;
 export type CurvinhaStep = (typeof CURVINHA_STEPS)[number];
 
+/** Every capture on Curvinha's card: the steps, the furnished room, and a piece page's block. */
+export const CURVINHA_SHOTS = [...CURVINHA_STEPS, "room", "fit"] as const;
+export type CurvinhaShot = (typeof CURVINHA_SHOTS)[number];
+
 /** The app shares its UI and 3D scene across iPhone and Android. */
 export const CURVINHA_STACK = [
   { id: "reactNative", name: "React Native" },
@@ -93,6 +97,10 @@ export const GITHUB_SNAPSHOT = {
 /** Pegada's three steps, each a real App Store screen (pt-BR, light). */
 export const PEGADA_STEPS = ["deck", "match", "chat"] as const;
 export type PegadaStep = (typeof PEGADA_STEPS)[number];
+
+/** Every picture on Pegada's card: the steps and Lua's photo. */
+export const PEGADA_SHOTS = [...PEGADA_STEPS, "lua"] as const;
+export type PegadaShot = (typeof PEGADA_SHOTS)[number];
 
 export const PEGAVA_HREF = "https://github.com/GSTJ/pegava-dating-app";
 

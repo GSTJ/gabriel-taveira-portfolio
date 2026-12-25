@@ -12,6 +12,7 @@ import { scrub } from "../../ui/motion";
 import {
   CURVINHA_STACK,
   CURVINHA_STEPS,
+  type CurvinhaShot,
   type CurvinhaStackId,
   type CurvinhaStep,
 } from "./data";
@@ -48,10 +49,13 @@ const PHONE = {
  */
 export const CurvinhaCard = ({
   copy,
+  shots,
   href,
   lang,
 }: {
   copy: CurvinhaCopy;
+  /** Each capture's URL, in the page's language. */
+  shots: Record<CurvinhaShot, Record<keyof typeof THEMES, string>>;
   href: string;
   lang: "en" | "pt";
 }) => {
@@ -60,7 +64,7 @@ export const CurvinhaCard = ({
 
   /** Both themes of one capture; CSS shows the one that matches the page. */
   const capture = (
-    name: string,
+    name: CurvinhaShot,
     alt: string,
     size: { width: number; height: number; sizes: string },
   ) =>
@@ -68,7 +72,7 @@ export const CurvinhaCard = ({
       <Image
         key={theme}
         className={THEMES[theme]}
-        src={`/projects/curvinha/${name}-${theme}-${lang}.webp`}
+        src={shots[name][theme]}
         alt={alt}
         {...size}
       />
