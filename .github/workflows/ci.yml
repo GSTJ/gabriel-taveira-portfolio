@@ -48,7 +48,8 @@ jobs:
   verify:
     needs: checkup
     if: always()
-    runs-on: ubuntu-latest
+    # One echo, so it gets the 1-CPU container runner and not a second full VM.
+    runs-on: ubuntu-slim
     # The repo hands workflows a write token by default and this one only reads.
     permissions:
       contents: read
