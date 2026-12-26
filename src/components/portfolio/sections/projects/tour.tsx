@@ -30,6 +30,20 @@ const subscribeReduce = (cb: () => void) => {
 
 export type TourStep = { title: string; body: string };
 
+/** Runs `run` once, when `el` comes within a viewport of the window. */
+export const whenNear = (el: Element, run: () => void) => {
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting) return;
+      io.disconnect();
+      run();
+    },
+    { rootMargin: "100% 0px" },
+  );
+  io.observe(el);
+  return () => io.disconnect();
+};
+
 /**
  * A card that shows an app in steps. It plays the steps once while at least
  * 35% of the screen is in view and the tab is visible, then rests on `rest`
@@ -71,19 +85,11 @@ export const useTour = (count: number, still = 0, rest = count - 1) => {
       { threshold: [0, VISIBLE] },
     );
     io.observe(el);
-    const approach = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setNear(true);
-        approach.disconnect();
-      },
-      { rootMargin: "100% 0px" },
-    );
-    approach.observe(el);
+    const stopNear = whenNear(el, () => setNear(true));
     document.addEventListener("visibilitychange", sync);
     return () => {
       io.disconnect();
-      approach.disconnect();
+      stopNear();
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
