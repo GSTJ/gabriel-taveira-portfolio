@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 import { usePathname } from "next/navigation";
 
@@ -35,23 +35,47 @@ export type LetterCopy = Record<
   string
 > & { topics: Record<Topic, string> };
 
+type Fields = {
+  topic?: Topic;
+  message: string;
+  name: string;
+  company: string;
+};
+
 /**
  * The form, written as the email it becomes: To, a subject that writes
  * itself from the topic and the company, the message, and a signature.
  * Nothing is sent from the page. It opens as a draft in the visitor's mail
  * app, or copies as plain text for anyone without one. Copy arrives as props
  * from the server section, so no translations ship to the client.
+ *
+ * On a slow connection people write long before React is here to hear it, so
+ * the fields are uncontrolled and read back from the form, on load and on
+ * every change. `method="dialog"` makes a submit before that do nothing: the
+ * default GET would reload the page with the message in its URL, and Chrome
+ * puts a "Form is not secure" page in front of a `mailto:` action.
  */
 export const Letter = ({ copy }: { copy: LetterCopy }) => {
   const id = useId();
   const { show, toast } = useToast();
   // On /security the letter is most likely about a finding.
-  const [topic, setTopic] = useState<Topic | undefined>(
-    usePathname().endsWith("/security") ? "security" : undefined,
-  );
-  const [message, setMessage] = useState("");
-  const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
+  const firstTopic = usePathname().endsWith("/security")
+    ? "security"
+    : undefined;
+  const form = useRef<HTMLFormElement>(null);
+  const [{ topic, message, name, company }, setFields] = useState<Fields>({
+    topic: firstTopic,
+    message: "",
+    name: "",
+    company: "",
+  });
+
+  const readFields = () => {
+    if (!form.current) return;
+    setFields(Object.fromEntries(new FormData(form.current)) as Fields);
+  };
+
+  useEffect(readFields, []);
 
   const addressId = `${id}-address`;
   const handoffId = `${id}-handoff`;
@@ -99,7 +123,10 @@ export const Letter = ({ copy }: { copy: LetterCopy }) => {
 
   return (
     <form
+      ref={form}
       className={styles.letter}
+      method="dialog"
+      onChange={readFields}
       onSubmit={open}
       aria-label={copy.label}
       aria-describedby={handoffId}
@@ -148,8 +175,7 @@ export const Letter = ({ copy }: { copy: LetterCopy }) => {
                 type="radio"
                 name="topic"
                 value={item}
-                checked={topic === item}
-                onChange={() => setTopic(item)}
+                defaultChecked={item === firstTopic}
               />
               {copy.topics[item]}
             </label>
@@ -162,9 +188,7 @@ export const Letter = ({ copy }: { copy: LetterCopy }) => {
             id={`${id}-message`}
             name="message"
             rows={4}
-            value={message}
             placeholder={copy.messagePh}
-            onChange={(e) => setMessage(e.target.value)}
           />
         </div>
 
@@ -177,9 +201,7 @@ export const Letter = ({ copy }: { copy: LetterCopy }) => {
             id={`${id}-name`}
             name="name"
             autoComplete="name"
-            value={name}
             placeholder={copy.name}
-            onChange={(e) => setName(e.target.value)}
           />
           <label className="visually-hidden" htmlFor={`${id}-company`}>
             {copy.company}
@@ -188,9 +210,7 @@ export const Letter = ({ copy }: { copy: LetterCopy }) => {
             id={`${id}-company`}
             name="company"
             autoComplete="organization"
-            value={company}
             placeholder={copy.company}
-            onChange={(e) => setCompany(e.target.value)}
           />
         </div>
       </div>

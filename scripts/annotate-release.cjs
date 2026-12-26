@@ -22,13 +22,19 @@ function pushAnnotation(repository, tag, original, annotation, options = {}) {
     env.GIT_CONFIG_KEY_0 = "http.https://github.com/.extraheader";
     env.GIT_CONFIG_VALUE_0 = `AUTHORIZATION: basic ${Buffer.from(`x-access-token:${token}`).toString("base64")}`;
   }
+  // This bare repo is scratch space, so a developer's global hooks stay out.
+  // A lefthook pre-push fails here because there is no work tree.
   const git = (args, input) =>
-    execFileSync("git", ["-C", directory, ...args], {
-      input,
-      encoding: "utf8",
-      env,
-      stdio: ["pipe", "pipe", "pipe"],
-    }).trim();
+    execFileSync(
+      "git",
+      ["-C", directory, "-c", `core.hooksPath=${os.devNull}`, ...args],
+      {
+        input,
+        encoding: "utf8",
+        env,
+        stdio: ["pipe", "pipe", "pipe"],
+      },
+    ).trim();
   try {
     git(["init", "--bare", "--quiet"]);
     git([

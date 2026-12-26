@@ -1,19 +1,19 @@
 # Sections: who owns what
 
-The home page is six slots, in this order, each with a stable id: `hero`, `projects`, `work`, `services`, `notes`, `contact`. Each one is its own folder. Six agents can work at once as long as each stays inside its own folder, its own locale key, and its own `public/` folder.
+The home page is six slots, in this order, each with a stable id: `hero`, `projects`, `work`, `services`, `notes`, `contact`. Each one is its own folder. Six agents can work at once as long as each stays inside its own folder, its own locale key, and its own `src/images/` folder.
 
 Read first: `DESIGN.md` (tokens, type roles, motion, do's and don'ts), `PRODUCT.md` (who it is for, hard content rules), `/Users/gabrieltaveira/Desktop/gabriel-site/direcoes/C/` (the chosen direction) and `DECISION.md` next to it (grafts and fixes per section).
 
 ## The slots
 
-| Slot                                                      | Files you own                                  | Locale key you own | Public assets      |
-| --------------------------------------------------------- | ---------------------------------------------- | ------------------ | ------------------ |
-| hero                                                      | `src/components/portfolio/sections/hero/*`     | `hero`             | `public/hero/`     |
-| projects                                                  | `src/components/portfolio/sections/projects/*` | `projects`         | `public/projects/` |
-| work                                                      | `src/components/portfolio/sections/work/*`     | `work`             | `public/work/`     |
-| services                                                  | `src/components/portfolio/sections/services/*` | `services`         | `public/services/` |
-| notes (Now, Space Cast and media, talks, awards, writing) | `src/components/portfolio/sections/notes/*`    | `notes`            | `public/notes/`    |
-| contact                                                   | `src/components/portfolio/sections/contact/*`  | `contact`          | `public/contact/`  |
+| Slot                                                      | Files you own                                  | Locale key you own | Images                 |
+| --------------------------------------------------------- | ---------------------------------------------- | ------------------ | ---------------------- |
+| hero                                                      | `src/components/portfolio/sections/hero/*`     | `hero`             | `src/images/hero/`     |
+| projects                                                  | `src/components/portfolio/sections/projects/*` | `projects`         | `src/images/projects/` |
+| work                                                      | `src/components/portfolio/sections/work/*`     | `work`             | `src/images/work/`     |
+| services                                                  | `src/components/portfolio/sections/services/*` | `services`         | `src/images/services/` |
+| notes (Now, Space Cast and media, talks, awards, writing) | `src/components/portfolio/sections/notes/*`    | `notes`            | `src/images/notes/`    |
+| contact                                                   | `src/components/portfolio/sections/contact/*`  | `contact`          | `src/images/contact/`  |
 
 Each folder has:
 
@@ -43,11 +43,11 @@ Tokens (all in `src/app/tokens.css`): colors `--paper(-2,-3) --ink(-2,-3) --rule
 
 ## Rules
 
-1. Don't edit files outside your slot folder, your locale key, or your `public/<slot>/` folder. If you need a shared change (a token, a primitive, the shell, a route, another slot's data), don't make it: write it in your report and the lead will make it once for everyone.
+1. Don't edit files outside your slot folder, your locale key, or your `src/images/<slot>/` folder. If you need a shared change (a token, a primitive, the shell, a route, another slot's data), don't make it: write it in your report and the lead will make it once for everyone.
 2. A new primitive lives in your slot folder. If two slots want it, the lead promotes it to `ui/`.
 3. Every string in both `src/i18n/locales/en-US.json` and `pt-BR.json`, under your key only, same shape in both. No em or en dashes, no emoji, no italic accent words. Load `writing-ui-copy` before writing strings.
 4. Client components get their copy as props from your server `index.tsx` (see `contact/contact-form.tsx`). There is no client-side translation provider, so `useTranslations` in a client component will throw.
-5. Styles only in your CSS Module, only from tokens. No raw colors, sizes, curves or durations. The one allowed `:global` is `:global(.js)` to gate a JS-only hidden state. Hover only inside `@media (hover: hover) and (pointer: fine)`. Every hidden-before-animation state goes inside `@media (prefers-reduced-motion: no-preference)` and behind `.js`.
+5. Styles only in your CSS Module, only from tokens. No raw colors, sizes, curves or durations. The one allowed `:global` is `:global(.js)` to gate a JS-only hidden state. Hover only inside `@media (hover: hover) and (pointer: fine)`. Every hidden-before-animation state goes inside `@media screen and (prefers-reduced-motion: no-preference)` and behind `.js`, so it never prints blank.
 6. Animate transform, opacity, clip-path, filter and stroke-dashoffset only. Autoplay only while visible and while the tab is visible, and hand control to the visitor for good on first interaction.
 7. No new dependency without asking the lead; say what capability it owns.
 8. Keep the section id, the `h2` with id `<slot>-title`, and the exported component name. The nav, skip link and llms.txt depend on them.

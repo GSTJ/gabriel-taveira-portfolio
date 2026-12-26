@@ -1,6 +1,6 @@
 {
   "name": "personal-curriculum",
-  "version": "1.3.23",
+  "version": "1.4.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,18 +9,18 @@
     "get:pdf": "node ./scripts/get-pdf.js",
     "get:og": "node ./scripts/get-og.js",
     "get:icons": "node ./scripts/get-icons.js",
+    "get:thumbs": "node ./scripts/get-thumbs.js",
     "check:live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ./scripts/check-live.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --report-unused-disable-directives",
     "lint:fix": "oxlint --report-unused-disable-directives --fix",
     "format": "oxfmt --check .",
     "format:fix": "oxfmt .",
-    "test": "node --test scripts/annotate-release.test.cjs scripts/share-assets.test.cjs"
+    "test": "node --test scripts/annotate-release.test.cjs scripts/missing-page.test.cjs scripts/share-assets.test.cjs"
   },
   "dependencies": {
     "@posthog/react": "^1.10.3",
     "@vercel/analytics": "2.0.1",
-    "gsap": "3.15.1",
     "magic-modal": "10.2.1",
     "magic-observability": "1.0.6",
     "next": "16.5.1",
@@ -43,8 +43,8 @@
     "magic-oxlint-config": "^3.0.2",
     "magic-oxlint-plugin": "^1.2.6",
     "magic-tsconfig": "^1.2.0",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "puppeteer": "^26.0.0",
     "wrangler": "4.173.1"
   },
