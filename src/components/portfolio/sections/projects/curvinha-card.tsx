@@ -10,8 +10,12 @@ import { ArrowUpRight } from "../../ui/icons";
 import { Marginalia } from "../../ui/marginalia";
 import { scrub } from "../../ui/motion";
 import {
+  CURVINHA_ENGINE,
+  CURVINHA_MCP,
   CURVINHA_STACK,
   CURVINHA_STEPS,
+  type CurvinhaEngineId,
+  type CurvinhaShot,
   type CurvinhaStackId,
   type CurvinhaStep,
 } from "./data";
@@ -26,12 +30,18 @@ export type CurvinhaCopy = {
   stack: Record<CurvinhaStackId, string>;
   body: string;
   cta: string;
+  mcp: string;
   caption: string;
   stepsLabel: string;
   steps: Record<CurvinhaStep, TourStep & { alt: string }>;
   roomAlt: string;
   fitAlt: string;
   fitNote: string;
+  engine: {
+    title: string;
+    items: Record<CurvinhaEngineId, { title: string; detail: string }>;
+    source: string;
+  };
 };
 
 const THEMES = { light: "only-light", dark: "only-dark" } as const;
@@ -44,23 +54,30 @@ const PHONE = {
 /**
  * Two whole screens beside the copy: the front phone plays the three steps
  * from the room scan, the other holds the room RoomKit furnished in 3D, with
- * a piece page's "Why it's for you" block enlarged over its foot.
+ * a piece page's "Why it's for you" block enlarged over its foot. The band
+ * across the card's foot is what runs behind them.
  */
 export const CurvinhaCard = ({
   copy,
+  shots,
   href,
   lang,
 }: {
   copy: CurvinhaCopy;
+  /** Each capture's URL, in the page's language. */
+  shots: Record<CurvinhaShot, Record<keyof typeof THEMES, string>>;
   href: string;
   lang: "en" | "pt";
 }) => {
   const id = useId();
   const tour = useTour(CURVINHA_STEPS.length, 0, 0);
 
-  /** Both themes of one capture; CSS shows the one that matches the page. */
+  /**
+   * Both themes of one capture; CSS shows the one that matches the page, or the
+   * other one while that is still loading.
+   */
   const capture = (
-    name: string,
+    name: CurvinhaShot,
     alt: string,
     size: { width: number; height: number; sizes: string },
   ) =>
@@ -68,8 +85,11 @@ export const CurvinhaCard = ({
       <Image
         key={theme}
         className={THEMES[theme]}
-        src={`/projects/curvinha/${name}-${theme}-${lang}.webp`}
+        src={shots[name][theme]}
         alt={alt}
+        onLoad={(e) => {
+          e.currentTarget.dataset.loaded = "";
+        }}
         {...size}
       />
     ));
@@ -109,6 +129,10 @@ export const CurvinhaCard = ({
             {copy.cta}
             <ArrowUpRight />
           </a>
+          <a className="link-arrow" href={CURVINHA_MCP[lang]}>
+            {copy.mcp}
+            <ArrowUpRight />
+          </a>
           <span className="t-meta">{copy.caption}</span>
         </div>
       </div>
@@ -138,6 +162,23 @@ export const CurvinhaCard = ({
           </figcaption>
         </figure>
       </div>
+
+      <section className={styles.cvEngine} aria-labelledby={`${id}-engine`}>
+        <h4 id={`${id}-engine`} className={styles.bandTitle}>
+          {copy.engine.title}
+        </h4>
+        <ul className={styles.cvParts}>
+          {CURVINHA_ENGINE.map((part) => (
+            <li key={part} className={styles.cvPart}>
+              <h5 className={cn("num", styles.cvPartTitle)}>
+                {copy.engine.items[part].title}
+              </h5>
+              <p className="t-small">{copy.engine.items[part].detail}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="t-meta">{copy.engine.source}</p>
+      </section>
     </article>
   );
 };

@@ -83,22 +83,33 @@ test("missing release is a no-op", async () => {
   );
   assert.equal(f.updates(), 0);
 });
-for (const [name, options] of Object.entries({
-  denied: { denied: true },
-  draft: { release: { draft: true } },
-  emptyNotes: { release: { body: "" } },
-  wrongTag: { release: { tag_name: "v9.0.0" } },
-  wrongCommit: { wrongCommit: true },
-  movedRef: { race: true },
-  changedNotes: { notesChanged: true },
-  postRace: { postRace: true },
-  invalidSha: { ref: { sha: "invalid", type: "commit" } },
-  tree: { ref: { sha: commit, type: "tree" } },
-})) {
+// Each case names its error. Without it a fixture's own assertion can throw and
+// pass the test with the guard gone.
+for (const [name, error, options] of [
+  ["denied", /denied/, { denied: true }],
+  ["draft", /published release with notes/, { release: { draft: true } }],
+  ["emptyNotes", /published release with notes/, { release: { body: "" } }],
+  [
+    "wrongTag",
+    /published release with notes/,
+    { release: { tag_name: "v9.0.0" } },
+  ],
+  ["wrongCommit", /did not preserve the release/, { wrongCommit: true }],
+  ["movedRef", /lease rejected/, { race: true }],
+  ["changedNotes", /changed while annotating/, { notesChanged: true }],
+  ["postRace", /verification failed/, { postRace: true }],
+  [
+    "invalidSha",
+    /Invalid tag object/,
+    { ref: { sha: "invalid", type: "commit" } },
+  ],
+  ["tree", /must point at a commit/, { ref: { sha: commit, type: "tree" } }],
+]) {
   test(`refuses ${name}`, async () => {
     const f = fixture(options);
     await assert.rejects(
       annotateRelease(f.api, "GSTJ/test", "1.3.2", f.updateTag),
+      error,
     );
     assert.equal(f.updates(), options.postRace ? 1 : 0);
   });
@@ -123,6 +134,7 @@ test("rejects an existing annotation with different notes", async () => {
 test("rejects invalid versions before API access", async () => {
   await assert.rejects(
     annotateRelease(() => assert.fail("API called"), "GSTJ/test", "../bad"),
+    /Invalid release version/,
   );
 });
 
@@ -137,8 +149,18 @@ for (const race of [false, true]) {
         encoding: "utf8",
         stdio: ["pipe", "pipe", "pipe"],
       }).trim();
+    const globalConfig = process.env.GIT_CONFIG_GLOBAL;
     try {
       git(["init", "--bare", "--quiet"]);
+      // Stand in for a developer's global hooks, which must not run.
+      const hooks = path.join(dir, "global-hooks");
+      const config = path.join(dir, "global.gitconfig");
+      fs.mkdirSync(hooks);
+      fs.writeFileSync(path.join(hooks, "pre-push"), "#!/bin/sh\nexit 1\n", {
+        mode: 0o755,
+      });
+      fs.writeFileSync(config, `[core]\n\thooksPath = ${hooks}\n`);
+      process.env.GIT_CONFIG_GLOBAL = config;
       const tree = git(["hash-object", "-t", "tree", "-w", "--stdin"], "");
       const makeCommit = (message) =>
         git(
@@ -186,6 +208,8 @@ for (const race of [false, true]) {
         assert.equal(git(["cat-file", "-p", "refs/tags/v1.3.2"]), object);
       }
     } finally {
+      if (globalConfig === undefined) delete process.env.GIT_CONFIG_GLOBAL;
+      else process.env.GIT_CONFIG_GLOBAL = globalConfig;
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });

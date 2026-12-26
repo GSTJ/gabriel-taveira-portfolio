@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { bricolageText } from "@/app/fonts";
+import { bricolageText } from "@/app/resume-font";
 import { yearsInIndustry } from "@/components/portfolio/lifeline";
 import {
   CURRICULUM_PDF,
@@ -12,7 +12,9 @@ import {
   SKILL_GROUPS,
 } from "@/components/portfolio/profile";
 import { NOW } from "@/components/portfolio/sections/notes/data";
+import { getCatalog } from "@/components/portfolio/sections/projects/catalog";
 import {
+  CATALOG_MODELS,
   NPM_SINCE,
   PEGADA_FACTS,
 } from "@/components/portfolio/sections/projects/data";
@@ -97,9 +99,10 @@ const ResumePage = async ({ params }: Props) => {
   const tTalks = await getTranslations("notes.talks.items");
   const tAwards = await getTranslations("notes.awards");
   const years = yearsInIndustry();
-  const [npm, { params: figures }] = await Promise.all([
+  const [npm, { params: figures }, catalog] = await Promise.all([
     getNpmLedger(),
     getFigures(locale),
+    getCatalog(),
   ]);
 
   const month = new Intl.DateTimeFormat(locale, {
@@ -113,7 +116,23 @@ const ResumePage = async ({ params }: Props) => {
     end === "now"
       ? t("rangeOpen", { start: when(start) })
       : t("range", { start: when(start), end: when(end) });
-  const curvinhaSince = when(NOW[0]?.store?.since.slice(0, 7) ?? 2026);
+  const number = new Intl.NumberFormat(locale);
+  const projectFigures = {
+    since: when(NOW[0]?.store?.since.slice(0, 7) ?? 2026),
+    // Floored to the thousand, so "11,000+" stays true.
+    products: number.format(Math.floor(catalog.products / 1000) * 1000),
+    stores: catalog.stores,
+    models: number.format(CATALOG_MODELS),
+    downloads: Math.floor(npm.total / 1000),
+    stars: npm.stars,
+  };
+  const projectBullets = (id: "curvinha" | "openSourceWork") => (
+    <ul>
+      {(t.raw(`projects.${id}`) as string[]).map((raw, i) => (
+        <li key={raw}>{t(`projects.${id}.${i}`, projectFigures)}</li>
+      ))}
+    </ul>
+  );
 
   return (
     <main className={cn("resume", bricolageText.variable)}>
@@ -179,7 +198,7 @@ const ResumePage = async ({ params }: Props) => {
             href={CURVINHA}
             date={range(2026, "now")}
           >
-            <p>{t("projects.curvinha", { since: curvinhaSince })}</p>
+            {projectBullets("curvinha")}
           </Entry>
           <Entry
             title="Pegada"
@@ -197,12 +216,7 @@ const ResumePage = async ({ params }: Props) => {
             href={GITHUB}
             date={range(Number(NPM_SINCE.slice(0, 4)), "now")}
           >
-            <p>
-              {t("projects.openSourceBody", {
-                downloads: Math.floor(npm.total / 1000),
-                stars: npm.stars,
-              })}
-            </p>
+            {projectBullets("openSourceWork")}
           </Entry>
         </section>
 
