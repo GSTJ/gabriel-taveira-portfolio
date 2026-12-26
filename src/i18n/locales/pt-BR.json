@@ -34,7 +34,7 @@
     "newTab": "abre em uma nova aba",
     "footer": {
       "closing": "Valeu por ler até aqui.",
-      "tagline": "Faço apps e ajudo times a fazer os deles.",
+      "tagline": "Resolvo problemas difíceis e lidero times que resolvem os seus.",
       "site": "Site",
       "elsewhere": "Por aí",
       "files": "Arquivos",
@@ -49,8 +49,8 @@
   },
   "hero": {
     "status": "Consultor independente",
-    "title": "Faço apps e ajudo times a fazer os deles.",
-    "body": "Já cheguei a ter <strong>56 pessoas</strong> sob a minha gestão. No time de infra do app da Coinbase, ajudei nos releases e nas migrações grandes do app. Hoje sou consultor independente, construo a Curvinha e mantenho bibliotecas como magic-modal e safe-jsx.",
+    "title": "Resolvo problemas difíceis e lidero times que resolvem os seus.",
+    "body": "Já cheguei a ter <strong>56 pessoas</strong> sob a minha gestão. Posso tocar a contratação, o roadmap e as entregas do seu time, e entro no código quando algo trava. Construí o app da D-ID do zero, e ele passou de 1 milhão de downloads cinco meses depois do lançamento.",
     "cta": {
       "getInTouch": "Fala comigo",
       "downloadPdf": "Baixar PDF",
@@ -90,6 +90,7 @@
         },
         "body": "Um app pra iPhone e Android: você mede o cômodo com a câmera do celular (sem precisar de LiDAR), ou desenha a planta ou envia uma foto dela, e recebe uma proposta com produtos reais de lojas do Brasil e dos EUA, mais a lista de compras. Curadoria com arquitetas da Curva Interiores.",
         "cta": "Abrir curvinha.app",
+        "mcp": "Usar no ChatGPT ou no Claude",
         "caption": "Ambiente de exemplo do app. Produtos e preços de exemplo.",
         "stepsLabel": "Curvinha, passo a passo",
         "steps": {
@@ -111,7 +112,29 @@
         },
         "roomAlt": "Vista 3D da sala de exemplo na Curvinha, mobiliada com 12 peças sugeridas de 5 lojas.",
         "fitAlt": "Por que para você: cabe na parede da janela com 121 cm de folga. R$ 533,71, dentro dos seus R$ 4.000 a R$ 6.000. Material: linho, madeira maciça, eucalipto, metal.",
-        "fitNote": "a folga é matemática pura"
+        "fitNote": "a folga é matemática pura",
+        "engine": {
+          "title": "Por baixo do capô",
+          "items": {
+            "catalog": {
+              "title": "{products} produtos reais",
+              "detail": "De {stores} lojas do Brasil e dos EUA. Preço e estoque são conferidos cerca de uma vez por dia, e o app avisa quando um preço baixa."
+            },
+            "models": {
+              "title": "{models}+ modelos 3D feitos de fotos",
+              "detail": "Um pipeline transforma uma foto do produto num modelo em tamanho real, leve pra rodar no celular, e descarta os que saem quebrados."
+            },
+            "fit": {
+              "title": "A geometria confere a IA",
+              "detail": "A IA propõe o layout. Um código determinístico testa colisão, abertura de porta e passagem, e o que não cabe não passa."
+            },
+            "engine": {
+              "title": "Um motor 3D só",
+              "detail": "A mesma cena roda no iPhone, no Android, na web e no servidor. No celular é WebGPU, fora da thread de JavaScript."
+            }
+          },
+          "source": "Tamanho do catálogo lido na API da Curvinha em {date}."
+        }
       },
       "magicModal": {
         "title": "magic-modal",
@@ -218,6 +241,7 @@
         "observability": "analytics e erros, este site roda nele",
         "codePush": "CodePush pro Expo"
       },
+      "upstream": "Também tem código meu no Tophat, da Shopify: <tophat>duas correções de Android</tophat>.",
       "source": "Total desde a primeira versão ({start}) até {end}: {total} downloads, somando as contagens diárias do npm. <npm>Ver no npm-stat</npm>."
     }
   },
@@ -234,15 +258,19 @@
       },
       "coinbase": {
         "title": "Migrações no app da Coinbase",
-        "blurb": "Time de Consumer App Infra. Ajudei nos releases do app, na migração do design system, na implementação do React Compiler e da nova arquitetura do React Native, e na migração pro Expo Prebuild. Cobertura de testes nos arquivos do time: <mark>25% → 45%</mark>."
+        "blurb": "Time de Consumer App Infra. Ajudei a levar o app pra nova arquitetura do React Native e pro Expo Prebuild, a implementar o React Compiler e a migrar o design system. Cobertura de testes nos arquivos do time: <mark>25% → 45%</mark>."
       },
       "ateam": {
         "title": "Lead Engineer no app mobile da D-ID",
-        "blurb": "Construí o novo produto principal, o app mobile, do zero. 1,5M cadastros por semana no web app da matriz. Best UX 2023 na A.Team. Prêmio Golden Kitty no Product Hunt.",
+        "blurb": "Construí o novo produto principal, o app mobile, do zero. Passou de <mark>1 milhão de downloads</mark> cinco meses depois do lançamento. Best UX 2023 na A.Team. Prêmio Golden Kitty no Product Hunt.",
         "proof": {
           "app": {
             "label": "D-ID na App Store",
             "meta": "{rating} estrelas em {ratings} avaliações"
+          },
+          "downloads": {
+            "label": "1M+ de downloads em 5 meses",
+            "meta": "Release da D-ID, abril de 2024"
           },
           "kitty": {
             "label": "Golden Kitty 2023",
@@ -561,7 +589,7 @@
     "role": "Fractional CTO · Líder de engenharia",
     "location": "Ribeirão Preto, Brasil · Remoto com times dos EUA",
     "summaryTitle": "Resumo",
-    "summary": "Líder de engenharia e consultor independente, com mais de {years} anos em empresas de produto. Trabalho com arquitetura, times, contratação e entrega, e já cheguei a ter 56 pessoas sob a minha gestão. Recentemente: a infra do app da Coinbase, o app da D-ID feito do zero e a Curvinha, meu próprio produto.",
+    "summary": "Líder de engenharia e consultor independente, com mais de {years} anos em empresas de produto. Trabalho com arquitetura, times, contratação e entrega, e já cheguei a ter 56 pessoas sob a minha gestão. Recentemente: o app da D-ID, feito do zero e com mais de 1 milhão de downloads cinco meses depois do lançamento, e a infra do app da Coinbase.",
     "experienceTitle": "Experiência",
     "projectsTitle": "Projetos e open source",
     "skillsTitle": "Competências",
@@ -587,11 +615,12 @@
         "IA: ambientes de treino por reforço (RL) e avaliações pra modelos de IA."
       ],
       "coinbase": [
-        "Ajudei nas migrações grandes do app no Consumer App Infra: nova arquitetura do React Native, React Compiler, Expo Prebuild e o design system.",
-        "Apoiei os releases do app e subi a cobertura de testes dos arquivos do time de 25% para 45%."
+        "Ajudei a levar o app para a nova arquitetura do React Native e o Expo Prebuild, a implementar o React Compiler e a migrar o design system, no time de Consumer App Infra.",
+        "Subi a cobertura de testes dos arquivos do time de 25% para 45%."
       ],
       "ateam": [
         "Construí do zero o novo produto principal da empresa, o app mobile, com React Native e Expo.",
+        "Passou de 1 milhão de downloads no mundo cinco meses depois do lançamento.",
         "{rating} estrelas em {ratings} avaliações na App Store. Golden Kitty 2023 no Product Hunt, Best UX 2023 na A.Team."
       ],
       "meta": [
@@ -613,11 +642,21 @@
       ]
     },
     "projects": {
-      "curvinha": "App pra iPhone e Android: você mede o cômodo com a câmera (sem precisar de LiDAR) e recebe a planta mobiliada com produtos reais de lojas do Brasil e dos EUA e a lista de compras. Na App Store desde {since}.",
+      "curvinha": [
+        "App pra iPhone e Android: você mede o cômodo com a câmera (sem precisar de LiDAR) e recebe a planta mobiliada com produtos reais e a lista de compras. Na App Store desde {since}.",
+        "Construí o pipeline do catálogo: {products}+ produtos de {stores} lojas do Brasil e dos EUA, com preço e estoque conferidos todo dia, histórico de preços e aviso quando um preço baixa.",
+        "Construí o pipeline que transforma uma foto do produto num modelo 3D em tamanho real, leve pro celular, e descarta os que saem quebrados: {models}+ modelos gerados.",
+        "Construí a checagem geométrica determinística (colisão, abertura de porta, passagem) que todo layout proposto pela IA precisa passar.",
+        "Um motor 3D só no iOS, no Android, na web e no servidor (Three.js, WebGPU), e um servidor MCP público que mobilia ambientes pelo ChatGPT ou pelo Claude."
+      ],
       "pegada": "App de encontros pra cachorros no iOS e no Android, feito com Expo e React Native. #{rank} Product of the Day no Product Hunt, open source desde 2025.",
       "openSource": "Open source",
       "maintainer": "Mantenedor",
-      "openSourceBody": "magic-modal, eslint-plugin-safe-jsx, react-native-code-push-plugin e outros: {downloads} mil+ downloads no npm e {stars} estrelas no GitHub."
+      "openSourceWork": [
+        "magic-modal, eslint-plugin-safe-jsx, react-native-code-push-plugin e outros: {downloads} mil+ downloads no npm e {stars} estrelas no GitHub.",
+        "Reduzi o bundle web do magic-modal em 83% (de 32,2 pra 5,3 KB gzip) ao passar pra DOM puro.",
+        "Duas correções de Android aceitas no Tophat, da Shopify."
+      ]
     }
   },
   "securityPage": {

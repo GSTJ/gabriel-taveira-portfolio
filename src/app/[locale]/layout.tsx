@@ -6,8 +6,13 @@ import { Analytics } from "@vercel/analytics/react";
 import { setRequestLocale } from "next-intl/server";
 
 import { ObservabilityProviders } from "@/components/observability/providers";
-import { BODY_SCRIPT, HEAD_SCRIPT } from "@/components/portfolio/ui/boot";
+import {
+  BODY_SCRIPT,
+  END_SCRIPT,
+  HEAD_SCRIPT,
+} from "@/components/portfolio/ui/boot";
 import { THEME_COLORS } from "@/components/portfolio/ui/theme";
+import { RETRY_SCRIPT } from "@/utils/retry-scripts";
 import { routing } from "@/utils/routing";
 import { SITE_URL } from "@/utils/site";
 
@@ -62,6 +67,10 @@ const LocaleLayout = async ({
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script
+          // eslint-disable-next-line react/no-danger -- has to be listening before a script file can fail, so it cannot be in one. A static string from retry-scripts.ts, no input.
+          dangerouslySetInnerHTML={{ __html: RETRY_SCRIPT }}
+        />
+        <script
           // eslint-disable-next-line react/no-danger -- must run before first paint, so it cannot wait for a bundle. A static string from boot.ts, no input.
           dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }}
         />
@@ -73,10 +82,14 @@ const LocaleLayout = async ({
         />
       </head>
       <body>
+        <script
+          // eslint-disable-next-line react/no-danger -- first in <body>, so the reveal observer is watching before any content is parsed. A static string from boot.ts, no input.
+          dangerouslySetInnerHTML={{ __html: BODY_SCRIPT }}
+        />
         <ObservabilityProviders>{children}</ObservabilityProviders>
         <script
-          // eslint-disable-next-line react/no-danger -- the reveal observer runs as soon as the HTML is parsed, not after hydration. A static string from boot.ts, no input.
-          dangerouslySetInnerHTML={{ __html: BODY_SCRIPT }}
+          // eslint-disable-next-line react/no-danger -- reads the restored scroll before the first paint, so it cannot wait for hydration. A static string from boot.ts, no input.
+          dangerouslySetInnerHTML={{ __html: END_SCRIPT }}
         />
         <Analytics />
       </body>
