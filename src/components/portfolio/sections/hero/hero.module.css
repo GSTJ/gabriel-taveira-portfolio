@@ -314,7 +314,8 @@
   }
 
   .app a:hover,
-  .app[data-held] a {
+  .app[data-held] a,
+  .apps[data-offscreen] a {
     animation-play-state: paused;
   }
 
