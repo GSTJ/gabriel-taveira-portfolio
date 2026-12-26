@@ -243,7 +243,7 @@
 }
 
 /* Segment i draws while step i+1 is due, so each dot fills as the line lands. */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .steps li {
     --seg: calc(var(--dur-pen) / 2);
     --land: calc(var(--i, 0) * var(--seg) + var(--stagger));
@@ -275,7 +275,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 760px) {
   :global(.js) .steps:not([data-in]) li::after {
     transform: scaleX(0);
   }

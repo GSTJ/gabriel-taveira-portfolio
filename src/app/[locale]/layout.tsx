@@ -12,6 +12,7 @@ import {
 } from "@/components/portfolio/ui/boot";
 import { PRERENDER_SCRIPT } from "@/components/portfolio/ui/prerender";
 import { THEME_COLORS } from "@/components/portfolio/ui/theme";
+import { RETRY_SCRIPT } from "@/utils/retry-scripts";
 import { routing } from "@/utils/routing";
 import { SITE_URL } from "@/utils/site";
 
@@ -65,6 +66,10 @@ const LocaleLayout = async ({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        <script
+          // eslint-disable-next-line react/no-danger -- has to be listening before a script file can fail, so it cannot be in one. A static string from retry-scripts.ts, no input.
+          dangerouslySetInnerHTML={{ __html: RETRY_SCRIPT }}
+        />
         <script
           // eslint-disable-next-line react/no-danger -- must run before first paint, so it cannot wait for a bundle. A static string from boot.ts, no input.
           dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }}

@@ -47,7 +47,7 @@ Tokens (all in `src/app/tokens.css`): colors `--paper(-2,-3) --ink(-2,-3) --rule
 2. A new primitive lives in your slot folder. If two slots want it, the lead promotes it to `ui/`.
 3. Every string in both `src/i18n/locales/en-US.json` and `pt-BR.json`, under your key only, same shape in both. No em or en dashes, no emoji, no italic accent words. Load `writing-ui-copy` before writing strings.
 4. Client components get their copy as props from your server `index.tsx` (see `contact/contact-form.tsx`). There is no client-side translation provider, so `useTranslations` in a client component will throw.
-5. Styles only in your CSS Module, only from tokens. No raw colors, sizes, curves or durations. The one allowed `:global` is `:global(.js)` to gate a JS-only hidden state. Hover only inside `@media (hover: hover) and (pointer: fine)`. Every hidden-before-animation state goes inside `@media (prefers-reduced-motion: no-preference)` and behind `.js`.
+5. Styles only in your CSS Module, only from tokens. No raw colors, sizes, curves or durations. The one allowed `:global` is `:global(.js)` to gate a JS-only hidden state. Hover only inside `@media (hover: hover) and (pointer: fine)`. Every hidden-before-animation state goes inside `@media screen and (prefers-reduced-motion: no-preference)` and behind `.js`, so it never prints blank.
 6. Animate transform, opacity, clip-path, filter and stroke-dashoffset only. Autoplay only while visible and while the tab is visible, and hand control to the visitor for good on first interaction.
 7. No new dependency without asking the lead; say what capability it owns.
 8. Keep the section id, the `h2` with id `<slot>-title`, and the exported component name. The nav, skip link and llms.txt depend on them.

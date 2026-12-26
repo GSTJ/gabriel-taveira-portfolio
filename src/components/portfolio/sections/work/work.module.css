@@ -177,7 +177,7 @@
 /* ── Motion ─────────────────────────────────────────────────────────── */
 
 /* The span draws from the job's first year once its row lands. */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .fill {
     transition:
       transform var(--dur-pen) var(--ease-in-out)
@@ -205,8 +205,8 @@
 
 /*
  * Following a link to a job (a hero icon, a service's receipt) runs his
- * highlighter under its name once the scroll gets there, the same marker the
- * quotes use.
+ * highlighter under its name, the same marker the quotes use. No delay: the
+ * page jumps there, so there is no scroll to wait out.
  */
 :is(.row, .small):target .mark {
   --marker: color-mix(in oklab, var(--pen) 22%, transparent);
@@ -216,7 +216,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.row, .small):target .mark {
-    animation: mark var(--dur-pen) var(--ease-pen) var(--dur-enter) backwards;
+    animation: mark var(--dur-pen) var(--ease-pen);
   }
 }
 

@@ -7,18 +7,20 @@ import { useEffect } from "react";
 import { inject } from "@vercel/analytics";
 import { ObservabilityBoundary } from "magic-observability/boundary";
 
+import { tryAgain } from "@/utils/try-again";
+
 import { opened, telemetry } from "./telemetry";
 
 /**
  * The fallback a render error leaves behind. Deliberately unstyled and in
  * English, matching `app/global-error.tsx`: the stylesheet may be the thing
  * that broke, and the copy has to survive a page whose intl provider is the
- * failure. `reset` re-renders the tree that threw.
+ * failure. `tryAgain` re-renders the tree that threw, or reloads.
  */
-const SomethingWentWrong = ({ reset }: BoundaryFallbackProps) => (
+const SomethingWentWrong = ({ error, reset }: BoundaryFallbackProps) => (
   <main>
     <h2>Something went wrong</h2>
-    <button type="button" onClick={reset}>
+    <button type="button" onClick={tryAgain(error, reset)}>
       Try again
     </button>
   </main>
