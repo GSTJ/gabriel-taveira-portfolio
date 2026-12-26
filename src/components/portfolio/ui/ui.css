@@ -244,6 +244,14 @@
   }
 }
 
+/* Pictures: the other theme's file is only fetched after the switch, so the
+   one that was on screen stays until it's in. `data-loaded` is set as each one
+   loads. The pair shares one grid cell, dark after light. */
+.only-light[data-loaded]:has(+ .only-dark:not([data-loaded])),
+.only-light:not([data-loaded]) + .only-dark[data-loaded] {
+  display: block;
+}
+
 /*
  * ── Motion ─────────────────────────────────────────────────────────────
  *
