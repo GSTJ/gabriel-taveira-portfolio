@@ -34,7 +34,7 @@
     "newTab": "opens in a new tab",
     "footer": {
       "closing": "Thanks for reading this far.",
-      "tagline": "I build apps and help teams build theirs.",
+      "tagline": "I solve hard problems and manage teams that solve yours.",
       "site": "Site",
       "elsewhere": "Elsewhere",
       "files": "Files",
@@ -49,8 +49,8 @@
   },
   "hero": {
     "status": "Independent consultant",
-    "title": "I build apps and help teams build theirs.",
-    "body": "At my largest, <strong>56 people</strong> reported up to me. On Coinbase's app infrastructure team I helped with releases and the app's big migrations. Now I consult independently, build Curvinha and maintain libraries like magic-modal and safe-jsx.",
+    "title": "I solve hard problems and manage teams that solve yours.",
+    "body": "At my largest, <strong>56 people</strong> reported up to me. I can run your hiring, roadmap and delivery, and get into the code when something's stuck. I built D-ID's app from zero, and it passed 1 million downloads five months after launch.",
     "cta": {
       "getInTouch": "Get in touch",
       "downloadPdf": "Download PDF",
@@ -90,6 +90,7 @@
         },
         "body": "An iPhone and Android app: scan a room with your phone camera (no LiDAR needed), or draw the plan or upload a photo of it, then get a proposal with real products from Brazilian and US stores, plus the shopping list. Curated with architects from Curva Interiores.",
         "cta": "Open curvinha.app",
+        "mcp": "Use it in ChatGPT or Claude",
         "caption": "The app's sample room. Example products and prices.",
         "stepsLabel": "Curvinha, step by step",
         "steps": {
@@ -111,7 +112,29 @@
         },
         "roomAlt": "Curvinha's 3D view of the sample living room, furnished with 12 suggested pieces from 5 stores.",
         "fitAlt": "Why it's for you: fits on the window wall with 121 cm to spare. R$ 533,71, within your R$ 4.000 to R$ 6.000. Material: linen, solid wood, eucalyptus, metal.",
-        "fitNote": "the fit check is plain math"
+        "fitNote": "the fit check is plain math",
+        "engine": {
+          "title": "Under the hood",
+          "items": {
+            "catalog": {
+              "title": "{products} real products",
+              "detail": "From {stores} stores in Brazil and the US. Prices and stock get checked about once a day, and the app tells you when a price drops."
+            },
+            "models": {
+              "title": "{models}+ 3D models made from photos",
+              "detail": "A pipeline turns one product photo into a model at its real size, light enough for a phone, and throws out the ones that come out broken."
+            },
+            "fit": {
+              "title": "Geometry checks the AI",
+              "detail": "The AI proposes a layout. Deterministic code tests collisions, door swings and walkways, and what doesn't fit doesn't go through."
+            },
+            "engine": {
+              "title": "One 3D engine",
+              "detail": "The same scene draws on iPhone, Android, web and the server. On phones it's WebGPU, off the JavaScript thread."
+            }
+          },
+          "source": "Catalog size read from Curvinha's API on {date}."
+        }
       },
       "magicModal": {
         "title": "magic-modal",
@@ -218,6 +241,7 @@
         "observability": "analytics and errors, this site runs on it",
         "codePush": "CodePush for Expo"
       },
+      "upstream": "Merged upstream too: <tophat>two Android fixes in Shopify's Tophat</tophat>.",
       "source": "All time: {total} downloads from the first release ({start}) to {end}, summed from npm's daily counts. <npm>See it on npm-stat</npm>."
     }
   },
@@ -234,15 +258,19 @@
       },
       "coinbase": {
         "title": "Migrations on the Coinbase app",
-        "blurb": "On Consumer App Infra. Helped with app releases, the design system migration, rolling out React Compiler and React Native's new architecture, and the move to Expo Prebuild. Test coverage on team-owned files: <mark>25% → 45%</mark>."
+        "blurb": "On Consumer App Infra. Helped move the app to React Native's new architecture and Expo Prebuild, roll out React Compiler, and migrate the design system. Test coverage on team-owned files: <mark>25% → 45%</mark>."
       },
       "ateam": {
         "title": "Lead Engineer on D-ID's mobile flagship",
-        "blurb": "Built the company's new core product, the mobile app, from zero. 1.5M registrants/week on the parent web app. Best UX 2023 on A.Team. Golden Kitty award on Product Hunt.",
+        "blurb": "Built the company's new core product, the mobile app, from zero. It passed <mark>1 million downloads</mark> five months after launch. Best UX 2023 on A.Team. Golden Kitty award on Product Hunt.",
         "proof": {
           "app": {
             "label": "D-ID on the App Store",
             "meta": "{rating} stars from {ratings} ratings"
+          },
+          "downloads": {
+            "label": "1M+ downloads in 5 months",
+            "meta": "D-ID press release, April 2024"
           },
           "kitty": {
             "label": "Golden Kitty 2023",
@@ -561,7 +589,7 @@
     "role": "Fractional CTO · Engineering Leader",
     "location": "Ribeirão Preto, Brazil · Remote with US teams",
     "summaryTitle": "Summary",
-    "summary": "Engineering leader and independent consultant with {years}+ years in product companies. I work on architecture, teams, hiring and delivery, and at my largest, 56 people reported up to me. Recently: Coinbase's app infrastructure, D-ID's app built from zero, and Curvinha, my own product.",
+    "summary": "Engineering leader and independent consultant with {years}+ years in product companies. I work on architecture, teams, hiring and delivery, and at my largest, 56 people reported up to me. Recently: D-ID's app, built from zero and past 1 million downloads five months after launch, and Coinbase's app infrastructure.",
     "experienceTitle": "Experience",
     "projectsTitle": "Projects & Open Source",
     "skillsTitle": "Skills",
@@ -587,11 +615,12 @@
         "AI work: reinforcement learning (RL) training environments and evaluations for AI models."
       ],
       "coinbase": [
-        "Helped with the app's large migrations on Consumer App Infra: React Native's new architecture, React Compiler, Expo Prebuild and the design system.",
-        "Supported app releases and raised test coverage on team-owned files from 25% to 45%."
+        "Helped move the app to React Native's new architecture and Expo Prebuild, roll out React Compiler and migrate the design system, on the Consumer App Infra team.",
+        "Raised test coverage on team-owned files from 25% to 45%."
       ],
       "ateam": [
         "Built the company's new core product, its mobile app, from zero with React Native and Expo.",
+        "Passed 1 million downloads worldwide five months after launch.",
         "{rating} stars from {ratings} App Store ratings. Golden Kitty 2023 on Product Hunt, Best UX 2023 at A.Team."
       ],
       "meta": [
@@ -613,11 +642,21 @@
       ]
     },
     "projects": {
-      "curvinha": "iPhone and Android app: scan a room with your camera (no LiDAR needed), get a furnished plan with real products from Brazilian and US stores and the shopping list. On the App Store since {since}.",
+      "curvinha": [
+        "iPhone and Android app: scan a room with your camera (no LiDAR needed), get a furnished plan with real products and the shopping list. On the App Store since {since}.",
+        "Built the product catalog pipeline: {products}+ products from {stores} stores in Brazil and the US, with daily price and stock checks, price history and price-drop alerts.",
+        "Built the pipeline that turns a product photo into a true-to-size 3D model light enough for phones and rejects broken ones: {models}+ models generated.",
+        "Built the deterministic geometry checks (collisions, door swings, walkways) that every AI-proposed layout has to pass.",
+        "Runs one 3D engine on iOS, Android, web and server (Three.js, WebGPU), and a public MCP server that furnishes rooms from ChatGPT or Claude."
+      ],
       "pegada": "Dog dating app for iOS and Android, built with Expo and React Native. #{rank} Product of the Day on Product Hunt, open source since 2025.",
       "openSource": "Open source",
       "maintainer": "Maintainer",
-      "openSourceBody": "magic-modal, eslint-plugin-safe-jsx, react-native-code-push-plugin and more: {downloads}k+ npm downloads and {stars} GitHub stars."
+      "openSourceWork": [
+        "magic-modal, eslint-plugin-safe-jsx, react-native-code-push-plugin and more: {downloads}k+ npm downloads and {stars} GitHub stars.",
+        "Cut magic-modal's web bundle by 83% (32.2 to 5.3 KB gzip) by moving it to plain DOM.",
+        "Merged two Android fixes into Shopify's Tophat."
+      ]
     }
   },
   "securityPage": {
