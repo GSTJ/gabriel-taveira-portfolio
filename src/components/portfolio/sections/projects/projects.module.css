@@ -218,6 +218,21 @@
   user-select: none;
 }
 
+/* Both themes of a capture in one cell, for the moment both show (ui.css). */
+.shot,
+.cvBack,
+.cvPull {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.shot > img,
+.cvBack > img,
+.cvPull > img {
+  grid-area: 1 / 1;
+}
+
 .shot {
   position: absolute;
   inset: 0;
@@ -351,6 +366,41 @@
    Narrow, they sit between the steps and the link; wide, they run across
    the card's foot. */
 
+/* What runs behind the app: four parts across the card's foot, the last
+   thing on the card at any width. */
+.cvEngine {
+  order: 2;
+}
+
+.cvEngine > :last-child {
+  color: var(--ink-3);
+}
+
+.cvParts {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cvPart {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  color: var(--ink-2);
+}
+
+.cvPartTitle {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-title);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
 /* The stage measures itself, so every piece is placed in its own width
    (cqi): the tour on the left, the 3D room on the right, and a piece page's
    fit check enlarged over the room's foot. Narrow, the check rests on the
@@ -471,6 +521,24 @@
     top: 100%;
     right: 0;
   }
+
+  .cvParts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-6);
+  }
+
+  /* One title on two lines moves every column's text down with it. */
+  .cvPart {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+@container cv (32rem <= inline-size < 52rem) {
+  .cvParts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-6);
+  }
 }
 
 /* ── Pegada: the steps beside Lua and the real app ──────────────────── */
@@ -531,7 +599,8 @@
 }
 
 /* What he shipped in it lately: three PRs across the card's foot. */
-.pgShipped {
+.pgShipped,
+.cvEngine {
   grid-column: 1 / -1;
   display: grid;
   gap: var(--space-3);
@@ -539,7 +608,7 @@
   border-top: 1px solid var(--rule);
 }
 
-.pgShippedTitle {
+.bandTitle {
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
   color: var(--ink-2);
@@ -1265,7 +1334,7 @@
 
 /* ── Motion: bars grow once their card is in view ───────────────────── */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   :global(.js) [data-reveal] .bar i {
     transition: transform 900ms var(--ease-out)
       calc(var(--dur-enter) * 0.4 + var(--i, 0) * 70ms);
@@ -1275,14 +1344,15 @@
     transform: scaleX(0);
   }
 
-  /* The fit check lifts off its page a beat after the Curvinha card lands. */
-  :global(.js) [data-reveal] .cvPull {
+  /* The fit check lifts off its page a beat after the Curvinha card lands.
+     When a link landed on the card, it is already there (ui.css). */
+  :global(.js) [data-reveal]:not(:target, :target *) .cvPull {
     transition:
       opacity var(--dur-enter) var(--ease-out) calc(var(--dur-enter) * 0.5),
       transform var(--dur-enter) var(--ease-out) calc(var(--dur-enter) * 0.5);
   }
 
-  :global(.js) [data-reveal]:not([data-in]) .cvPull {
+  :global(.js) [data-reveal]:not([data-in], :target, :target *) .cvPull {
     opacity: 0;
     transform: translateY(var(--rise)) scale(0.97);
   }
@@ -1319,7 +1389,8 @@
 
 /*
  * Following a link to a project (a hero icon) runs his highlighter under its
- * name once the scroll gets there, the same marker the quotes use.
+ * name, the same marker the quotes use. No delay: the page jumps there, so
+ * there is no scroll to wait out.
  */
 :is(.areaCv, .areaPg):target .mark {
   --marker: color-mix(in oklab, var(--pen) 22%, transparent);
@@ -1329,7 +1400,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.areaCv, .areaPg):target .mark {
-    animation: mark var(--dur-pen) var(--ease-pen) var(--dur-enter) backwards;
+    animation: mark var(--dur-pen) var(--ease-pen);
   }
 }
 

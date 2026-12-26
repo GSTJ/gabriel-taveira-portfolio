@@ -324,8 +324,8 @@
 /*
  * Light / dark: the same track as the language switch, sun and moon on it,
  * and an ink knob resting under the theme in effect. CSS places the knob
- * (an explicit `data-theme`, else the system), so it is right before
- * hydration; the button only flips the theme.
+ * (an explicit `data-theme`, else the system) and boot.ts flips the theme on
+ * a click, so both work before hydration.
  */
 .theme {
   grid-area: theme;
@@ -597,7 +597,7 @@
  * non-scaling strokes dash in screen space, and the flourish never stretches
  * past 1.5x its viewBox.
  */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   :global(.js) .signName {
     clip-path: inset(-30% -12% -30% -6%);
     transition: clip-path calc(var(--dur-note) * 1.5) var(--ease-pen);
