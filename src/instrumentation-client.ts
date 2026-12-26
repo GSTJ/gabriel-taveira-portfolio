@@ -4,8 +4,6 @@ import {
 } from "@/components/observability/telemetry";
 import { afterLoad } from "@/utils/after-load";
 
-const GTM_ID = "G-1S8PR4TDYM";
-
 /** Names the site in Cloudflare Web Analytics. Public by design. */
 const CLOUDFLARE_BEACON_TOKEN = "d83a937b668e4633be0abd5ab8532d21";
 
@@ -23,22 +21,6 @@ configureTelemetry({
 });
 
 /**
- * Google's tag: the same container and dataLayer push that
- * @next/third-parties' GoogleTagManager made. `gtm.start` is stamped now, so
- * GA still times the visit from navigation; only the 180 KB script waits.
- */
-const tagWindow = window as Window & { dataLayer?: Record<string, unknown>[] };
-tagWindow.dataLayer ??= [];
-tagWindow.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-
-const loadGoogleTag = () => {
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-  document.head.append(script);
-};
-
-/**
  * Cloudflare Web Analytics. Cloudflare adds this tag to the HTML by itself, but
  * not to pages sent with `no-transform` (next.config.ts). Where it still does,
  * the second copy to run exits without counting. Cloudflare rejects hits from
@@ -54,15 +36,13 @@ const loadCloudflareBeacon = () => {
 };
 
 /**
- * Next runs this file before hydration. Both analytics SDKs (~280 KB of
- * script together) used to load right here or right after hydration, on
- * every route, fighting the fonts and the first paint for the network and
- * the main thread. Now they wait for `load`, two quiet seconds and an idle
- * main thread. The first pageview is still recorded: posthog-js captures the
- * current page when it initialises, and gtm.js reads the queued push.
+ * Next runs this file before hydration. The PostHog SDK used to load right
+ * here, on every route, fighting the fonts and the first paint for the
+ * network and the main thread. Now it waits for `load`, two quiet seconds and
+ * an idle main thread. The first pageview is still recorded: posthog-js
+ * captures the current page when it initialises.
  */
 const run = () => {
-  loadGoogleTag();
   loadCloudflareBeacon();
   void loadTelemetry();
 };

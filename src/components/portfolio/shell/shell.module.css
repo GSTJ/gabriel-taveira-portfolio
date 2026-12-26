@@ -597,7 +597,7 @@
  * non-scaling strokes dash in screen space, and the flourish never stretches
  * past 1.5x its viewBox.
  */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   :global(.js) .signName {
     clip-path: inset(-30% -12% -30% -6%);
     transition: clip-path calc(var(--dur-note) * 1.5) var(--ease-pen);

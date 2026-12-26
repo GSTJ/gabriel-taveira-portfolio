@@ -77,7 +77,7 @@
   fill: currentColor;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   /* It lands after the line it hangs on has risen in. */
   :global(.js) .medal {
     transition:

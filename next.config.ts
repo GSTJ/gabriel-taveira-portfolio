@@ -15,10 +15,10 @@ const createNextIntl = withNextIntl(
  * Applied to every response. None of these depend on the page, so they live
  * here rather than in the middleware, which only does locale routing.
  *
- * No `Content-Security-Policy` yet. The page loads GTM, Google Fonts, PostHog
- * and Vercel Analytics, so a useful policy is an allowlist that has to be
- * verified against the real deploy, not a line added blind. `frame-ancestors`
- * is the part worth having today and `X-Frame-Options` already covers it.
+ * No `Content-Security-Policy` yet. The page loads Google Fonts, PostHog and
+ * Vercel Analytics, so a useful policy is an allowlist that has to be verified
+ * against the real deploy, not a line added blind. `frame-ancestors` is the
+ * part worth having today and `X-Frame-Options` already covers it.
  */
 const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
