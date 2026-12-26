@@ -44,6 +44,8 @@ Bilingual: en-US default, pt-BR. Desktop during work hours, phone when following
 ## Evidence on Hand
 
 - Outcomes already in copy: Coinbase coverage 25% → 45%, Groundswell 30% → 80%+, 16k lines of brittle tests removed, 56 people across two levels, D-ID app built from zero, Mozeic design system, Ionic → React Native for 90+ franchises.
+- Curvinha (read 2026-12-23): 11,144 products from 14 stores in Brazil and the US (public config), prices and stock checked about once a day, 2,000+ 3D models generated from product photos, deterministic geometry checks on every AI layout, one three.js engine on every surface, a public MCP server. Say "about once a day", never "real time", and "2,000+ models", never "every product".
+- D-ID's app passed 1 million downloads five months after release (D-ID press release, 2024-04-18).
 - Open source (GitHub, read 2026-10-19): magic-modal 650 stars; npm last 30 days to 2026-10-18: eslint-plugin-safe-jsx 7,228, react-native-magic-toast 1,350, magic-observability 1,077, magic-modal 466 plus the old name react-native-magic-modal (about 12.9k combined), react-native-code-push-plugin 378. Numbers drift: show them with a date and a source link.
 - Three merged security PRs (`/security`), talks 2023 to 2024, Space Cast host, five hackathon placements 2019 to 2020.
 - No headshot, client logos, testimonials or pricing exist. Do not fabricate any of them.

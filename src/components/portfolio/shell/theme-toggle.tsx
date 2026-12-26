@@ -1,8 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import type { Theme } from "../ui/theme";
 
-import { THEME_COLORS, THEME_STORAGE_KEY, type Theme } from "../ui/theme";
+import { useSyncExternalStore } from "react";
 
 import styles from "./shell.module.css";
 
@@ -31,30 +31,10 @@ const subscribe = (onChange: () => void) => {
 };
 
 /**
- * Picking the theme the system already uses clears the choice, so the page
- * goes back to following the system (auto) instead of pinning it forever.
+ * Renders the button and keeps its label in step with the theme. The flip
+ * itself lives in boot.ts, which listens for clicks on `data-theme-toggle`, so
+ * the button works before hydration and there is no `onClick` here.
  */
-const applyTheme = (next: Theme) => {
-  const root = document.documentElement;
-  const explicit = next === systemTheme() ? null : next;
-  try {
-    if (explicit) localStorage.setItem(THEME_STORAGE_KEY, explicit);
-    else localStorage.removeItem(THEME_STORAGE_KEY);
-  } catch {
-    // Private mode without storage: the choice lasts for this page only.
-  }
-  if (explicit) root.dataset.theme = explicit;
-  else delete root.dataset.theme;
-  for (const meta of document.querySelectorAll<HTMLMetaElement>(
-    'meta[name="theme-color"]',
-  )) {
-    meta.content =
-      THEME_COLORS[
-        explicit ?? (meta.media.includes("dark") ? "dark" : "light")
-      ];
-  }
-};
-
 export const ThemeToggle = ({
   labels,
 }: {
@@ -62,16 +42,6 @@ export const ThemeToggle = ({
 }) => {
   // Unknown on the server: the label settles on the client, the knob is CSS.
   const theme = useSyncExternalStore(subscribe, effectiveTheme, () => null);
-
-  const toggle = () => {
-    const next = effectiveTheme() === "dark" ? "light" : "dark";
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (document.startViewTransition && !reduce.matches) {
-      document.startViewTransition(() => applyTheme(next));
-    } else {
-      applyTheme(next);
-    }
-  };
 
   let label = labels.toggle;
   if (theme === "dark") label = labels.toLight;
@@ -81,7 +51,7 @@ export const ThemeToggle = ({
     <button
       type="button"
       className={styles.theme}
-      onClick={toggle}
+      data-theme-toggle=""
       aria-label={label}
       title={label}
     >
