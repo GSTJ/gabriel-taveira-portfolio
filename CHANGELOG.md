@@ -1,5 +1,60 @@
 # Changelog
 
+## [1.5.0](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.4.1...v1.5.0) (2026-12-26)
+
+
+### Features
+
+* new headline and intro, what runs behind Curvinha, and stronger proof on the resume ([#689](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/689)) ([a72ec37](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a72ec3774e49653330615a955c4732fe63b60364))
+
+
+### Bug Fixes
+
+* ask again for a script file that failed to load ([#722](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/722)) ([557eeb2](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/557eeb2288dd4671098eb98c341613fc3870229a))
+* **contact:** keep what was typed before the page's JS loads ([#721](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/721)) ([9759468](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/9759468faad319ff0096ced3fc0ff8969fe17675))
+
+
+### Performance
+
+* **analytics:** stop a hanging request from holding PostHog and GSAP ([#712](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/712)) ([c405f9c](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/c405f9cba81b96707eeca2734536f6624cda5c6c))
+* jump straight to a section instead of scrolling down the page ([#718](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/718)) ([907278d](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/907278dea48da450cc02b03cd23af2e34fda4fd5))
+* let repeat visits revalidate the HTML instead of downloading it again ([#704](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/704)) ([18017d6](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/18017d64285b744c74509c305c923f66ec847a9a))
+* load the next page before the click ([#720](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/720)) ([7a4054d](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/7a4054d32e8be727486821ea0f341f7acde5618a))
+* make the theme toggle work before the page hydrates ([#706](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/706)) ([ce687de](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/ce687de9d73e63997cbbd6ebdd60c2ac2b09fd09))
+* pause the hero icon drift while it is offscreen ([#715](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/715)) ([a1f7bd8](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a1f7bd8c4fdc098a88060460c3bd86e07c5c4915))
+* prerender llms.txt and rebuild it daily ([#702](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/702)) ([0696651](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/06966510976e05a3532b052e3f38dd2acaaf1647))
+* **projects:** fetch every tour step's picture before the tap ([#724](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/724)) ([9967a03](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/9967a03f4043d019a9842be3193d8c2270f23f4c))
+* **projects:** fetch magic-modal as its demo nears the viewport ([#708](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/708)) ([caeea1c](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/caeea1cff344310532f0963c528459a14b470a37))
+* **projects:** keep the pictures on screen while the other theme's load ([#723](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/723)) ([560c63f](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/560c63f8ce9108b21e112a8110683a8107a7eb52))
+* remove the Google tag that records nothing ([#705](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/705)) ([fc94c6d](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/fc94c6d30e232b071ba17c8f01b2ed3d47a93fbf))
+* **resume:** show text in the fallback font while the resume fonts load ([#707](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/707)) ([aa97b37](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/aa97b37ff1690132661a02dbebf8ed3462c70454))
+* reveal content as soon as it arrives ([#711](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/711)) ([0d919ce](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/0d919ce1f60afdf0e27792c1646a0520529e3cc7))
+* scrub the scroll moments without GSAP ([#716](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/716)) ([5ed4472](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/5ed4472ec5e1d774878a112bb3d840049c4e5327))
+* send only the letters the site uses, and the rest on demand ([#726](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/726)) ([3c43a19](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/3c43a19268f1a97ae955d7ebb58b0214bcc3e6f4))
+* serve images from hashed URLs and shrink the podcast thumbnails ([#719](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/719)) ([6f6efee](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/6f6efeed437d33d84729bc8e5f39d663449dd2a6))
+* serve the 404 as a prerendered page ([#713](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/713)) ([667f4ea](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/667f4ea348b25446378a7a723b2095b0d7606814))
+* ship each page only its own CSS and fonts ([#709](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/709)) ([c57cc6d](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/c57cc6d16b610edb45f1c3c5b25b820183fb6270))
+* stop downloading PostHog surveys.js ([#703](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/703)) ([992631f](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/992631fa0fa2bd296f9a7a8f7ce26fb534037d66))
+
+
+### Build
+
+* install dependencies once per Vercel deploy ([#698](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/698)) ([0577148](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/05771482e7fda15e0ac779e0b72c48a96ecd6e1f))
+
+
+### CI
+
+* skip Vercel previews for dependency bot branches ([#699](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/699)) ([d912131](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/d912131d916dabe7e5c29754b337c519ebe1ac7d))
+* stop running CI twice per Renovate commit and fix the release tag tests ([#696](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/696)) ([49c51a6](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/49c51a61e91664db1466397f30ab7eeb90a70d1c))
+
+
+### Chores
+
+* **deps:** lock file maintenance ([#669](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/669)) ([a5a8528](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a5a8528ec187dfa67132ba46fcaf5b149536b3fe))
+* **deps:** remove unused magic-codemods ([#701](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/701)) ([0c77679](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/0c776792fae544735e576c218ff2414e37699729))
+* **deps:** update dependency posthog-js to v1.458.8 ([#710](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/710)) ([722f38f](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/722f38f8ded0196f9a22446b5a90bc2b3d9b2df2))
+* **deps:** update dependency posthog-js to v1.458.9 ([#725](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/725)) ([1271c63](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/1271c63ed13066572a9e0779c9cdd31d9b757fc0))
+
 ## [1.4.1](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.4.0...v1.4.1) (2026-12-25)
 
 
