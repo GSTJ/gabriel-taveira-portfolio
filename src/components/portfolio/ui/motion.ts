@@ -36,7 +36,7 @@ export const reveal = (index = 0, delay = 0) => ({
 export const timingStyle = timing;
 
 /**
- * Scroll moments, scrubbed by GSAP once it loads (scroll-moments.tsx). GSAP
+ * Scroll moments, scrubbed from the first scroll on (scroll-moments.tsx). It
  * only writes `--scrub` (0 to 1) on the element; ui.css turns it into motion,
  * and unset it means the finished state, so no JS and reduced motion get it.
  *

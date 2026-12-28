@@ -392,7 +392,7 @@
   color: var(--ink);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .became path {
     stroke-dasharray: 1;
     transition: stroke-dashoffset var(--dur-pen) var(--ease-pen);
@@ -489,7 +489,7 @@
 }
 
 /* Forty weeks in order: each tile lands a quarter-stagger after the last. */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .tiles > li {
     transition:
       opacity var(--dur-arrow) var(--ease-out),

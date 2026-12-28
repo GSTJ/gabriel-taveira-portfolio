@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { telemetry } from "@/components/observability/telemetry";
+import { tryAgain } from "@/utils/try-again";
 
 /**
  * Segment-level error UI. Next renders this instead of the route when a
@@ -31,7 +32,7 @@ const RouteError = ({
   return (
     <main>
       <h2>Something went wrong</h2>
-      <button type="button" onClick={reset}>
+      <button type="button" onClick={tryAgain(error, reset)}>
         Try again
       </button>
     </main>

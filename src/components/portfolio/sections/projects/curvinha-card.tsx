@@ -15,6 +15,7 @@ import {
   CURVINHA_STACK,
   CURVINHA_STEPS,
   type CurvinhaEngineId,
+  type CurvinhaShot,
   type CurvinhaStackId,
   type CurvinhaStep,
 } from "./data";
@@ -58,19 +59,25 @@ const PHONE = {
  */
 export const CurvinhaCard = ({
   copy,
+  shots,
   href,
   lang,
 }: {
   copy: CurvinhaCopy;
+  /** Each capture's URL, in the page's language. */
+  shots: Record<CurvinhaShot, Record<keyof typeof THEMES, string>>;
   href: string;
   lang: "en" | "pt";
 }) => {
   const id = useId();
   const tour = useTour(CURVINHA_STEPS.length, 0, 0);
 
-  /** Both themes of one capture; CSS shows the one that matches the page. */
+  /**
+   * Both themes of one capture; CSS shows the one that matches the page, or the
+   * other one while that is still loading.
+   */
   const capture = (
-    name: string,
+    name: CurvinhaShot,
     alt: string,
     size: { width: number; height: number; sizes: string },
   ) =>
@@ -78,8 +85,11 @@ export const CurvinhaCard = ({
       <Image
         key={theme}
         className={THEMES[theme]}
-        src={`/projects/curvinha/${name}-${theme}-${lang}.webp`}
+        src={shots[name][theme]}
         alt={alt}
+        onLoad={(e) => {
+          e.currentTarget.dataset.loaded = "";
+        }}
         {...size}
       />
     ));

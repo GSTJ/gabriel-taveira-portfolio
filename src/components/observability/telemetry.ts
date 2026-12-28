@@ -16,6 +16,21 @@ export const configureTelemetry = (next: Options) => {
 };
 
 /**
+ * Waits until the visitor can see the page. Chrome may load it in the
+ * background first (prerender.ts), and a page nobody opened must count nothing.
+ */
+export const opened = () =>
+  new Promise<void>((resolve) => {
+    if ("prerendering" in document && document.prerendering) {
+      document.addEventListener("prerenderingchange", () => resolve(), {
+        once: true,
+      });
+    } else {
+      resolve();
+    }
+  });
+
+/**
  * Loads posthog-js and initialises it, once. The SDK is ~97 KB gzipped, so it
  * is a dynamic import: it ships as its own chunk and never sits in the bundle
  * every route parses before first paint. `instrumentation-client.ts` calls
@@ -23,10 +38,12 @@ export const configureTelemetry = (next: Options) => {
  * `NEXT_PUBLIC_POSTHOG_KEY` the client is a no-op.
  */
 export const loadTelemetry = () =>
-  (web ??= import("magic-observability/web").then((module) => {
-    module.initWebAnalytics(options);
-    return module;
-  }));
+  (web ??= opened()
+    .then(() => import("magic-observability/web"))
+    .then((module) => {
+      module.initWebAnalytics(options);
+      return module;
+    }));
 
 const later = (use: (client: ObservabilityClient) => void) => {
   void loadTelemetry().then((module) => use(module.getWebClient()));

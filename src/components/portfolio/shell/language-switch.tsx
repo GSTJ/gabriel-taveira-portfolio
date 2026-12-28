@@ -7,7 +7,8 @@ import styles from "./shell.module.css";
 
 /**
  * Plain links, so a switch is a full load of the other locale's static page.
- * It is rare enough that a client transition would buy nothing.
+ * Where the browser can, prerender.ts has that page ready before the click,
+ * and reads `hrefLang` here to remember the choice.
  */
 export const LanguageSwitch = async ({ className }: { className?: string }) => {
   const t = await getTranslations("common.language");

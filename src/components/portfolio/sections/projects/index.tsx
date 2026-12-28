@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/utils/cn";
+import { imageUrl } from "@/utils/image";
 
 import { Medal } from "../../ui/badges";
 import { reveal } from "../../ui/motion";
@@ -13,10 +14,12 @@ import { CurvinhaCard } from "./curvinha-card";
 import {
   CATALOG_MODELS,
   CURVINHA_ENGINE,
+  CURVINHA_SHOTS,
   CURVINHA_STACK,
   CURVINHA_STEPS,
   PEGADA_FACTS,
   PEGADA_SHIPPED,
+  PEGADA_SHOTS,
   PEGADA_STEPS,
   PEGADA_STORES,
   PEGAVA_HREF,
@@ -122,7 +125,7 @@ export const ProjectsSection = async () => {
               <Image
                 key={theme}
                 className={THEMES[theme]}
-                src={`/projects/curvinha/room-${theme}-${lang}.webp`}
+                src={imageUrl(`projects/curvinha/room-${theme}-${lang}`)}
                 width={600}
                 height={1304}
                 sizes="230px"
@@ -133,6 +136,17 @@ export const ProjectsSection = async () => {
           <CurvinhaCard
             href={href("curvinha")}
             lang={lang}
+            shots={
+              Object.fromEntries(
+                CURVINHA_SHOTS.map((shot) => [
+                  shot,
+                  {
+                    light: imageUrl(`projects/curvinha/${shot}-light-${lang}`),
+                    dark: imageUrl(`projects/curvinha/${shot}-dark-${lang}`),
+                  },
+                ]),
+              ) as Parameters<typeof CurvinhaCard>[0]["shots"]
+            }
             copy={{
               title: t("items.curvinha.title"),
               role: t("items.curvinha.role"),
@@ -197,7 +211,7 @@ export const ProjectsSection = async () => {
           <>
             <Image
               className={styles.dog}
-              src="/projects/pegada/lua.webp"
+              src={imageUrl("projects/pegada/lua")}
               width={720}
               height={1028}
               sizes="210px"
@@ -205,7 +219,7 @@ export const ProjectsSection = async () => {
             />
             <Image
               className={styles.deck}
-              src="/projects/pegada/deck.webp"
+              src={imageUrl("projects/pegada/deck")}
               width={450}
               height={980}
               sizes="165px"
@@ -213,6 +227,14 @@ export const ProjectsSection = async () => {
             />
           </>
           <PegadaCard
+            shots={
+              Object.fromEntries(
+                PEGADA_SHOTS.map((shot) => [
+                  shot,
+                  imageUrl(`projects/pegada/${shot}`),
+                ]),
+              ) as Parameters<typeof PegadaCard>[0]["shots"]
+            }
             copy={{
               title: t("items.pegada.title"),
               role: t("items.pegada.role"),

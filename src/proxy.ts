@@ -1,3 +1,5 @@
+import type { NextRequest } from "next/server";
+
 import createMiddleware from "next-intl/middleware";
 
 import { routing } from "./utils/routing";
@@ -9,7 +11,20 @@ import { routing } from "./utils/routing";
  * exists. `next-intl/middleware` keeps its own module path; the file convention
  * is the only thing that changed.
  */
-export default createMiddleware(routing);
+const localize = createMiddleware(routing);
+
+/**
+ * next-intl remembers the language of the page it serves. A prerendered page
+ * may never be opened, so that response leaves the cookie alone: hovering "PT"
+ * must not move the next visit to Portuguese. prerender.ts writes it on click.
+ */
+export default function proxy(request: NextRequest) {
+  const response = localize(request);
+  if (request.headers.get("sec-purpose")?.includes("prerender")) {
+    response.headers.delete("set-cookie");
+  }
+  return response;
+}
 
 export const config = {
   // Skip all paths that should not be internationalized.

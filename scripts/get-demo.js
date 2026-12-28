@@ -20,8 +20,9 @@ async function capture() {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
     const response = await page.goto(sourceUrl, { waitUntil: "networkidle0" });
-    const heading = await page.$eval("h1", (node) => node.textContent);
-    if (!response?.ok() || !heading.includes("I build apps")) {
+    // The page's language, not its headline, which changes with the copy.
+    const lang = await page.$eval("html", (node) => node.lang);
+    if (!response?.ok() || lang !== "en-US") {
       throw new Error("Capture source is not the English portfolio");
     }
     await page.evaluate(() => document.fonts.ready);

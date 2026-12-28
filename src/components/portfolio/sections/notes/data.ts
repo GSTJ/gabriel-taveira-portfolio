@@ -27,7 +27,7 @@ export const PUBLICATIONS = {
 
 export type Episode = {
   n: number;
-  /** YouTube video id, also the thumbnail in public/notes/space-cast. */
+  /** YouTube video id, also the cover in src/images/notes/space-cast. */
   id: string;
   date: string;
   /** The episode title as published, in Portuguese. */
@@ -277,7 +277,7 @@ export type TalkItem = {
   lang: "PT" | "EN";
   /** Only where a public artifact exists (slides, recording). */
   href?: string;
-  /** A real frame from the artifact, in public/notes. */
+  /** A real frame from the artifact, in src/images. */
   image?: string;
   slides?: number;
 };
@@ -288,7 +288,7 @@ export const TALKS: readonly TalkItem[] = [
     date: "2024",
     lang: "PT",
     href: "https://www.figma.com/file/nBdwnIQxwLseSXicLhzRoB/Efici%C3%AAncia-Com-AI---The-Brooklyn-Brothers",
-    image: "/notes/brooklyn-slide.webp",
+    image: "notes/brooklyn-slide",
     slides: 28,
   },
   { id: "tdc", date: "2024", lang: "PT" },

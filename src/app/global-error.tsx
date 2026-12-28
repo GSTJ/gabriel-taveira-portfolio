@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { telemetry } from "@/components/observability/telemetry";
+import { tryAgain } from "@/utils/try-again";
 
 /**
  * The last boundary: a throw from the root layout itself, where Next has
@@ -31,7 +32,7 @@ const GlobalError = ({
     <html lang="en">
       <body>
         <h2>Something went wrong</h2>
-        <button type="button" onClick={reset}>
+        <button type="button" onClick={tryAgain(error, reset)}>
           Try again
         </button>
       </body>
