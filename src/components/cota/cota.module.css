@@ -1,0 +1,34 @@
+.bar {
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: var(--nav-h);
+}
+
+.bar a:first-child {
+  margin-inline-end: auto;
+}
+
+.bar a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.page {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.page > * {
+  max-width: var(--measure);
+}
+
+.page section {
+  display: grid;
+  gap: var(--space-3);
+}
