@@ -12,7 +12,7 @@ import { Interlude } from "./ui/interlude";
 import { ScrollMoments } from "./ui/scroll-moments";
 
 /**
- * The team lead's recommendation follows Services and the manager's follows Work.
+ * The team lead's recommendation is part of Services, the manager's follows Work.
  * Every section is a server component, so all copy is in the first HTML.
  * Section ids are stable: nav links, llms.txt and the section agents use them.
  */
@@ -28,7 +28,6 @@ export const Portfolio = async () => {
       <main id="main">
         <HeroSection />
         <ServicesSection />
-        <Interlude id="brandon" />
         <ProjectsSection />
         <WorkSection />
         <Interlude id="patrick" />

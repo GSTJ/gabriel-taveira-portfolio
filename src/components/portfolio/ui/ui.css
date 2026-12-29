@@ -444,7 +444,7 @@
   }
 }
 
-/* ── Interlude: a quote between sections ─────────────────────────────── */
+/* ── Quotes: between sections, or as a service's proof ──────────────── */
 
 .interlude {
   display: grid;
@@ -453,8 +453,11 @@
   text-align: center;
 }
 
-.interlude-text {
+.interlude .quote-text {
   max-width: 24em;
+}
+
+.quote-text {
   margin: 0;
   font-size: clamp(1.375rem, 1.25vw + 1rem, 2.125rem);
   line-height: var(--lh-title);
@@ -464,11 +467,11 @@
   hanging-punctuation: first last;
 }
 
-.interlude-text p::before {
+.quote-text p::before {
   content: "\201C";
 }
 
-.interlude-text p::after {
+.quote-text p::after {
   content: "\201D";
 }
 
@@ -494,11 +497,11 @@
     calc(var(--h) * 100%) 0.5em;
 }
 
-.interlude figcaption {
+.quote-by {
   color: var(--ink-3);
 }
 
-.interlude figcaption a {
+.quote-by a {
   color: var(--ink-2);
 }
 

@@ -1,225 +1,448 @@
-/* Each control immediately precedes its answer in reading order. */
-.offers {
+/* The biggest section on the page: five problems, each with its evidence. */
+.head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-1);
+  gap: var(--space-3);
+  padding-bottom: clamp(var(--space-6), 4.5vw, var(--space-8));
+}
+
+/* Straight to the problem that sounds like yours. */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.title {
+  font-size: clamp(2.25rem, 2.4vw + 1.5rem, 3.75rem);
+}
+
+/*
+ * One problem per chapter, on a hairline. Wide: the problem and the offer hold
+ * still on the left while the case goes by on the right.
+ */
+.chapter {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: clamp(var(--space-6), 4.5vw, var(--space-8));
+  border-top: 1px solid var(--rule);
+}
+
+.offer {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.need {
+  font-size: clamp(1.875rem, 1.6vw + 1.25rem, 2.625rem);
+  font-weight: var(--fw-heading);
+  font-family: var(--font-narrow);
+  font-stretch: var(--wd-display);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tr-h2);
+  text-wrap: balance;
+}
+
+.name {
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+}
+
+.case {
   min-width: 0;
-  margin: 0;
-  padding: var(--space-2);
-  border: 0;
+}
+
+.stage {
+  display: grid;
+  align-content: space-between;
+  gap: clamp(var(--space-6), 4vw, var(--space-8));
+  padding: clamp(var(--space-5), 3.4vw, var(--space-7));
   border-radius: var(--r-xl);
   background: var(--paper-2);
 }
 
-.option {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--space-7);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--r-lg);
+/* What changed, in one sentence. The loudest line of its chapter. */
+.result {
+  max-width: 16em;
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 3.375rem);
   font-weight: var(--fw-medium);
-  line-height: var(--lh-title);
-  cursor: pointer;
-}
-
-.option svg {
-  flex: none;
-  width: var(--fs-title);
-  height: var(--fs-title);
-  color: var(--ink-2);
-}
-
-.option input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  cursor: pointer;
-  opacity: 0;
-}
-
-.option:has(:focus-visible) {
-  outline: 2px solid var(--pen);
-  outline-offset: 2px;
-  z-index: 1;
-}
-
-.option:has(:checked) {
-  background: var(--panel);
-  font-weight: var(--fw-strong);
-}
-
-.option:has(:checked) svg {
-  color: var(--pen);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .option:not(:has(:checked)):hover {
-    background: color-mix(in oklab, var(--panel) 60%, transparent);
-  }
-}
-
-.panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-5);
-  min-width: 0;
-  padding: var(--space-5);
-  border-radius: var(--r-lg);
-  background: var(--panel);
-}
-
-.title {
-  font-size: clamp(var(--fs-title), 2.4vw, var(--space-6));
-  line-height: var(--lh-title);
-  letter-spacing: var(--tr-title);
-  font-weight: var(--fw-heading);
-}
-
-.body {
-  margin-top: var(--space-2);
-  max-width: var(--measure);
-}
-
-.proof {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
-  font-size: var(--fs-small);
-  line-height: var(--lh-lede);
-  color: var(--ink-2);
-}
-
-.proof > div {
-  flex: 1 1 var(--space-10);
-}
-
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  align-items: start;
-}
-
-.figure {
-  display: block;
-  font-size: clamp(var(--fs-title), 3.3vw, var(--fs-h2));
-  font-weight: var(--fw-heading);
+  font-family: var(--font-narrow);
+  font-stretch: var(--wd-display);
   line-height: var(--lh-heading);
   letter-spacing: var(--tr-h2);
+  text-wrap: pretty;
 }
 
-.metrics .figure {
-  margin-bottom: var(--space-1);
+.line {
+  display: block;
 }
 
-.cite {
+.story {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.story > p {
+  max-width: 34em;
+}
+
+.source {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: var(--space-1);
-  margin-top: var(--space-1);
+  min-height: var(--space-5);
 }
 
-.cite svg {
+.source svg,
+.also svg {
+  flex: none;
   width: 1em;
   height: 1em;
 }
 
-@media (width < 760px) {
-  .option:not(:has(:checked))::after {
-    content: "";
-    flex: none;
-    width: var(--space-2);
-    height: var(--space-2);
-    border-right: 1px solid var(--ink-2);
-    border-bottom: 1px solid var(--ink-2);
-    margin-left: auto;
-    transform: rotate(45deg);
+@media (width >= 1000px) {
+  .chapter {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--space-8);
   }
 
-  .option:has(:checked) {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+  .offer {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-5));
+    align-self: start;
   }
 
-  .option:not(:has(:checked)) + .panel {
-    display: none;
-  }
-
-  .panel {
-    margin-top: calc(-1 * var(--space-1));
-    padding: var(--space-2) var(--space-4) var(--space-5);
-    gap: var(--space-4);
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-
-  .figure {
-    font-size: clamp(var(--fs-title), 6.7vw, var(--space-6));
-  }
-
-  .metrics {
-    font-size: var(--fs-meta);
+  .stage {
+    min-height: 29rem;
   }
 }
 
-/* Leave room for "56 pessoas" on narrow phones. */
-@media (width < 360px) {
-  .metrics {
-    grid-template-columns: 9fr 11fr;
-  }
+/* ── What else he did along the same line ───────────────────────────── */
+
+.also {
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
 }
 
-/* The panels share one cell, sized to the tallest answer so picking another
-   service never moves the controls. Hidden answers leave keyboard navigation. */
-@media (width >= 760px) {
-  .offers {
-    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
-    grid-template-rows: repeat(4, 1fr);
-    column-gap: var(--space-3);
-  }
-
-  .option {
-    grid-column: 1;
-    min-height: var(--space-8);
-    padding: var(--space-4);
-    font-size: var(--fs-lede);
-    letter-spacing: var(--tr-body);
-  }
-
-  .panel {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    padding: clamp(var(--space-5), 3vw, var(--space-6));
-  }
-
-  .option:not(:has(:checked)) + .panel {
-    visibility: hidden;
-  }
+.also a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  padding-block: var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-lede);
+  text-decoration: none;
+  transition: color var(--dur-hover) ease;
 }
 
-.flow {
-  margin-top: var(--space-2);
+.also li + li {
+  border-top: 1px solid var(--rule);
 }
 
-.flow summary {
-  width: fit-content;
-  cursor: pointer;
-  padding-block: var(--space-3);
+.who {
+  grid-column: 1 / -1;
+  color: var(--ink);
   font-weight: var(--fw-medium);
 }
 
-.flow summary::marker {
+@media (width >= 600px) {
+  .also a {
+    grid-template-columns: 8.5em minmax(0, 1fr) auto;
+    padding-inline: clamp(var(--space-2), 3.4vw, var(--space-7));
+  }
+
+  .who {
+    grid-column: auto;
+    align-self: start;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .also a:hover {
+    color: var(--ink);
+  }
+}
+
+/* ── Evidence ───────────────────────────────────────────────────────── */
+
+.quote {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.quote blockquote {
+  max-width: 25em;
+  font-size: clamp(var(--fs-title), 1.2vw + 0.875rem, 1.9375rem);
+}
+
+/* D-ID: the marks themselves, big enough to read as awards. */
+.receipts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) clamp(var(--space-6), 6vw, var(--space-9));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.receipts a {
+  display: grid;
+  gap: var(--space-1);
+  text-decoration: none;
+}
+
+.award {
+  display: flex;
+  align-items: flex-end;
+  height: var(--space-8);
+  margin-bottom: var(--space-3);
+  font-size: var(--space-7);
+}
+
+.award > svg {
+  margin-left: -0.12em; /* the medal's own side bearing */
+}
+
+.award .stars {
+  --row: 13rem;
+  height: 2.6rem;
+}
+
+.receipt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.receipt svg {
+  width: 0.75em;
+  height: 0.75em;
+  color: var(--ink-3);
+}
+
+/*
+ * One rule for the drawings: before is pale, after is ink, and every label
+ * sits on its bar.
+ */
+.bar {
+  --bar: clamp(3.5rem, 6vw, 5.25rem);
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+  padding-inline: clamp(var(--space-4), 2.2vw, var(--space-6));
+  border-radius: var(--r-lg);
+  font-size: clamp(var(--fs-title), 1.5vw + 0.75rem, 2.125rem);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-title);
+  white-space: nowrap;
+}
+
+.before {
+  background: var(--rule-strong);
+  color: var(--ink);
+}
+
+.after {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.run {
+  display: grid;
+}
+
+.run .before {
+  width: 70%;
+}
+
+.run .after {
+  width: 70%;
+  margin-left: 30%;
+}
+
+/* The stretch where both ran, bracketed by the two bars' ends. */
+.both {
+  display: grid;
+  place-items: center;
+  width: 40%;
+  min-height: var(--space-7);
+  margin-left: 30%;
+  padding: var(--space-2) var(--space-3);
+  border-inline: 1.5px solid var(--pen);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  line-height: var(--lh-title);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Both bars share one scale: the drawing's width is 100%. */
+.coverage {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.coverage > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.coverage dt {
+  order: 1;
   color: var(--ink-2);
-  font-size: var(--fs-meta);
+  font-size: var(--fs-small);
+}
+
+.coverage .bar {
+  flex: none;
+  justify-content: flex-end;
+  width: var(--to);
+  margin: 0;
+}
+
+/* Mozeic: the two sets of components stand on the tokens. */
+.parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parts a {
+  display: grid;
+  align-content: center;
+  gap: var(--space-1);
+  height: 100%;
+  min-height: clamp(4.5rem, 6.5vw, 5.75rem);
+  padding: var(--space-3) clamp(var(--space-3), 2.2vw, var(--space-6));
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  font-size: clamp(var(--fs-body), 0.6vw + 0.875rem, var(--fs-title));
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-title);
+  text-decoration: none;
+}
+
+.parts a > span {
+  color: var(--ink-3);
+  font-weight: var(--fw-regular);
+  overflow-wrap: anywhere;
+}
+
+.tokens {
+  grid-column: 1 / -1;
+}
+
+/* Two columns are too narrow for "Componentes" on the smallest phones. */
+@media (width < 360px) {
+  .parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tokens a {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tokens a > span {
+  color: inherit;
+  opacity: 0.72;
+}
+
+/* Each bar draws from its start, before and then after. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .bar,
+  .both,
+  .parts li {
+    transition:
+      clip-path var(--dur-rise) var(--ease-in-out) var(--wait, 0ms),
+      opacity var(--dur-ui) var(--ease-out) var(--wait, 0ms);
+  }
+
+  .bar {
+    clip-path: inset(0 round var(--r-lg));
+  }
+
+  .after {
+    --wait: calc(var(--dur-pen) / 2);
+  }
+
+  .both {
+    --wait: var(--dur-rise);
+  }
+
+  :global(.js) .run:not([data-in]) .bar,
+  :global(.js) .coverage:not([data-in]) .bar {
+    clip-path: inset(0 100% 0 0 round var(--r-lg));
+  }
+
+  :global(.js) .run:not([data-in]) .both {
+    opacity: 0;
+  }
+
+  /* The base goes down first, then what stands on it. */
+  .parts li {
+    clip-path: inset(0 round var(--r-lg));
+  }
+
+  .parts li:not(.tokens) {
+    --wait: calc(var(--dur-pen) / 2);
+  }
+
+  :global(.js) .parts:not([data-in]) li {
+    clip-path: inset(100% 0 0 round var(--r-lg));
+  }
+}
+
+/* ── How an engagement works ────────────────────────────────────────── */
+
+.flow {
+  border-block: 1px solid var(--rule);
+}
+
+.flow summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.flow summary::-webkit-details-marker {
+  display: none;
+}
+
+.flow summary svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  transition: rotate var(--dur-ui) var(--ease-out);
+}
+
+.flow[open] summary svg {
+  rotate: 45deg;
 }
 
 /*
@@ -233,7 +456,7 @@
 
   display: grid;
   gap: var(--gap);
-  margin-top: var(--space-6);
+  margin-block: var(--space-4) var(--space-7);
   padding-left: var(--track);
 }
 

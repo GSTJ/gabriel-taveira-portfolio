@@ -1,6 +1,6 @@
 # Sections: who owns what
 
-The home page runs from `hero` through `services`, `projects`, `work`, `notes` and `contact`. Brandon's recommendation follows services and Patrick's follows work. Each section has its own folder. Six agents can work at once as long as each stays inside its own folder, its own locale key, and its own `src/images/` folder.
+The home page runs from `hero` through `services`, `projects`, `work`, `notes` and `contact`. Brandon's recommendation is the leadership evidence inside services, and Patrick's follows work. Each section has its own folder. Six agents can work at once as long as each stays inside its own folder, its own locale key, and its own `src/images/` folder.
 
 Read first: `DESIGN.md` (tokens, type roles, motion, do's and don'ts), `PRODUCT.md` (who it is for, hard content rules), `/Users/gabrieltaveira/Desktop/gabriel-site/direcoes/C/` (the chosen direction) and `DECISION.md` next to it (grafts and fixes per section).
 

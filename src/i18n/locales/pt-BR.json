@@ -311,40 +311,120 @@
   },
   "services": {
     "title": "Como posso ajudar.",
+    "sub": "Cinco problemas que já peguei, e o que mudou em cada um.",
+    "jump": "Ir pra um problema",
     "items": {
       "leadership": {
-        "need": "Precisamos de liderança",
+        "need": "Falta alguém pra liderar",
         "title": "Liderança interina de engenharia",
         "body": "Lidero o time enquanto você contrata. Defino o roadmap com o time de produto, reviso os pull requests mais complexos e conduzo as entrevistas.",
-        "teams": {
-          "figure": "6 times",
-          "text": "sob minha liderança ao mesmo tempo"
+        "result": "<line>Já liderei seis times ao mesmo tempo.</line> <line>Cheguei a ter 56 pessoas sob a minha gestão.</line>",
+        "also": {
+          "immersion": {
+            "who": "Rocketseat",
+            "text": "Dei uma imersão de três dias pra quem estava virando líder de engenharia."
+          },
+          "forum": {
+            "who": "Groundswell",
+            "text": "Fundei o fórum Mobile Engineering Biweekly."
+          }
+        }
+      },
+      "zero": {
+        "need": "Vamos começar do zero",
+        "title": "Desenvolvimento de app do zero",
+        "body": "Escolho a arquitetura, construo a primeira versão com o seu time e coloco nas lojas.",
+        "result": "Do zero a 1 milhão de downloads, cinco meses depois do lançamento.",
+        "story": "O app mobile era o novo produto principal da D-ID. Construí do zero, como Lead Engineer.",
+        "receipts": {
+          "rating": {
+            "title": "{rating} estrelas",
+            "text": "em {ratings} avaliações na App Store"
+          },
+          "kitty": {
+            "title": "Golden Kitty 2023",
+            "text": "no Product Hunt, em Marketing & Sales"
+          }
         },
-        "people": {
-          "figure": "56 pessoas",
-          "text": "sob minha gestão direta e indireta"
+        "also": {
+          "press": {
+            "who": "D-ID",
+            "text": "Anunciou mais de 1 milhão de downloads no mundo cinco meses depois do lançamento."
+          },
+          "ux": {
+            "who": "A.Team",
+            "text": "Deu ao app o prêmio Best UX 2023."
+          }
         }
       },
       "migrations": {
         "need": "A migração travou",
         "title": "Migração de apps",
         "body": "Divido a migração em mudanças que o time consegue publicar entre uma entrega e outra. Assumo a parte mais arriscada primeiro e planejo a virada com você.",
-        "figure": "90+",
-        "text": "franquias continuaram usando o app enquanto eu liderava a migração de Ionic pra React Native."
+        "result": "90+ franquias foram pro app novo com o antigo ainda no ar.",
+        "story": "O app da Alfred Delivery era em Ionic. Eu era o único engenheiro e liderei a migração pra React Native.",
+        "run": {
+          "old": "Ionic",
+          "new": "React Native",
+          "both": "os dois no ar por uns seis meses"
+        },
+        "also": {
+          "coinbase": {
+            "who": "Coinbase",
+            "text": "Ajudei a levar o app pra nova arquitetura do React Native e pro Expo Prebuild, e a implementar o React Compiler."
+          },
+          "expo": {
+            "who": "Pegada",
+            "text": "Levei o Expo do 51 pro 55, e o React Native do 0.74 pro 0.83, num pull request só."
+          }
+        }
       },
       "audit": {
         "need": "Dá medo de lançar",
         "title": "Revisão da arquitetura do app",
         "body": "Rastreio um bug recente do pull request até a produção. Você recebe uma lista curta de correções em ordem de risco e um plano de quem vai cuidar de cada uma.",
-        "figure": "80%+",
-        "text": "de cobertura de testes. Comecei com 30% e substituí 16 mil linhas de testes frágeis."
+        "result": "A cobertura de testes foi de 30% pra 80%+.",
+        "story": "Na Groundswell, uma fintech, apaguei 16 mil linhas de testes frágeis e passei a simular a API com MSW.",
+        "coverage": {
+          "before": "Antes",
+          "after": "Depois"
+        },
+        "also": {
+          "coinbase": {
+            "who": "Coinbase",
+            "text": "A cobertura de testes dos arquivos do meu time foi de 25% pra 45%."
+          },
+          "discover": {
+            "who": "Groundswell",
+            "text": "Deixei a página Discover 200% mais rápida."
+          },
+          "startup": {
+            "who": "Pegada",
+            "text": "Reduzi o cold start do Android em 24%, de 2.113 pra 1.606 ms."
+          }
+        }
       },
       "systems": {
         "need": "Cada tela tem uma cara",
-        "title": "Componentes compartilhados",
+        "title": "Design systems",
         "body": "Começo por uma tela que os times vivem refazendo. A gente cria componentes compartilhados e documenta os padrões que o próximo time vai usar.",
-        "figure": "{mozeic} mil+",
-        "text": "downloads no npm do Mozeic, o design system que ajudei a criar no Zé Delivery."
+        "result": "Um design system só, pro app e pra web, com mais de {mozeic} mil downloads no npm.",
+        "story": "Ajudei a escrever o código do Mozeic no Zé Delivery. Saí em 2022, e ele ainda é baixado todo mês.",
+        "parts": {
+          "tokens": "Tokens",
+          "app": "Componentes do app",
+          "web": "Componentes da web"
+        },
+        "also": {
+          "kustomer": {
+            "who": "Kustomer (Meta)",
+            "text": "Construí o design system open source e os SDKs pra devs que integram com as APIs da Kustomer."
+          },
+          "styles": {
+            "who": "Pegada",
+            "text": "Migrei 170 arquivos pra outra biblioteca de estilos. Comparei 64 screenshots e nenhum pixel mudou."
+          }
+        }
       }
     },
     "engagement": {
@@ -514,6 +594,7 @@
         "review": "Revisão de arquitetura",
         "migration": "Migração ou upgrade",
         "lead": "Líder de engenharia sob demanda",
+        "zero": "App novo",
         "system": "Design system",
         "security": "Falha de segurança",
         "other": "Outra coisa"
@@ -684,7 +765,7 @@
       "text": "Recomendo muito o Gabriel pra qualquer empresa que procura um líder de engenharia forte, que se importa de verdade com as pessoas e com o resultado do negócio.",
       "mark": "líder de engenharia forte",
       "name": "Brandon McKay",
-      "role": "team lead que respondia a mim na G2i"
+      "role": "team lead que respondia a mim"
     }
   }
 }

@@ -30,6 +30,7 @@ export const CHANNELS: readonly Channel[] = [
  */
 export const TOPICS = [
   "lead",
+  "zero",
   "migration",
   "review",
   "system",

@@ -42,20 +42,20 @@ const words = (run: Token[]) =>
   );
 
 /**
- * A quiet quote between two sections, the way curvinha.app breathes between
- * chapters. Its words ink in reading order as it scrolls by and a highlighter
- * runs under the marked phrase (ui.css). Screen readers get the sentence once,
- * whole; the word-by-word copy is hidden from them.
+ * One recommendation: his words, then who said it. The words ink in reading
+ * order as they scroll by and a highlighter runs under the marked phrase
+ * (ui.css). Screen readers get the sentence once, whole; the word-by-word copy
+ * is hidden from them.
  */
-export const Interlude = async ({ id }: { id: keyof typeof QUOTES }) => {
+export const Quote = async ({ id }: { id: keyof typeof QUOTES }) => {
   const t = await getTranslations(`quotes.${id}`);
   const tCommon = await getTranslations("quotes");
   const text = t("text");
   const [before = [], marked = [], after = []] = inkRuns(text, t("mark"));
 
   return (
-    <figure className="interlude wrap" {...reveal()}>
-      <blockquote className="interlude-text" {...scrub("ink")}>
+    <>
+      <blockquote className="quote-text" {...scrub("ink")}>
         <p>
           <span className="visually-hidden">{text}</span>
           <span aria-hidden="true">
@@ -75,13 +75,20 @@ export const Interlude = async ({ id }: { id: keyof typeof QUOTES }) => {
           </span>
         </p>
       </blockquote>
-      <figcaption className="t-meta">
+      <figcaption className="quote-by t-meta">
         <a href={QUOTES[id]} rel="noopener">
           {t("name")}
         </a>
         , {t("role")}
         {tCommon.has("translated") ? <> · {tCommon("translated")}</> : null}
       </figcaption>
-    </figure>
+    </>
   );
 };
+
+/** A quiet quote between two sections, the way curvinha.app breathes between chapters. */
+export const Interlude = ({ id }: { id: keyof typeof QUOTES }) => (
+  <figure className="interlude wrap" {...reveal()}>
+    <Quote id={id} />
+  </figure>
+);
