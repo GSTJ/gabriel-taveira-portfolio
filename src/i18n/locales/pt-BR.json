@@ -13,8 +13,7 @@
       "work": "Trabalho",
       "services": "Serviços",
       "contact": "Contato"
-    },
-    "getInTouch": "Fala comigo"
+    }
   },
   "common": {
     "theme": {
@@ -62,13 +61,7 @@
         "meta": "Kustomer",
         "coinbase": "infra do app",
         "abinbev": "refatorei o app do Zé Delivery",
-        "mm": "app mobile",
-        "did": "construí do zero",
-        "g2i": "liderança de engenharia",
-        "groundswell": "engenheiro sênior",
-        "alfred": "migrei pra React Native",
-        "curvinha": "fundador",
-        "pegada": "fundador"
+        "mm": "app mobile"
       }
     }
   },

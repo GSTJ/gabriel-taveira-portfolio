@@ -8,8 +8,6 @@ import {
   useState,
 } from "react";
 
-import { cn } from "@/utils/cn";
-
 import { SECTION_LINKS } from "./sections";
 
 import styles from "./shell.module.css";
@@ -75,7 +73,7 @@ export const NavLinks = ({
       const link = target
         ? nav.querySelector<HTMLElement>(`a[href="#${target}"]`)
         : null;
-      // The contact CTA replaces its matching link on smaller tablets.
+      // Narrow screens hide the whole row.
       if (!link?.offsetWidth) {
         delete pill.dataset.on;
         return;
@@ -115,8 +113,6 @@ export const NavLinks = ({
         <a
           key={id}
           href={`#${id}`}
-          // The CTA beside it already goes to #contact; narrow hides this one.
-          className={cn(id === "contact" && styles.ctaTwin)}
           aria-current={id === current ? "true" : undefined}
           onPointerEnter={hover(id)}
         >

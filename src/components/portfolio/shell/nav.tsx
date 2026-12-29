@@ -28,17 +28,16 @@ export const Nav = async () => {
             contact: t("sections.contact"),
           }}
         />
-        <LanguageSwitch className={styles.langSlot} />
-        <ThemeToggle
-          labels={{
-            toggle: tTheme("toggle"),
-            toDark: tTheme("toDark"),
-            toLight: tTheme("toLight"),
-          }}
-        />
-        <a className={cn("btn btn-small", styles.cta)} href="#contact">
-          {t("getInTouch")}
-        </a>
+        <div className={styles.switches}>
+          <LanguageSwitch />
+          <ThemeToggle
+            labels={{
+              toggle: tTheme("toggle"),
+              toDark: tTheme("toDark"),
+              toLight: tTheme("toLight"),
+            }}
+          />
+        </div>
       </div>
     </header>
   );

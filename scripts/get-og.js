@@ -43,31 +43,25 @@ const baseCss = () => `
 const card = (css, body) =>
   `<!doctype html><meta charset="utf-8"><style>${baseCss()}${css}</style><div class="sign"></div>${body}<p class="site">${SITE}</p>`;
 
-/**
- * The hero's icons, placed by hand like the page's cluster: `x`, `y` is the
- * center in px. The names people know and his own two apps; a card this small
- * has no room for the full set.
- */
+/** The intro's four logos, fanned the way the page holds them. */
 const APPS = [
-  { id: "meta", x: 934, y: 302, size: 178, turn: -3 },
-  { id: "coinbase", x: 776, y: 164, size: 140, turn: -7 },
-  { id: "abinbev", x: 1092, y: 170, size: 146, turn: 6 },
-  { id: "mm", x: 1070, y: 452, size: 138, turn: -5 },
-  { id: "groundswell", x: 936, y: 102, size: 104, turn: 5 },
-  { id: "alfred", x: 858, y: 494, size: 112, turn: 5 },
-  { id: "curvinha", x: 762, y: 366, size: 92, turn: -6 },
-  { id: "pegada", x: 964, y: 556, size: 84, turn: 7 },
+  { id: "meta", x: 414, y: 160, turn: -13 },
+  { id: "coinbase", x: 538, y: 143, turn: -4 },
+  { id: "abinbev", x: 662, y: 143, turn: 4 },
+  { id: "mm", x: 786, y: 160, turn: 13 },
 ];
 
 const home = ({ hero }) =>
   card(
-    `h1 { top: 170px; width: 600px; font-size: 92px; text-wrap: balance; }
-    .app { position: absolute; border-radius: 22.5%; translate: -50% -50%;
-      box-shadow: 0 0 0 1px rgb(25 25 23 / 0.1), 0 2px 4px rgb(25 25 23 / 0.06), 0 22px 40px -20px rgb(25 25 23 / 0.35); }`,
-    `<h1>${escapeHtml(hero.title)}</h1>${APPS.map(
-      ({ id, x, y, size, turn }) =>
-        `<img class="app" src="${dataUri(`src/images/hero/${id}.webp`, "image/webp")}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;rotate:${turn}deg">`,
-    ).join("")}`,
+    `.sign { top: auto; bottom: 36px; }
+    .site { left: auto; right: 68px; }
+    h1 { left: 0; top: 284px; width: 1200px; padding-inline: 44px; font-size: 92px; text-align: center; text-wrap: balance; }
+    .app { position: absolute; width: 144px; height: 144px; border-radius: 22.5%; translate: -50% -50%;
+      box-shadow: 0 0 0 5px #f6f6f3, 0 2px 4px rgb(25 25 23 / 0.06), 0 22px 40px -20px rgb(25 25 23 / 0.35); }`,
+    `${APPS.map(
+      ({ id, x, y, turn }) =>
+        `<img class="app" src="${dataUri(`src/images/hero/${id}.webp`, "image/webp")}" style="left:${x}px;top:${y}px;rotate:${turn}deg">`,
+    ).join("")}<h1>${escapeHtml(hero.title)}</h1>`,
   );
 
 /** "Gabriel Taveira, Resume": the name, then what the page is. */
