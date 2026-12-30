@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.1](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.6.0...v1.6.1) (2026-12-30)
+
+
+### Chores
+
+* **deps:** update dependency oxfmt to v0.83.0 ([#734](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/734)) ([2fd8a44](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/2fd8a44c65e77f02ee5cdae050bab43e559b1e39))
+* **deps:** update dependency oxlint to v1.98.0 ([#735](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/735)) ([2e84db7](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/2e84db734da8e65c95e5905637ae2863b2cded4c))
+* **deps:** update dependency wrangler to v4.174.0 ([#741](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/741)) ([ed98729](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/ed9872969ba023e10467b595ac4bee236a74d097))
+* **deps:** update posthog sdks ([#740](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/740)) ([c93949a](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/c93949a9444ba23f6e13afdeefe8daa4fbd4e0cd))
+
 ## [1.6.0](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.5.0...v1.6.0) (2026-12-30)
 
 
