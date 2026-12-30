@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.6.0](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.5.0...v1.6.0) (2026-12-30)
+
+
+### Features
+
+* public pages for COTA, its privacy and its terms ([#739](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/739)) ([0527f0b](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/0527f0b1e8d1da41b5be10e752f0180e4c240c68))
+
+
+### Chores
+
+* **deps:** update dependency @types/react to v19.3.4 ([#732](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/732)) ([319b8d2](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/319b8d2d9c3677ef2fcf7f8b0fc835271b890fcc))
+* **deps:** update dependency next to v16.5.2 ([#737](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/737)) ([a7e776c](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a7e776c41860b32a8b862850854ee5483da3cbb2))
+* **deps:** update dependency next-intl to v4.17.3 ([#730](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/730)) ([0500149](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/0500149e5301a01963d2e4a785bbc9c3d76b0fc9))
+* **deps:** update dependency puppeteer to v26.2.0 ([#738](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/738)) ([3ea8f43](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/3ea8f43e0657d8396e254f18201f63661f6da1db))
+* **deps:** update googleapis/release-please-action action to v5.0.3 ([#733](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/733)) ([5c8e7e7](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/5c8e7e78d3b5351e8337a8177aed9bbba6705467))
+* **deps:** update posthog sdks ([#736](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/736)) ([1d77a52](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/1d77a52002ed4e3042dea1f0ecc8896aa197aa19))
+
 ## [1.5.0](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.4.1...v1.5.0) (2026-12-28)
 
 
