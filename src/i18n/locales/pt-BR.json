@@ -13,8 +13,7 @@
       "work": "Trabalho",
       "services": "Serviços",
       "contact": "Contato"
-    },
-    "getInTouch": "Fala comigo"
+    }
   },
   "common": {
     "theme": {
@@ -61,14 +60,8 @@
       "items": {
         "meta": "Kustomer",
         "coinbase": "infra do app",
-        "ze": "refatorei o app",
-        "did": "construí do zero",
-        "mm": "app mobile",
-        "g2i": "liderança de engenharia",
-        "groundswell": "engenheiro sênior",
-        "alfred": "migrei pra React Native",
-        "curvinha": "fundador",
-        "pegada": "fundador"
+        "abinbev": "refatorei o app do Zé Delivery",
+        "mm": "app mobile"
       }
     }
   },
@@ -138,6 +131,7 @@
       },
       "magicModal": {
         "title": "magic-modal",
+        "preview": "Use await pra abrir um modal no React Native ou na web.",
         "body": "Um modal mágico que você pode dar await de qualquer lugar: React Native, Expo e web.",
         "comment": "// espera aqui até o modal fechar",
         "label": "Exemplo · nada é enviado",
@@ -183,6 +177,7 @@
       },
       "pegada": {
         "title": "Pegada",
+        "preview": "Um app de encontros pra cachorros, com código aberto.",
         "role": "Fundador",
         "body": "Um app de encontros pra cachorros no iOS e no Android. Eu fiz com Expo e React Native, coloquei na App Store em 2023 e abri o código em 2025.",
         "facts": {
@@ -232,7 +227,8 @@
       }
     },
     "npm": {
-      "title": "<big>{count} mil+</big> downloads no npm",
+      "label": "Downloads no npm",
+      "count": "{count} mil+",
       "stars": "E {count} estrelas no GitHub nos repositórios desses pacotes.",
       "rows": {
         "magicModal": "os dois nomes, react-native-magic-modal incluso",
@@ -315,96 +311,144 @@
   },
   "services": {
     "title": "Como posso ajudar.",
-    "sub": "Projetos com escopo fechado ou liderança interina, remoto com times dos EUA.",
-    "proofs": {
-      "label": "Onde fiz isso",
-      "work": "Histórico",
-      "pr": "{name} PR #{number}"
-    },
+    "sub": "Cinco problemas que já peguei, e o que mudou em cada um.",
+    "jump": "Ir pra um problema",
     "items": {
-      "audit": {
-        "title": "Revisão de arquitetura do app",
-        "body": "Descubro por que o app tá lento, por que todo release dá medo e o que os testes deixam passar. Você sai com um plano em ordem de risco que o time toca sem mim.",
-        "receipts": {
-          "coinbase": {
-            "figure": "25% → 45%",
-            "text": "de cobertura de testes nos arquivos do time"
+      "leadership": {
+        "need": "Falta alguém pra liderar",
+        "title": "Liderança interina de engenharia",
+        "body": "Lidero o time enquanto você contrata. Defino o roadmap com o time de produto, reviso os pull requests mais complexos e conduzo as entrevistas.",
+        "result": "<line>Já liderei seis times ao mesmo tempo.</line> <line>Cheguei a ter 56 pessoas sob a minha gestão.</line>",
+        "also": {
+          "immersion": {
+            "who": "Rocketseat",
+            "text": "Dei uma imersão de três dias pra quem estava virando líder de engenharia."
           },
-          "groundswell": {
-            "figure": "30% → 80%+",
-            "text": "de cobertura, depois de apagar 16 mil linhas de testes frágeis"
+          "forum": {
+            "who": "Groundswell",
+            "text": "Fundei o fórum Mobile Engineering Biweekly."
+          }
+        }
+      },
+      "zero": {
+        "need": "Vamos começar do zero",
+        "title": "Desenvolvimento de app do zero",
+        "body": "Escolho a arquitetura, construo a primeira versão com o seu time e coloco nas lojas.",
+        "result": "Do zero a 1 milhão de downloads, cinco meses depois do lançamento.",
+        "story": "O app mobile era o novo produto principal da D-ID. Construí do zero, como Lead Engineer.",
+        "receipts": {
+          "rating": {
+            "title": "{rating} estrelas",
+            "text": "em {ratings} avaliações na App Store"
+          },
+          "kitty": {
+            "title": "Golden Kitty 2023",
+            "text": "no Product Hunt, em Marketing & Sales"
+          }
+        },
+        "also": {
+          "press": {
+            "who": "D-ID",
+            "text": "Anunciou mais de 1 milhão de downloads no mundo cinco meses depois do lançamento."
+          },
+          "ux": {
+            "who": "A.Team",
+            "text": "Deu ao app o prêmio Best UX 2023."
           }
         }
       },
       "migrations": {
-        "title": "Migrações grandes sem congelar o roadmap",
-        "body": "Expo Prebuild, nova arquitetura do React Native, React Compiler. A migração anda junto com o time, e as features não param de sair.",
-        "receipts": {
+        "need": "A migração travou",
+        "title": "Migração de apps",
+        "body": "Divido a migração em mudanças que o time consegue publicar entre uma entrega e outra. Assumo a parte mais arriscada primeiro e planejo a virada com você.",
+        "result": "90+ franquias foram pro app novo com o antigo ainda no ar.",
+        "story": "O app da Alfred Delivery era em Ionic. Eu era o único engenheiro e liderei a migração pra React Native.",
+        "run": {
+          "old": "Ionic",
+          "new": "React Native",
+          "both": "os dois no ar por uns seis meses"
+        },
+        "also": {
           "coinbase": {
-            "figure": "4",
-            "text": "migrações grandes em que ajudei: Expo Prebuild, nova arquitetura, React Compiler e design system"
+            "who": "Coinbase",
+            "text": "Ajudei a levar o app pra nova arquitetura do React Native e pro Expo Prebuild, e a implementar o React Compiler."
           },
-          "alfred": {
-            "figure": "90+",
-            "text": "franquias passaram de Ionic pra React Native, com o app antigo no ar nos 6 meses de transição"
+          "expo": {
+            "who": "Pegada",
+            "text": "Levei o Expo do 51 pro 55, e o React Native do 0.74 pro 0.83, num pull request só."
           }
         }
       },
-      "leadership": {
-        "title": "Líder de engenharia sob demanda",
-        "body": "Seguro a liderança enquanto você contrata: rituais, padrão de code review, roadmap e o processo seletivo. Quem você contratar chega num time que já anda sozinho.",
-        "receipts": {
-          "teams": {
-            "figure": "6",
-            "text": "times ao mesmo tempo sob a minha liderança"
+      "audit": {
+        "need": "Dá medo de lançar",
+        "title": "Revisão da arquitetura do app",
+        "body": "Rastreio um bug recente do pull request até a produção. Você recebe uma lista curta de correções em ordem de risco e um plano de quem vai cuidar de cada uma.",
+        "result": "A cobertura de testes foi de 30% pra 80%+.",
+        "story": "Na Groundswell, uma fintech, apaguei 16 mil linhas de testes frágeis e passei a simular a API com MSW.",
+        "coverage": {
+          "before": "Antes",
+          "after": "Depois"
+        },
+        "also": {
+          "coinbase": {
+            "who": "Coinbase",
+            "text": "A cobertura de testes dos arquivos do meu time foi de 25% pra 45%."
           },
-          "people": {
-            "figure": "56",
-            "text": "pessoas sob a minha gestão, no auge"
+          "discover": {
+            "who": "Groundswell",
+            "text": "Deixei a página Discover 200% mais rápida."
           },
-          "did": {
-            "figure": "{rating}",
-            "text": "estrelas na App Store pro app da D-ID, que construí do zero como Lead Engineer"
+          "startup": {
+            "who": "Pegada",
+            "text": "Reduzi o cold start do Android em 24%, de 2.113 pra 1.606 ms."
           }
         }
       },
       "systems": {
-        "title": "Design systems e experiência de dev",
-        "body": "Uma biblioteca de componentes que o time usa de verdade: cada tela nova sai mais rápido e com a cara do resto do app.",
-        "receipts": {
-          "mozeic": {
-            "figure": "{mozeic} mil+",
-            "text": "downloads no npm. Co-escrevi o código do Mozeic, o design system do Zé"
-          },
+        "need": "Cada tela tem uma cara",
+        "title": "Design systems",
+        "body": "Começo por uma tela que os times vivem refazendo. A gente cria componentes compartilhados e documenta os padrões que o próximo time vai usar.",
+        "result": "Um design system só, pro app e pra web, com mais de {mozeic} mil downloads no npm.",
+        "story": "Ajudei a escrever o código do Mozeic no Zé Delivery. Saí em 2022, e ele ainda é baixado todo mês.",
+        "parts": {
+          "tokens": "Tokens",
+          "app": "Componentes do app",
+          "web": "Componentes da web"
+        },
+        "also": {
           "kustomer": {
-            "figure": "Open source",
-            "text": "o design system e os SDKs que fiz pra devs de fora integrarem com a Kustomer"
+            "who": "Kustomer (Meta)",
+            "text": "Construí o design system open source e os SDKs pra devs que integram com as APIs da Kustomer."
+          },
+          "styles": {
+            "who": "Pegada",
+            "text": "Migrei 170 arquivos pra outra biblioteca de estilos. Comparei 64 screenshots e nenhum pixel mudou."
           }
         }
       }
     },
     "engagement": {
-      "title": "Como funciona um projeto.",
+      "title": "Como funciona um projeto",
       "steps": {
         "review": {
           "title": "Diagnóstico",
           "body": "Leio o código, o pipeline de release e o backlog, e converso com quem cuida de cada um.",
-          "out": "Uma lista do que está travando vocês, ordenada por risco"
+          "out": "Uma lista do que está travando o time, em ordem de risco"
         },
         "plan": {
           "title": "Plano",
-          "body": "Um plano curto por escrito: o que corrigir primeiro, quanto custa e o que pode esperar.",
-          "out": "Um plano escrito, em ordem e com custo"
+          "body": "A gente decide o que pode esperar e o que precisa entrar na próxima versão.",
+          "out": "Um plano por escrito com custos e prioridades"
         },
         "ship": {
           "title": "Execução",
-          "body": "Trabalho dentro do seu time começando pela parte mais arriscada: a migração, as telas lentas, o trem de release.",
+          "body": "Trabalho com o seu time na mudança mais arriscada primeiro.",
           "out": "Pull requests no seu repo, revisados pelo seu time"
         },
         "handoff": {
-          "title": "Passagem",
-          "body": "Documentação, padrões de review e alguém do seu time dono de cada parte.",
-          "out": "Um time que segue sem mim"
+          "title": "Transição",
+          "body": "Documento as decisões e combino com o time quem vai cuidar de cada parte.",
+          "out": "Responsáveis definidos, documentação e padrões de revisão"
         }
       },
       "out": "Você recebe"
@@ -550,6 +594,7 @@
         "review": "Revisão de arquitetura",
         "migration": "Migração ou upgrade",
         "lead": "Líder de engenharia sob demanda",
+        "zero": "App novo",
         "system": "Design system",
         "security": "Falha de segurança",
         "other": "Outra coisa"
@@ -720,7 +765,7 @@
       "text": "Recomendo muito o Gabriel pra qualquer empresa que procura um líder de engenharia forte, que se importa de verdade com as pessoas e com o resultado do negócio.",
       "mark": "líder de engenharia forte",
       "name": "Brandon McKay",
-      "role": "team lead que respondia a mim na G2i"
+      "role": "team lead que respondia a mim"
     }
   }
 }

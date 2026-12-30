@@ -1,61 +1,64 @@
-/* No bottom padding: Projects' own section rhythm is the only gap, so the
-   work starts inside the first scroll. */
+/* One centered column: a small fan of logos, the headline, one paragraph. */
 .hero {
-  padding-top: clamp(2.5rem, 7vw, 7rem);
-  scroll-margin-top: var(--nav-h);
-}
-
-.title {
-  max-width: 12em;
-}
-
-.body {
   display: grid;
-  gap: var(--space-6);
-  max-width: var(--measure);
-  margin-top: clamp(1.75rem, 3vw, 2.75rem);
-}
-
-.body strong {
-  white-space: nowrap;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.plain {
-  min-height: var(--space-7); /* a full tap target beside the 46px buttons */
-  padding-inline: var(--space-1);
-  color: var(--ink-2);
+  justify-items: center;
+  padding-block: clamp(var(--space-6), 4.9vw, 4.75rem)
+    clamp(var(--space-5), 3.25vw, var(--space-7));
+  text-align: center;
 }
 
 /*
- * Real icons of apps he worked on. Narrow: a compact row under the CTAs.
- * 1000px and up: a cluster in the hero's empty right column, where they can be
- * picked up and thrown (throwable.ts). Each links to the row or card that says
- * what he did; the label is its accessible name and shows on hover or
- * keyboard focus.
+ * The four logos, held like a hand of cards. Each links to the work row that
+ * says what he did there; the label is its accessible name and shows on hover
+ * or keyboard focus.
  */
 .apps {
-  --icon: 2.5rem;
+  --icon: clamp(2.75rem, 4.5vw, 3.875rem);
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
+  margin-bottom: clamp(var(--space-6), 3.2vw, var(--space-7));
+}
+
+.app {
+  --drop: 0%;
+  translate: 0 var(--drop);
+  rotate: var(--r);
+}
+
+.app + .app {
+  margin-inline-start: calc(var(--icon) * -0.135);
+}
+
+.app:nth-child(1) {
+  --r: -13deg;
+  --drop: 12%;
+  --from: 130%;
+}
+
+.app:nth-child(2) {
+  --r: -4deg;
+  --from: 45%;
+}
+
+.app:nth-child(3) {
+  --r: 4deg;
+  --from: -45%;
+}
+
+.app:nth-child(4) {
+  --r: 13deg;
+  --drop: 12%;
+  --from: -130%;
 }
 
 .app a {
   position: relative;
   display: block;
   border-radius: 22.5%;
+  /* A ring of paper keeps two overlapping tiles apart. */
   box-shadow:
-    0 0 0 0.5px color-mix(in oklab, var(--ink) 14%, transparent),
-    0 1px 2px var(--shadow-near),
-    0 10px 22px -12px var(--shadow-far);
+    0 0 0 2px var(--paper),
+    0 2px 4px var(--shadow-near),
+    0 10px 18px -8px var(--shadow-far);
   transition: transform var(--dur-ui) var(--ease-out);
 }
 
@@ -65,9 +68,6 @@
 
 .app img {
   display: block;
-  /* The global `max-width: 100%` would squeeze icons placed near the
-     column's right edge, where an absolute box has little room left. */
-  max-width: none;
   width: var(--icon);
   height: var(--icon);
   border-radius: inherit;
@@ -76,8 +76,7 @@
 .label {
   position: absolute;
   top: calc(100% + var(--space-2));
-  left: var(--label-at, 50%);
-  z-index: 1;
+  left: 50%;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--r-pill);
   background: var(--paper);
@@ -90,259 +89,98 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  translate: calc(var(--label-at, 50%) * -1) calc(var(--space-1) * -1);
-  rotate: calc(var(--r, 0deg) * -1); /* level, whatever the icon's tilt */
+  translate: -50% calc(var(--space-1) * -1);
+  rotate: calc(var(--r) * -1); /* level, whatever the icon's tilt */
   transition:
     opacity var(--dur-exit) var(--ease-out),
     translate var(--dur-exit) var(--ease-out);
 }
 
-/* The narrow row has no room for labels: each stays the link's name only.
-   It keeps the big names only, so the CTAs stay in the first view. */
-@media (width < 1000px) {
-  .label {
-    clip-path: inset(50%);
-  }
-
-  .app:not([data-tier="core"]) {
-    display: none;
-  }
-}
-
-.app a:focus-visible .label {
-  opacity: 1;
-  translate: calc(var(--label-at, 50%) * -1) 0;
-  transition-duration: var(--dur-ui);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .app a:hover {
-    transform: translateY(-3px) scale(1.04);
-  }
-
-  .app a:hover .label {
-    opacity: 1;
-    translate: calc(var(--label-at, 50%) * -1) 0;
-    transition-duration: var(--dur-ui);
-  }
-}
-
-/* A raised icon's label passes over its neighbors. */
+/* A raised icon and its label pass over the neighbors. */
 .app:hover,
 .app:focus-within {
   z-index: 1;
 }
 
-@media (width >= 1000px) {
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(18rem, 30vw, 27.5rem);
-    column-gap: var(--space-7);
+.app a:focus-visible .label {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app a:hover {
+    transform: translateY(-4px);
   }
 
-  .title,
-  .body {
-    grid-column: 1;
+  .app a:hover .label {
+    opacity: 1;
+    translate: -50% 0;
+    transition-duration: var(--dur-ui);
   }
+}
 
-  /* Hierarchy, not a flat scatter: the big names large in the middle, the
-     rest orbiting smaller, his own apps tiny at the edge. Each icon is placed
-     by its center in cqi, so the cluster scales with its column. */
-  .apps {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    container-type: inline-size;
-    margin-top: 0;
-    position: relative;
-    aspect-ratio: 1 / 0.92;
-  }
-
-  /* Each icon arrives on its own, so the list itself doesn't. */
-  .hero .apps {
-    animation: none;
-  }
-
-  /* throwable.ts moves an icon with inline `translate` and `rotate`. */
+/* The hand opens once, from the middle out. */
+@media (prefers-reduced-motion: no-preference) {
   .app {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    translate: -50% -50%;
-    rotate: var(--r);
-  }
-
-  .app a {
-    cursor: grab;
-    user-select: none;
-    touch-action: pan-y; /* a finger still scrolls the page past them */
-    -webkit-touch-callout: none;
-  }
-
-  .app a:active {
-    cursor: grabbing;
-  }
-
-  .app img {
-    -webkit-user-drag: none;
-  }
-
-  /* A label belongs to an icon at rest. */
-  .app[data-away] .label {
-    visibility: hidden;
-  }
-
-  /* In the hand: lifted off the page, over everything. */
-  .app[data-held] {
-    z-index: 2;
-  }
-
-  .app[data-held] a,
-  .app[data-held] a:hover {
-    cursor: grabbing;
-    transform: scale(1.08);
-    box-shadow:
-      0 0 0 0.5px color-mix(in oklab, var(--ink) 14%, transparent),
-      0 2px 4px var(--shadow-near),
-      0 28px 40px -20px var(--shadow-far);
-  }
-
-  .app[data-tier="core"] {
-    --icon: 23cqi;
-  }
-
-  .app[data-tier="orbit"] {
-    --icon: 15cqi;
-  }
-
-  .app[data-tier="own"] {
-    --icon: 10cqi;
-  }
-
-  /* Meta */
-  .app:nth-child(1) {
-    --x: 50cqi;
-    --y: 43cqi;
-    --r: -3deg;
-    --icon: 27cqi;
-  }
-
-  /* Coinbase */
-  .app:nth-child(2) {
-    --x: 16cqi;
-    --y: 32cqi;
-    --r: -6deg;
-  }
-
-  /* Near the column's right edge a pill hangs from the icon's right edge, so
-     it stays on screen. */
-  .app:nth-child(3),
-  .app:nth-child(8),
-  .app:nth-child(10) {
-    --label-at: 100%;
-  }
-
-  /* Zé Delivery */
-  .app:nth-child(3) {
-    --x: 84cqi;
-    --y: 36cqi;
-    --r: 5deg;
-  }
-
-  /* D-ID, a step down */
-  .app:nth-child(4) {
-    --x: 60cqi;
-    --y: 75cqi;
-    --r: -4deg;
-    --icon: 20cqi;
-  }
-
-  /* Morgan & Morgan */
-  .app:nth-child(5) {
-    --x: 25cqi;
-    --y: 69cqi;
-    --r: 4deg;
-  }
-
-  /* G2i */
-  .app:nth-child(6) {
-    --x: 37cqi;
-    --y: 9cqi;
-    --r: 5deg;
-  }
-
-  /* Groundswell */
-  .app:nth-child(7) {
-    --x: 68cqi;
-    --y: 10cqi;
-    --r: -4deg;
-  }
-
-  /* Alfred Delivery */
-  .app:nth-child(8) {
-    --x: 88cqi;
-    --y: 67cqi;
-    --r: 3deg;
-  }
-
-  /* Curvinha */
-  .app:nth-child(9) {
-    --x: 9cqi;
-    --y: 8cqi;
-    --r: -7deg;
-  }
-
-  /* Pegada */
-  .app:nth-child(10) {
-    --x: 89cqi;
-    --y: 87cqi;
-    --r: 6deg;
+    animation: fan var(--dur-rise) var(--ease-out) backwards;
   }
 }
 
-/* A calm idle drift, out of step per icon; the outer ring drifts slower and a
-   little farther. Reduced motion: still. */
-@media (width >= 1000px) and (prefers-reduced-motion: no-preference) {
-  .app a {
-    animation: drift 7s var(--ease-in-out) calc(var(--i) * -1.3s) infinite
-      alternate;
-  }
-
-  .app:not([data-tier="core"]) a {
-    --drift: -7px;
-    animation-duration: 10s;
-  }
-
-  .app a:hover,
-  .app[data-held] a,
-  .apps[data-offscreen] a {
-    animation-play-state: paused;
-  }
-
-  /*
-   * The arrival: a phone unlocking. Every icon falls into place from in front
-   * of the page and from farther out on its own line from the center, the big
-   * names first (they are first in the list), then the ring around them.
-   * Backwards only, so the inline styles of a throw win once it has landed.
-   * Once: app-cluster.tsx marks the list when they are all in.
-   */
-  .apps:not([data-landed]) .app {
-    animation: land calc(var(--dur-rise) * 1.25) var(--ease-out)
-      calc(var(--dur-exit) + var(--i) * var(--stagger) / 2) backwards;
-  }
-}
-
-@keyframes land {
+@keyframes fan {
   from {
     opacity: 0;
-    translate: calc(-50% + (var(--x) - 50cqi) * 0.7)
-      calc(-50% + (var(--y) - 46cqi) * 0.7);
-    scale: 1.9;
+    translate: var(--from) 0;
+    rotate: 0deg;
   }
 }
 
-@keyframes drift {
-  to {
-    translate: 0 var(--drift, -5px);
+.title {
+  max-width: 15em;
+}
+
+.body {
+  max-width: 34em;
+  margin-top: clamp(var(--space-4), 2vw, var(--space-5));
+  text-wrap: balance;
+}
+
+.body strong {
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) clamp(var(--space-4), 2.1vw, var(--space-6));
+  margin-top: clamp(var(--space-5), 2.5vw, var(--space-6));
+}
+
+.plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px; /* a full tap target beside the button */
+  color: var(--ink-2);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plain:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+}
+
+/* The three actions share one row down to a 360px phone. */
+@media (width < 480px) {
+  .body {
+    font-size: var(--fs-body);
+  }
+
+  .actions a {
+    font-size: var(--fs-small);
   }
 }

@@ -68,8 +68,8 @@
 .bar {
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr auto auto auto;
-  grid-template-areas: "brand links lang theme cta";
+  /* Equal sides, so the links sit on the page's center line. */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: var(--space-3);
   height: 100%;
@@ -80,7 +80,7 @@
 }
 
 .brand {
-  grid-area: brand;
+  justify-self: start;
   display: inline-flex;
   align-items: baseline;
   gap: 10px;
@@ -201,38 +201,10 @@
   }
 }
 
-/*
- * Once the signature is gone the links slide over into its place, so the
- * bar doesn't keep a hole where it was: the first link's text lands on the
- * content's left edge (signature width, the gap, the links' margin and the
- * link's own padding). Desktop only; on narrow screens the links have their
- * own row.
- */
-@supports (animation-timeline: view()) {
-  @media (width >= 760px) and (prefers-reduced-motion: no-preference) {
-    .links {
-      animation: links-home linear both;
-      animation-timeline: --signoff;
-      animation-range: cover 12% cover 24%;
-    }
-  }
-}
-
-@keyframes links-home {
-  from {
-    animation-timing-function: var(--ease-in-out);
-  }
-  to {
-    translate: calc(-1 * (var(--sig-h) * 3.974 + 3 * var(--space-3))) 0;
-  }
-}
-
 .links {
-  grid-area: links;
   position: relative;
   display: flex;
   gap: 2px;
-  margin-left: var(--space-3);
   font-size: 0.9375rem;
   color: var(--ink-2);
 }
@@ -284,12 +256,10 @@
   }
 }
 
-.langSlot {
-  grid-area: lang;
-}
-
-.cta {
-  grid-area: cta;
+.switches {
+  display: flex;
+  justify-self: end;
+  gap: var(--space-3);
 }
 
 .lang {
@@ -328,7 +298,6 @@
  * a click, so both work before hydration.
  */
 .theme {
-  grid-area: theme;
   position: relative;
   display: inline-flex;
   gap: 2px;
@@ -424,7 +393,6 @@
   }
 }
 
-/* Narrow: section links and the language switch get their own row. */
 /*
  * Narrow screens: one row. The section links go (the page is a scroll away),
  * and the switches fold to one round button each, offering the other choice:
@@ -432,9 +400,11 @@
  */
 @media (width < 760px) {
   .bar {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
-    grid-template-areas: "brand lang theme cta";
-    column-gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .switches {
+    gap: var(--space-2);
   }
 
   .links {
@@ -495,19 +465,6 @@
   }
 }
 
-/* The first iPhone SE (320px) has room for the signature or the theme
-   switch; the theme then follows the system, as it does by default. */
-@media (width < 360px) {
-  .bar {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas: "brand lang cta";
-  }
-
-  .theme {
-    display: none;
-  }
-}
-
 @media (width < 760px) and (prefers-reduced-motion: no-preference) {
   .theme svg {
     transition:
@@ -524,7 +481,7 @@
  * settles into a slightly deeper tone on the way down.
  */
 .footer {
-  padding-block: var(--space-9) var(--space-6);
+  padding-block: var(--space-6);
   background: linear-gradient(
     to bottom,
     transparent,
@@ -716,10 +673,6 @@
 
 /* Narrow: the sign-off on its own row, the three columns two by two under it. */
 @media (width < 760px) {
-  .footer {
-    padding-top: var(--space-8);
-  }
-
   .footCols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6) var(--space-5);

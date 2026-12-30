@@ -8,12 +8,9 @@ import {
   useState,
 } from "react";
 
-import { cn } from "@/utils/cn";
+import { SECTION_LINKS } from "./sections";
 
 import styles from "./shell.module.css";
-
-/** In page order. `notes` is reached by scrolling, it has no link of its own. */
-const SECTION_LINKS = ["projects", "work", "services", "contact"] as const;
 
 type SectionId = (typeof SECTION_LINKS)[number];
 
@@ -44,7 +41,7 @@ export const NavLinks = ({
     const last = SECTION_LINKS.at(-1) ?? null;
     const targets = [
       ...document.querySelectorAll<HTMLElement>(
-        "main section[id], main ~ footer",
+        "main > section[id], main ~ footer",
       ),
     ];
     const crossing = new Set<Element>();
@@ -76,7 +73,7 @@ export const NavLinks = ({
       const link = target
         ? nav.querySelector<HTMLElement>(`a[href="#${target}"]`)
         : null;
-      // Hidden links (Contact at 390, the CTA covers it) get no pill.
+      // Narrow screens hide the whole row.
       if (!link?.offsetWidth) {
         delete pill.dataset.on;
         return;
@@ -116,8 +113,6 @@ export const NavLinks = ({
         <a
           key={id}
           href={`#${id}`}
-          // The CTA beside it already goes to #contact; narrow hides this one.
-          className={cn(id === "contact" && styles.ctaTwin)}
           aria-current={id === current ? "true" : undefined}
           onPointerEnter={hover(id)}
         >

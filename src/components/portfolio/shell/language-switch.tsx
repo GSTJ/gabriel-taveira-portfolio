@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { cn } from "@/utils/cn";
 import { routing } from "@/utils/routing";
 
 import styles from "./shell.module.css";
@@ -10,12 +9,12 @@ import styles from "./shell.module.css";
  * Where the browser can, prerender.ts has that page ready before the click,
  * and reads `hrefLang` here to remember the choice.
  */
-export const LanguageSwitch = async ({ className }: { className?: string }) => {
+export const LanguageSwitch = async () => {
   const t = await getTranslations("common.language");
   const current = await getLocale();
 
   return (
-    <nav className={cn(styles.lang, className)} aria-label={t("label")}>
+    <nav className={styles.lang} aria-label={t("label")}>
       {routing.locales.map((locale) => (
         <a
           key={locale}
