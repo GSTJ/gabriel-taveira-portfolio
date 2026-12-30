@@ -207,7 +207,7 @@ importers:
     dependencies:
       '@posthog/react':
         specifier: ^1.10.3
-        version: 1.11.3(@types/react@19.3.4)(posthog-js@1.462.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+        version: 1.11.3(@types/react@19.3.4)(posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@vercel/analytics':
         specifier: 2.0.1
         version: 2.0.1(next@16.5.2(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -216,7 +216,7 @@ importers:
         version: 10.2.1(react@19.3.1)
       magic-observability:
         specifier: 1.0.6
-        version: 1.0.6(@posthog/react@1.11.3(@types/react@19.3.4)(posthog-js@1.462.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(posthog-js@1.462.0(@types/react@19.3.4)(react@19.3.1))(posthog-node@6.10.0)(react@19.3.1)
+        version: 1.0.6(@posthog/react@1.11.3(@types/react@19.3.4)(posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1))(posthog-node@6.10.1)(react@19.3.1)
       next:
         specifier: 16.5.2
         version: 16.5.2(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -225,10 +225,10 @@ importers:
         version: 4.17.3(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.2(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       posthog-js:
         specifier: ^1.407.3
-        version: 1.462.0(@types/react@19.3.4)(react@19.3.1)
+        version: 1.463.0(@types/react@19.3.4)(react@19.3.1)
       posthog-node:
         specifier: ^6.0.0
-        version: 6.10.0
+        version: 6.10.1
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1179,11 +1179,11 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@posthog/browser-common@0.16.7':
-    resolution: {integrity: sha512-ArzE6rnSfWhB7z9F/Ouix+MrbSpig3GKcmpbHhyFGVqqq04C9vjOg0x96LBdIYX0m+xTQsYEzVNkECDBPrEuGA==}
+  '@posthog/browser-common@0.16.8':
+    resolution: {integrity: sha512-eB1X2g2Kv815L83t5IKTuu2euHzEH3tyjM1kKcLEBAEc5Y/dFnrPQjI8DEB8Bnx9f3URbRsiOdE4gY0d5epu8A==}
 
-  '@posthog/core@1.73.4':
-    resolution: {integrity: sha512-1m9ePRLT5iVVUElUEGTTUVtIKrBhoPkQuSt0H9vwLziwT4w4BLk6Rb33gKFg2BzFM7yT1tE6sXBSIZsr6yUK9Q==}
+  '@posthog/core@1.73.6':
+    resolution: {integrity: sha512-GFyJdVwoit9nQ++AAejDMfYBn8bBP3ad1rOtsIGZCFwJaAZeJ1ZF19LOALkTd1W9etytlu5UT9NvT/5gvWW9vw==}
 
   '@posthog/react@1.11.3':
     resolution: {integrity: sha512-YqvZb2y9jh/yW0ojUtAns0l4yHWqpu+5UeIBxZlXpyGuWlh8M4siXRMtqhEh1BKfqp6Sq2usdsQCuoUzx1QFWQ==}
@@ -1195,8 +1195,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@posthog/types@1.429.1':
-    resolution: {integrity: sha512-+LyEf1t7t2y/8XGijKA4Rbt+1AsHXfVShPmabiBiIxQnHdzGy3wk3dB0ex3LPxsG8/B09cnQeVHjKY7hHFimIg==}
+  '@posthog/types@1.429.2':
+    resolution: {integrity: sha512-W8DMUYOmkNRtEKJGzsWvj5BMJcNjeHjNvK+7mWAzhJqw/yV+WWDmRpjOP+VNYl/yZ2z0yHtk1BrbY7s9f71rTg==}
 
   '@puppeteer/browsers@3.3.3':
     resolution: {integrity: sha512-Spnk3z9f0kdpv2MDtrYKLBgfiOHZS8VpoSPUMRtvNSByTR6cwZqNoQkHebwKTfFiKhzYrFJs4TvEnegFjGAf2g==}
@@ -1979,8 +1979,8 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
-  posthog-js@1.462.0:
-    resolution: {integrity: sha512-s1vBXu3aieyXN9bs1KsJi9AqOrZTGZY1oZxWZgr0UwNjbZPKdR54et0k6xmvbQVQdfX0JcSB6r+8gEX2p9Anxw==}
+  posthog-js@1.463.0:
+    resolution: {integrity: sha512-H70eejLHeW2LPAKzhy5H9FPDI+8rs2VhfO82lVCNWwDmPlKSLZqJ1ZCqCW2awBMoVLTp1zfamIF48V/UaQuMsA==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -1990,8 +1990,8 @@ packages:
       react:
         optional: true
 
-  posthog-node@6.10.0:
-    resolution: {integrity: sha512-nv7uqNV40UGlNiS+9IJyY1WV0Ip4Nq0gF7Gme2axewZI5La6zZDzCbBkbDiH/wxETpsPEWkERrmsjLanPzD+jw==}
+  posthog-node@6.10.1:
+    resolution: {integrity: sha512-DsTwp6jXSglsTGgHRYenTrVR59NsOSuvuaN8pwO9dqHEQCHNDdv0LS8433eVmNK/+D1pg08asFejy3VjKIo4UQ==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@opentelemetry/api': ^1.2.0
@@ -2735,28 +2735,28 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@posthog/browser-common@0.16.7':
+  '@posthog/browser-common@0.16.8':
     dependencies:
-      '@posthog/core': 1.73.4
-      '@posthog/types': 1.429.1
+      '@posthog/core': 1.73.6
+      '@posthog/types': 1.429.2
       dompurify: 3.5.1
       fflate: 0.4.9
       preact: 10.29.8
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@posthog/core@1.73.4':
+  '@posthog/core@1.73.6':
     dependencies:
-      '@posthog/types': 1.429.1
+      '@posthog/types': 1.429.2
 
-  '@posthog/react@1.11.3(@types/react@19.3.4)(posthog-js@1.462.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
+  '@posthog/react@1.11.3(@types/react@19.3.4)(posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
     dependencies:
-      posthog-js: 1.462.0(@types/react@19.3.4)(react@19.3.1)
+      posthog-js: 1.463.0(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@posthog/types@1.429.1': {}
+  '@posthog/types@1.429.2': {}
 
   '@puppeteer/browsers@3.3.3':
     dependencies:
@@ -3206,11 +3206,11 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  magic-observability@1.0.6(@posthog/react@1.11.3(@types/react@19.3.4)(posthog-js@1.462.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(posthog-js@1.462.0(@types/react@19.3.4)(react@19.3.1))(posthog-node@6.10.0)(react@19.3.1):
+  magic-observability@1.0.6(@posthog/react@1.11.3(@types/react@19.3.4)(posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1))(posthog-node@6.10.1)(react@19.3.1):
     optionalDependencies:
-      '@posthog/react': 1.11.3(@types/react@19.3.4)(posthog-js@1.462.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
-      posthog-js: 1.462.0(@types/react@19.3.4)(react@19.3.1)
-      posthog-node: 6.10.0
+      '@posthog/react': 1.11.3(@types/react@19.3.4)(posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      posthog-js: 1.463.0(@types/react@19.3.4)(react@19.3.1)
+      posthog-node: 6.10.1
       react: 19.3.1
 
   magic-oxfmt-config@1.2.6(oxfmt@0.83.0):
@@ -3395,11 +3395,11 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  posthog-js@1.462.0(@types/react@19.3.4)(react@19.3.1):
+  posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
-      '@posthog/browser-common': 0.16.7
-      '@posthog/core': 1.73.4
-      '@posthog/types': 1.429.1
+      '@posthog/browser-common': 0.16.8
+      '@posthog/core': 1.73.6
+      '@posthog/types': 1.429.2
       core-js: 3.51.0
       dompurify: 3.5.1
       fflate: 0.4.9
@@ -3413,9 +3413,9 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  posthog-node@6.10.0:
+  posthog-node@6.10.1:
     dependencies:
-      '@posthog/core': 1.73.4
+      '@posthog/core': 1.73.6
 
   preact@10.29.8: {}
 
