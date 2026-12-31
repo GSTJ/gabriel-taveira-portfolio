@@ -23,7 +23,7 @@
     "@vercel/analytics": "2.0.1",
     "magic-modal": "10.2.1",
     "magic-observability": "1.0.6",
-    "next": "16.5.2",
+    "next": "16.5.3",
     "next-intl": "4.17.3",
     "posthog-js": "^1.407.3",
     "posthog-node": "^6.0.0",
