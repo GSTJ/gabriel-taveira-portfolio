@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.6.2](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.6.1...v1.6.2) (2027-01-02)
+
+
+### Chores
+
+* **deps:** update dependency next to v16.5.3 ([#748](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/748)) ([1e0a601](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/1e0a601031b15597894da22991d5d5fe46bd30c0))
+* **deps:** update dependency next-intl to v4.17.4 ([#750](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/750)) ([8df538b](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/8df538b3204673017b0a3cdf29110def1e4fd834))
+* **deps:** update dependency posthog-js to v1.464.2 ([#744](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/744)) ([eb2c7fd](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/eb2c7fd77bd1b70b074a1ce7944ab252b6eb92a4))
+* **deps:** update dependency puppeteer to v26.3.0 ([#752](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/752)) ([a660219](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/a660219d635bac5f2aa84c9f88906d851aee6110))
+* **deps:** update dependency typescript to v7.1.2 ([#753](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/753)) ([e85d4d0](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/e85d4d0533e3d82f46d06a6cf58cb8c207e8c638))
+* **deps:** update dependency wrangler to v4.175.0 ([#746](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/746)) ([c82ac8c](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/c82ac8c07803e0c4986c6d43f8ed22537465f0f0))
+* **deps:** update dependency wrangler to v4.176.0 ([#754](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/754)) ([df91f4b](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/df91f4b9b4fa088b042e467547dbd30f6d0ac2c1))
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#755](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/755)) ([f7c3e1b](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/f7c3e1b887b0f9140ae1ade78960e8dd3ec353ce))
+* **deps:** update gstj/magic action to v2.2.4 ([#743](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/743)) ([f8f2183](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/f8f21839bed70e93350b419ff5c368030ae1c9a0))
+* **deps:** update pnpm to v12.30.0 ([#747](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/747)) ([7c2af7c](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/7c2af7c9b1ced86b96e1460163df10da6e57719a))
+* **deps:** update pnpm to v12.30.1 ([#751](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/751)) ([bf68899](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/bf68899671d0022520619e4e35b8a46a3a0e918e))
+* **deps:** update posthog sdks ([#749](https://github.com/GSTJ/gabriel-taveira-portfolio/issues/749)) ([4ebfb76](https://github.com/GSTJ/gabriel-taveira-portfolio/commit/4ebfb76980a01bf38f4e3ca66293fedb9600f94d))
+
 ## [1.6.1](https://github.com/GSTJ/gabriel-taveira-portfolio/compare/v1.6.0...v1.6.1) (2026-12-30)
 
 
